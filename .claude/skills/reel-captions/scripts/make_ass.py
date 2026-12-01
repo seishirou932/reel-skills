@@ -53,6 +53,9 @@ ANIMS = {
     "spread": r"{\fad(150,150)\fsp18\t(0,350,\fsp2)}",
     # 1文字ずつ出る (typewriter は別処理)
     "typewriter": "",
+    # 話している単語を順にハイライト / 1語ずつ表示 (words か type_speed を使う。別処理)
+    "karaoke": "",
+    "wordbyword": "",
 }
 
 
@@ -66,20 +69,30 @@ def ts(sec):
 
 
 BREAK_AFTER = set("はがをにでとものへやかよねー、。！？!?）」』 ")
+ACC_OPEN, ACC_CLOSE = "\ue000", "\ue001"  # [[ ]] の内部表現 (文字数に数えない)
+
+
+def vlen(s):
+    return len(s) - s.count(ACC_OPEN) - s.count(ACC_CLOSE)
 
 
 def _split_line(line, n):
     """n文字を超える行を、行数が最小・各行の長さが均等になるように分割する。
     区切りは助詞や句読点の直後を優先する。"""
     import math
-    if len(line) <= n:
+    if vlen(line) <= n:
         return [line]
-    k = math.ceil(len(line) / n)
+    k = math.ceil(vlen(line) / n)
     target = len(line) / k
     best, score = None, None
     lo, hi = max(1, int(target) - 3), min(len(line) - 1, int(target) + 3)
     for p in range(lo, hi + 1):
-        if p > n or len(line) - p > n * (k - 1):
+        if vlen(line[:p]) > n or vlen(line[p:]) > n * (k - 1):
+            continue
+        # 英単語・数字の途中と、強調マーカーの内側では切らない
+        if line[p - 1].isascii() and line[p - 1].isalnum() and line[p].isascii() and line[p].isalnum():
+            continue
+        if line[:p].count(ACC_OPEN) != line[:p].count(ACC_CLOSE):
             continue
         sc = abs(p - target) - (3 if line[p - 1] in BREAK_AFTER else 0)
         if score is None or sc < score:
@@ -99,7 +112,18 @@ def wrap(text, n):
 
 
 def clean(text):
-    return text.replace("{", "｛").replace("}", "｝").replace("\\n", "\n")
+    t = text.replace("{", "｛").replace("}", "｝").replace("\\n", "\n")
+    return t.replace("[[", ACC_OPEN).replace("]]", ACC_CLOSE)
+
+
+def apply_accent(text, style, it):
+    """[[語]] を強調色・大きめの文字にする (強調語の色替え・ジャンプ率)。"""
+    size = STYLES[style][0]
+    col = ass_color(it.get("accent_color", "#FFE600"))
+    big = int(size * float(it.get("accent_scale", 1.35)))
+    base = STYLES[style][1] if "color" not in it else ass_color(it["color"])
+    return (text.replace(ACC_OPEN, "{\\1c%s\\fs%d}" % (col, big))
+                .replace(ACC_CLOSE, "{\\1c%s\\fs%d}" % (base, size)))
 
 
 def parse_srt(path):
@@ -116,6 +140,37 @@ def parse_srt(path):
         a, b2 = lines[tl].split("-->")
         items.append({"start": t(a), "end": t(b2), "text": "\n".join(lines[tl + 1:])})
     return items
+
+
+def words_text(it, anim):
+    """単語ごとのタイミングで \\kf(カラオケ) / \\ko(1語ずつ表示) を付けた本文を作る。
+    it["words"] = [{"text":"新しい","start":1.20}, ...] (start は動画の秒)。
+    words が無ければ本文を空白で区切り、type_speed 秒ずつ進める。
+    単語の text に "\\n" を入れるとそこで改行。"""
+    words = it.get("words")
+    if not words:
+        parts = clean(it["text"]).replace("\n", " \n ").split()
+        step = float(it.get("type_speed", 0.35))
+        words, t = [], float(it["start"])
+        for w in parts:
+            if w == "\n":
+                words.append({"text": "\n", "start": t}); continue
+            words.append({"text": w, "start": t}); t += step
+    st0 = float(it["start"]); end = float(it["end"])
+    tag = "kf" if anim == "karaoke" else "ko"
+    starts = [float(w["start"]) for w in words]
+    out = ("{\\1c%s\\2c%s}" % (ass_color(it.get("highlight", "#FFE600")),
+                                   ass_color(it.get("color", "#FFFFFF")))
+           if anim == "karaoke" else "{\\2a&HFF&}")
+    lead = int(round((starts[0] - st0) * 100))
+    if lead > 0:
+        out += "{\\k%d}" % lead
+    for k, w in enumerate(words):
+        nxt = starts[k + 1] if k + 1 < len(words) else min(end, starts[k] + 1.0)
+        cs = max(1, int(round((nxt - starts[k]) * 100)))
+        txt = clean(w["text"]).replace("\n", "\\N")
+        out += ("{\\%s%d}%s" % (tag, cs, txt)) if txt != "\\N" else "\\N"
+    return out
 
 
 def ass_color(hexrgb, alpha=0):
@@ -151,14 +206,17 @@ def ring_event(it):
 
 
 def progress_event(it):
-    """動画の進み具合を示すバー。{"type":"progress","start":0,"end":17.5,"y":1500,"height":10,"color":"#FF8FB8"}"""
+    """動画の進み具合を示すバー。{"type":"progress","start":0,"end":17.5,"y":1500,"height":10,"color":"#FF8FB8"}
+    x と width を指定すると、その範囲だけ左から伸びる線になる (下線・マーカー)。"""
     y = int(it.get("y", 1500)); h = int(it.get("height", 10))
     col = ass_color(it.get("color", "#FFFFFF"))
-    dur = int((float(it["end"]) - float(it["start"])) * 1000)
-    x0 = int(it.get("margin", 0)); w = 1080 - 2 * x0
+    # grow: 伸びきるまでの秒数 (省略時は end まで掛けて伸びる＝進行バー)。伸びた後は end まで残る
+    dur = int(float(it.get("grow", float(it["end"]) - float(it["start"]))) * 1000)
+    x0 = int(it.get("x", it.get("margin", 0)))  # 左端。x と width で任意の位置の下線にも使える
+    w = int(it.get("width", 1080 - 2 * x0))
     tags = (f"{{\\an7\\pos({x0},{y})\\1c{col}\\bord0\\shad0\\fscx0"
             f"\\t(0,{dur},\\fscx100)\\p1}}")
-    return (f"Dialogue: 2,{ts(it['start'])},{ts(it['end'])},telop,,0,0,0,,"
+    return (f"Dialogue: {int(it.get('layer', 2))},{ts(it['start'])},{ts(it['end'])},telop,,0,0,0,,"
             f"{tags}m 0 0 l {w} 0 {w} {h} 0 {h}{{\\p0}}\n")
 
 
@@ -194,7 +252,12 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
         tags = ANIMS[anim]
         if "color" in it:  # 文字色を上書き (#RRGGBB)
             tags = "{\\1c%s}" % ass_color(it["color"]) + tags
-        if "marginv" in it:  # 下端からの距離(px)で位置を細かく指定 (顔を避けたいとき)
+        if "align" in it:  # テンキー配置 1〜9 (1=左下, 3=右下, 7=左上, 9=右上)。x,y で座標指定も可
+            al = int(it["align"])
+            tags = ("{\\an%d\\pos(%d,%d)}" % (al, it["x"], it["y"]) if "x" in it
+                    else "{\\an%d}" % al) + tags
+            margin = int(it.get("marginv", 0))
+        elif "marginv" in it:  # 下端からの距離(px)で位置を細かく指定 (顔を避けたいとき)
             tags = "{\\an2}" + tags
             margin = int(it["marginv"])
         elif "top" in it:  # 上端からの距離(px)
@@ -206,16 +269,21 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
             margin = mv
         else:
             margin = 0
+        if it.get("tags"):  # ASS の上書きタグを直接足す (例: "\\frz-6\\blur2")
+            tags += "{%s}" % it["tags"]
         n = it.get("wrap", max(wrap_n - 2, 0) if st in ("hook", "emphasis") else wrap_n)
         text = wrap(clean(it["text"]), n)
-        if anim == "typewriter":
+        if anim in ("karaoke", "wordbyword"):
+            text = words_text(it, anim)
+        elif anim == "typewriter":
             dur = float(it.get("type_speed", 0.06))
             cs = max(1, int(dur * 100))
             text = "{\\2a&HFF&}" + "".join(
                 ("\\N" if ch == "\n" else "{\\ko%d}%s" % (cs, ch)) for ch in text)
         else:
             text = text.replace("\n", "\\N")
-        ev += f"Dialogue: 1,{ts(it['start'])},{ts(it['end'])},{st},,0,0,{margin},,{tags}{text}\n"
+        text = apply_accent(text, st, it)
+        ev += f"Dialogue: {int(it.get('layer', 1))},{ts(it['start'])},{ts(it['end'])},{st},,0,0,{margin},,{tags}{text}\n"
     return head + ev
 
 
