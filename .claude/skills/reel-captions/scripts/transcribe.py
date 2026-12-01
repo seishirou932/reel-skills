@@ -21,7 +21,7 @@ def load_audio(path, sr=16000):
 
 def split_segment(words, max_chars):
     """単語タイムスタンプを使って、max_chars 文字以内の短いテロップに分割する。"""
-    chunks, cur, start = [], "", None
+    chunks, cur, start, ws = [], "", None, []
     for w in words:
         t = w.word.strip()
         if not t:
@@ -29,15 +29,16 @@ def split_segment(words, max_chars):
         if start is None:
             start = w.start
         if cur and len(cur) + len(t) > max_chars:
-            chunks.append((start, prev_end, cur))
-            cur, start = "", w.start
+            chunks.append((start, prev_end, cur, ws))
+            cur, start, ws = "", w.start, []
         cur += t
+        ws.append({"text": t, "start": round(w.start, 2)})
         prev_end = w.end
         if t[-1] in "。！？!?、,":
-            chunks.append((start, prev_end, cur.rstrip("、,")))
-            cur, start = "", None
+            chunks.append((start, prev_end, cur.rstrip("、,"), ws))
+            cur, start, ws = "", None, []
     if cur:
-        chunks.append((start, prev_end, cur))
+        chunks.append((start, prev_end, cur, ws))
     return chunks
 
 
@@ -63,9 +64,12 @@ def main():
                                vad_filter=True, initial_prompt=prompt)
     items = []
     for s in segs:
-        for st, en, text in split_segment(s.words or [], a.max_chars):
+        for st, en, text, ws in split_segment(s.words or [], a.max_chars):
+            if ws:  # 本文と同じく末尾の句読点を外す
+                ws[-1]["text"] = ws[-1]["text"].rstrip("。、,")
+            # words は単語ごとの開始時刻 (カラオケ字幕・1語ずつ表示に使う)
             items.append({"start": round(st, 2), "end": round(en + 0.08, 2),
-                          "text": text.rstrip("。"), "style": a.style})
+                          "text": text.rstrip("。"), "style": a.style, "words": ws})
     # 隣り合うテロップの隙間が短ければ詰めて、チラつきを防ぐ
     for i in range(len(items) - 1):
         if items[i + 1]["start"] - items[i]["end"] < 0.25:
