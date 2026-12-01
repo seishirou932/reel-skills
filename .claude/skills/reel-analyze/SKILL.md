@@ -5,14 +5,16 @@ description: 参考リール・素材動画を分析して編集の設計図を�
 
 # reel-analyze — 参考動画・素材の分析
 
+> パスはリポジトリ（作業ディレクトリ）のルートからの相対パス。素材は `reels/input/`、作業ファイルは `reels/work/`、完成品は `reels/output/` に置く（`mkdir -p reels/{input,work,output}`）。
+
 ## 前提
-- InstagramなどのSNSはこの環境から直接取得できないことが多い。**動画ファイルはユーザーにアップロードしてもらう**（`/home/user/reels/input/` に置くよう案内）。
+- InstagramなどのSNSはこの環境から直接取得できないことが多い。**動画ファイルはユーザーにアップロードしてもらう**（`reels/input/` に置くよう案内）。
 - 他人のリールは「構成・テンポの参考」として分析するだけにし、映像・音声そのものを再利用しない。ユーザー自身の素材で同じ雰囲気を再現する。
 
 ## 手順
 1. 分析を実行:
    ```bash
-   python3 ~/.claude/skills/reel-analyze/scripts/analyze.py /home/user/reels/input/ref.mp4 --out /home/user/reels/work/ref_analysis
+   python3 .claude/skills/reel-analyze/scripts/analyze.py reels/input/ref.mp4 --out reels/work/ref_analysis
    ```
    - カット検出が多すぎる/少なすぎるときは `--threshold` を調整（0.2=敏感、0.4=鈍感）。
 2. `contact_sheet.jpg` と `frames/shot_*.jpg` を Read ツールで画像として見て、各ショットの内容を把握する。

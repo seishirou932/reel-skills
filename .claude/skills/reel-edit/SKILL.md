@@ -5,13 +5,15 @@ description: Instagramリール/TikTok/YouTubeショート向けの縦型動画(
 
 # reel-edit — リール動画の編集・書き出し
 
+> パスはリポジトリ（作業ディレクトリ）のルートからの相対パス。素材は `reels/input/`、作業ファイルは `reels/work/`、完成品は `reels/output/` に置く（`mkdir -p reels/{input,work,output}`）。
+
 ## 全体の流れ
-1. **素材を受け取る** — ユーザーに `/home/user/reels/input/` へアップロードしてもらう（SNSのURLからは取得できない前提）。
+1. **素材を受け取る** — ユーザーに `reels/input/` へアップロードしてもらう（SNSのURLからは取得できない前提）。
 2. **分析** — 参考リールがあれば `reel-analyze` で設計図を作る。素材も同じスクリプトで中身とカット点を確認し、`frames/` を Read で見て使う区間を決める。
 3. **BGMを決める**
    - ユーザーの音源がない／権利が心配なときは、**著作権フリーのオリジナル曲をその場で作曲**する:
      ```bash
-     python3 ~/.claude/skills/reel-edit/scripts/gen_bgm.py pop -o /home/user/reels/input/bgm.mp3 --seconds 24
+     python3 .claude/skills/reel-edit/scripts/gen_bgm.py pop -o reels/input/bgm.mp3 --seconds 24
      ```
      | style | 雰囲気 | 既定BPM | 向いている動画 |
      |---|---|---|---|
@@ -22,17 +24,17 @@ description: Instagramリール/TikTok/YouTubeショート向けの縦型動画(
 4. **ビート同期**:
    ```bash
    pip install -q librosa   # 未インストールなら
-   python3 ~/.claude/skills/reel-edit/scripts/beats.py /home/user/reels/input/bgm.mp3 --start 0 --length 15 --every 2
+   python3 .claude/skills/reel-edit/scripts/beats.py reels/input/bgm.mp3 --start 0 --length 15 --every 2
    ```
    - gen_bgm.py の曲は `.json` の正確なBPMで拍を出す。他の曲でBPMが倍・半分・2/3に誤検出されたら `--bpm 124` のように指定する（拍位置はキックに合わせて自動調整）。
    - 出てきた「各クリップの長さ」に合わせて各クリップの `in`/`out`（÷`speed`）を決める。
    - トランジションを使うときは、最後以外の各クリップを「拍の長さ + トランジション秒数」にすると、切り替わりが拍の頭から始まる。
    - 喋りがある場合は、声の区切り（文字起こしの時刻）を優先し、その近くの拍でカットする。
-4. **編集プランを書く** — `templates/plan.example.json` をコピーして `/home/user/reels/work/plan.json` に作る。パスはプランファイルからの相対パス。
+4. **編集プランを書く** — `templates/plan.example.json` をコピーして `reels/work/plan.json` に作る。パスはプランファイルからの相対パス。
 5. **プレビュー** — `--preview` で 540x960 を素早く出し、要所のフレームを Read で確認:
    ```bash
-   python3 ~/.claude/skills/reel-edit/scripts/render.py /home/user/reels/work/plan.json --preview
-   ffmpeg -y -v error -ss 0.5 -i /home/user/reels/output/reel_v1_preview.mp4 -frames:v 1 /home/user/reels/work/f.jpg
+   python3 .claude/skills/reel-edit/scripts/render.py reels/work/plan.json --preview
+   ffmpeg -y -v error -ss 0.5 -i reels/output/reel_v1_preview.mp4 -frames:v 1 reels/work/f.jpg
    ```
 6. **本番書き出し** — `--preview` なしで実行。`reel-analyze` で完成品を分析し、尺・1080x1920・ラウドネス(-14 LUFS前後)を確認してから SendUserFile でユーザーに渡す。
 7. 修正依頼はプランを編集して再書き出し（`reel_v2.mp4` のようにバージョンを上げる）。
@@ -75,6 +77,6 @@ description: Instagramリール/TikTok/YouTubeショート向けの縦型動画(
 
 ## 注意
 - 著作権: 参考リールの映像・音源をそのまま使わない。BGMは gen_bgm.py の自作曲、ユーザーが権利を持つ音源、または投稿時にInstagramアプリ内の楽曲を付ける運用（その場合はBGMなしで書き出す）のどれかにする。
-- 見本: `/home/user/reels/samples/plans/*.json` に3パターン（pop＝ナレーション＋自動テロップ、lofi＝Vlog、cinematic＝メッセージ系）のプランがある。新しいリールはこれを複製して作ると速い。
+- 見本: `samples/plans/*.json` に3パターン（pop＝ナレーション＋自動テロップ、lofi＝Vlog、cinematic＝メッセージ系）のプランがある。新しいリールはこれを複製して作ると速い。
 - `librosa` / `faster-whisper` はコンテナ再起動で消えるので、使う前に `pip install` し直す。
 - エラー時は render.py が失敗した ffmpeg コマンドとログ末尾を表示する。`--keep` で中間ファイルを残せる。

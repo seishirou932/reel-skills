@@ -5,6 +5,8 @@ description: 縦型リール用の日本語テロップ・字幕を作る。手�
 
 # reel-captions — テロップ・字幕
 
+> パスはリポジトリ（作業ディレクトリ）のルートからの相対パス。素材は `reels/input/`、作業ファイルは `reels/work/`、完成品は `reels/output/` に置く（`mkdir -p reels/{input,work,output}`）。
+
 出力した `.ass` は `reel-edit` のプランの `"captions"` に指定して焼き込む。
 
 ## 1. テロップの元データを用意する（喋りがある動画は自動文字起こしが既定）
@@ -15,7 +17,7 @@ description: 縦型リール用の日本語テロップ・字幕を作る。手�
 2. 文字起こし:
    ```bash
    python3 -c "import faster_whisper" 2>/dev/null || pip install -q faster-whisper
-   python3 ~/.claude/skills/reel-captions/scripts/transcribe.py /home/user/reels/output/draft.mp4 -o /home/user/reels/work/captions.json
+   python3 .claude/skills/reel-captions/scripts/transcribe.py reels/output/draft.mp4 -o reels/work/captions.json
    ```
    - 精度を上げたいとき: `--model medium`（遅いが正確）。固有名詞が多いとき: `--prompt "ジム、プロテイン、筋トレ。"` のように表記のヒントを渡す。
    - 初回はモデル(約500MB)を Hugging Face から取得する（環境のネットワーク許可済み: huggingface.co, us.aws.cdn.hf.co, cas-server.xethub.hf.co ほか）。拒否されたら、ブロックされたホスト名をユーザーに伝える。
@@ -33,7 +35,7 @@ description: 縦型リール用の日本語テロップ・字幕を作る。手�
 
 ## 2. ASSを生成
 ```bash
-python3 ~/.claude/skills/reel-captions/scripts/make_ass.py /home/user/reels/work/captions.json -o /home/user/reels/work/captions.ass
+python3 .claude/skills/reel-captions/scripts/make_ass.py reels/work/captions.json -o reels/work/captions.ass
 ```
 
 ## スタイル
@@ -57,5 +59,5 @@ python3 ~/.claude/skills/reel-captions/scripts/make_ass.py /home/user/reels/work
 ## 確認
 焼き込み後、テロップが出ている時刻のフレームを書き出して Read で目視確認する:
 ```bash
-ffmpeg -y -v error -ss 1.0 -i out.mp4 -frames:v 1 /home/user/reels/work/check.jpg
+ffmpeg -y -v error -ss 1.0 -i out.mp4 -frames:v 1 reels/work/check.jpg
 ```
