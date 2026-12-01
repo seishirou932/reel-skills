@@ -1,0 +1,22 @@
+{
+  "output": "../output/reel_v1.mp4",
+  "fps": 30,
+  "loudness": -14,
+  "transition": {"type": "none", "duration": 0.25},
+  "clips": [
+    {"src": "../input/clip1.mp4", "in": 0.0, "out": 1.8, "kenburns": [1.0, 1.12]},
+    {"src": "../input/clip2.mp4", "in": 3.2, "out": 5.0, "speed": 1.5, "focus_x": 0.4},
+    {"src": "../input/landscape.mp4", "in": 0.0, "out": 2.5, "fit": "blur"},
+    {"src": "../input/photo.jpg", "duration": 1.5, "zoom": 1.05, "eq": {"saturation": 1.15}}
+  ],
+  "bgm": {"src": "../input/bgm.mp3", "start": 0, "volume": 0.25, "duck": true, "fade_in": 0.2, "fade_out": 1.0},
+  "voice_volume": 1.0,
+  "captions": {
+    "items": [
+      {"start": 0.0, "end": 1.8, "text": "これ知らないと損します", "style": "hook"},
+      {"start": 1.8, "end": 3.0, "text": "毎朝たった5分で", "style": "telop"},
+      {"start": 3.0, "end": 4.3, "text": "人生が変わる", "style": "emphasis"},
+      {"start": 4.3, "end": 7.3, "text": "保存して後で見返してね", "style": "box"}
+    ]
+  }
+}

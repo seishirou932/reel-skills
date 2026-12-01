@@ -1,0 +1,116 @@
+{
+ "output": "../out/sample_C_cinematic.mp4",
+ "fps": 30,
+ "clips": [
+  {
+   "src": "../assets/cine1.mp4",
+   "in": 0.0,
+   "out": 3.4571,
+   "kenburns": [
+    1.0,
+    1.08
+   ]
+  },
+  {
+   "src": "../assets/cine2.mp4",
+   "in": 0.4,
+   "out": 3.8571,
+   "kenburns": [
+    1.0,
+    1.08
+   ]
+  },
+  {
+   "src": "../assets/cine1.mp4",
+   "in": 0.8,
+   "out": 4.2571,
+   "kenburns": [
+    1.0,
+    1.08
+   ]
+  },
+  {
+   "src": "../assets/cine3.mp4",
+   "in": 1.2000000000000002,
+   "out": 4.6571,
+   "kenburns": [
+    1.25,
+    1.0
+   ],
+   "zoom": 1.0
+  },
+  {
+   "src": "../assets/cine4.mp4",
+   "in": 1.6,
+   "out": 5.0571,
+   "kenburns": [
+    1.0,
+    1.08
+   ]
+  },
+  {
+   "src": "../assets/cine3.mp4",
+   "in": 2.0,
+   "out": 4.8571,
+   "kenburns": [
+    1.0,
+    1.08
+   ]
+  }
+ ],
+ "transition": {
+  "type": "dissolve",
+  "duration": 0.6
+ },
+ "bgm": {
+  "src": "../bgm/bgm_cinematic.mp3",
+  "start": 2.8571,
+  "volume": 0.9,
+  "duck": false,
+  "fade_in": 0.5,
+  "fade_out": 2.0
+ },
+ "captions": {
+  "items": [
+   {
+    "start": 0.2,
+    "end": 2.857142857142857,
+    "text": "うまくいかない日も",
+    "style": "telop",
+    "pos": "center",
+    "anim": "fade"
+   },
+   {
+    "start": 2.857142857142857,
+    "end": 5.714285714285714,
+    "text": "誰かと比べて\n落ち込む日も",
+    "style": "telop",
+    "pos": "center",
+    "anim": "fade"
+   },
+   {
+    "start": 5.714285714285714,
+    "end": 8.571428571428571,
+    "text": "全部、ムダじゃなかった",
+    "style": "telop",
+    "pos": "center",
+    "anim": "fade"
+   },
+   {
+    "start": 8.571428571428571,
+    "end": 14.285714285714286,
+    "text": "あなたは\nちゃんと前に進んでる",
+    "style": "hook",
+    "pos": "center",
+    "anim": "pop"
+   },
+   {
+    "start": 14.285714285714286,
+    "end": 16.84285714285714,
+    "text": "しんどい日に見返せるよう\n保存してね",
+    "style": "telop",
+    "anim": "fade"
+   }
+  ]
+ }
+}

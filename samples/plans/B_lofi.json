@@ -1,0 +1,114 @@
+{
+ "output": "../out/sample_B_lofi.mp4",
+ "fps": 30,
+ "clips": [
+  {
+   "src": "../assets/lofi1.mp4",
+   "in": 0.0,
+   "out": 3.4268,
+   "kenburns": [
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "src": "../assets/lofi2.mp4",
+   "in": 0.3,
+   "out": 3.7268,
+   "kenburns": [
+    1.12,
+    1.0
+   ]
+  },
+  {
+   "src": "../assets/lofi3.mp4",
+   "in": 0.6,
+   "out": 4.0268,
+   "kenburns": [
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "src": "../assets/lofi4.mp4",
+   "in": 0.8999999999999999,
+   "out": 4.3268,
+   "kenburns": [
+    1.12,
+    1.0
+   ]
+  },
+  {
+   "src": "../assets/lofi2.mp4",
+   "in": 1.2,
+   "out": 4.6268,
+   "kenburns": [
+    1.0,
+    1.12
+   ]
+  },
+  {
+   "src": "../assets/lofi1.mp4",
+   "in": 1.5,
+   "out": 4.4268,
+   "kenburns": [
+    1.12,
+    1.0
+   ]
+  }
+ ],
+ "transition": {
+  "type": "fade",
+  "duration": 0.5
+ },
+ "bgm": {
+  "src": "../bgm/bgm_lofi.mp3",
+  "start": 0,
+  "volume": 0.9,
+  "duck": false,
+  "fade_in": 0.3,
+  "fade_out": 1.5
+ },
+ "captions": {
+  "items": [
+   {
+    "start": 0.0,
+    "end": 2.926829268292683,
+    "text": "休日のゆるい\nルーティン",
+    "style": "hook",
+    "anim": "fade"
+   },
+   {
+    "start": 2.926829268292683,
+    "end": 5.853658536585366,
+    "text": "8:00　ゆっくり起きる",
+    "style": "box"
+   },
+   {
+    "start": 5.853658536585366,
+    "end": 8.78048780487805,
+    "text": "9:00　コーヒーを淹れる",
+    "style": "box"
+   },
+   {
+    "start": 8.78048780487805,
+    "end": 11.707317073170731,
+    "text": "11:00　近所をさんぽ",
+    "style": "box"
+   },
+   {
+    "start": 11.707317073170731,
+    "end": 14.634146341463413,
+    "text": "15:00　本を読む",
+    "style": "box"
+   },
+   {
+    "start": 14.634146341463413,
+    "end": 17.3609756097561,
+    "text": "今日もいい日だった",
+    "style": "telop",
+    "pos": "center"
+   }
+  ]
+ }
+}

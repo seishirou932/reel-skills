@@ -1,0 +1,187 @@
+{
+ "output": "../out/sample_A_pop.mp4",
+ "fps": 30,
+ "clips": [
+  {
+   "src": "../assets/pop1.mp4",
+   "in": 0.0,
+   "out": 0.9677,
+   "kenburns": [
+    1.0,
+    1.25
+   ]
+  },
+  {
+   "src": "../assets/pop2.mp4",
+   "in": 0.7,
+   "out": 1.6677,
+   "zoom": 1.18
+  },
+  {
+   "src": "../assets/pop3.mp4",
+   "in": 1.4,
+   "out": 2.3677
+  },
+  {
+   "src": "../assets/pop4.mp4",
+   "in": 2.1,
+   "out": 3.0677,
+   "zoom": 1.18
+  },
+  {
+   "src": "../assets/pop1.mp4",
+   "in": 2.8,
+   "out": 3.7677
+  },
+  {
+   "src": "../assets/pop2.mp4",
+   "in": 3.5,
+   "out": 4.4677,
+   "zoom": 1.18
+  },
+  {
+   "src": "../assets/pop3.mp4",
+   "in": 4.2,
+   "out": 5.1677
+  },
+  {
+   "src": "../assets/pop4.mp4",
+   "in": 4.9,
+   "out": 5.8677,
+   "zoom": 1.18
+  },
+  {
+   "src": "../assets/pop1.mp4",
+   "in": 0.6,
+   "out": 1.5677
+  },
+  {
+   "src": "../assets/pop2.mp4",
+   "in": 1.3,
+   "out": 2.2677,
+   "zoom": 1.18
+  },
+  {
+   "src": "../assets/pop3.mp4",
+   "in": 2.0,
+   "out": 2.9677
+  },
+  {
+   "src": "../assets/pop4.mp4",
+   "in": 2.7,
+   "out": 3.6677,
+   "zoom": 1.18
+  },
+  {
+   "src": "../assets/pop1.mp4",
+   "in": 3.4,
+   "out": 4.3677
+  },
+  {
+   "src": "../assets/pop2.mp4",
+   "in": 4.1,
+   "out": 5.0677,
+   "zoom": 1.18
+  },
+  {
+   "src": "../assets/pop3.mp4",
+   "in": 4.8,
+   "out": 5.7677
+  },
+  {
+   "src": "../assets/pop4.mp4",
+   "in": 0.5,
+   "out": 1.4677,
+   "zoom": 1.18
+  },
+  {
+   "src": "../assets/pop1.mp4",
+   "in": 1.2,
+   "out": 2.1677
+  },
+  {
+   "src": "../assets/pop2.mp4",
+   "in": 1.9,
+   "out": 2.8677,
+   "zoom": 1.18
+  }
+ ],
+ "voiceover": {
+  "src": "../assets/narration.wav",
+  "start": 0.3,
+  "volume": 1.0
+ },
+ "bgm": {
+  "src": "../bgm/bgm_pop.mp3",
+  "start": 0,
+  "volume": 0.3,
+  "duck": true,
+  "fade_in": 0.05,
+  "fade_out": 0.8
+ },
+ "captions": {
+  "items": [
+   {
+    "start": 0.0,
+    "end": 2.9,
+    "text": "朝が苦手な人\n必見です",
+    "style": "hook"
+   },
+   {
+    "start": 3.09,
+    "end": 4.75,
+    "text": "たった3つの習慣で",
+    "style": "telop"
+   },
+   {
+    "start": 4.85,
+    "end": 6.4,
+    "text": "朝がラクになります",
+    "style": "telop"
+   },
+   {
+    "start": 6.53,
+    "end": 8.9,
+    "text": "1つ目",
+    "style": "emphasis",
+    "anim": "pop"
+   },
+   {
+    "start": 7.39,
+    "end": 8.9,
+    "text": "起きたらカーテンを開ける",
+    "style": "telop"
+   },
+   {
+    "start": 8.97,
+    "end": 11.6,
+    "text": "2つ目",
+    "style": "emphasis"
+   },
+   {
+    "start": 9.89,
+    "end": 11.6,
+    "text": "コップ1杯の水を飲む",
+    "style": "telop"
+   },
+   {
+    "start": 11.63,
+    "end": 14.1,
+    "text": "3つ目",
+    "style": "emphasis"
+   },
+   {
+    "start": 12.43,
+    "end": 14.1,
+    "text": "5分だけ体を動かす",
+    "style": "telop"
+   },
+   {
+    "start": 14.21,
+    "end": 17.4,
+    "text": "保存して\n明日から試してみてね",
+    "style": "box"
+   }
+  ]
+ }
+}

@@ -1,0 +1,80 @@
+---
+name: reel-edit
+description: Instagramリール/TikTok/YouTubeショート向けの縦型動画(1080x1920・30fps)をffmpegで編集・書き出しする。素材のトリミング、並べ替え、横動画の縦切り抜き・ぼかし背景、ズーム/Ken Burns、速度変更、写真の動画化、トランジション、色調整、BGM追加と声に合わせた自動ダッキング、ビート同期カット、テロップ焼き込み、-14 LUFSへの音量調整までをJSONの編集プランで一括処理する。「リールを作って」「動画を編集」「カットして繋げて」「BGMを付けて」「縦型にして」と言われたときに使う。
+---
+
+# reel-edit — リール動画の編集・書き出し
+
+## 全体の流れ
+1. **素材を受け取る** — ユーザーに `/home/user/reels/input/` へアップロードしてもらう（SNSのURLからは取得できない前提）。
+2. **分析** — 参考リールがあれば `reel-analyze` で設計図を作る。素材も同じスクリプトで中身とカット点を確認し、`frames/` を Read で見て使う区間を決める。
+3. **BGMを決める**
+   - ユーザーの音源がない／権利が心配なときは、**著作権フリーのオリジナル曲をその場で作曲**する:
+     ```bash
+     python3 ~/.claude/skills/reel-edit/scripts/gen_bgm.py pop -o /home/user/reels/input/bgm.mp3 --seconds 24
+     ```
+     | style | 雰囲気 | 既定BPM | 向いている動画 |
+     |---|---|---|---|
+     | `pop` | 明るい4つ打ち | 124 | ハウツー、テンポ系、Before/After |
+     | `lofi` | チル、エレピ、レコードノイズ | 82 | Vlog、カフェ、日常、ルーティン |
+     | `cinematic` | ピアノ＋ストリングス、後半で盛り上がる | 84 | ストーリー、感動、メッセージ系 |
+     `--bpm` でテンポ、`--seed` でドラムの細部を変えられる。同名の `.json` に BPM と小節頭の時刻が出る。cinematic は「全体の約半分の小節」で盛り上がる（ドロップ）ので、`bgm.start` をずらしてドロップ位置を見せ場に合わせる。
+4. **ビート同期**:
+   ```bash
+   pip install -q librosa   # 未インストールなら
+   python3 ~/.claude/skills/reel-edit/scripts/beats.py /home/user/reels/input/bgm.mp3 --start 0 --length 15 --every 2
+   ```
+   - gen_bgm.py の曲は `.json` の正確なBPMで拍を出す。他の曲でBPMが倍・半分・2/3に誤検出されたら `--bpm 124` のように指定する（拍位置はキックに合わせて自動調整）。
+   - 出てきた「各クリップの長さ」に合わせて各クリップの `in`/`out`（÷`speed`）を決める。
+   - トランジションを使うときは、最後以外の各クリップを「拍の長さ + トランジション秒数」にすると、切り替わりが拍の頭から始まる。
+   - 喋りがある場合は、声の区切り（文字起こしの時刻）を優先し、その近くの拍でカットする。
+4. **編集プランを書く** — `templates/plan.example.json` をコピーして `/home/user/reels/work/plan.json` に作る。パスはプランファイルからの相対パス。
+5. **プレビュー** — `--preview` で 540x960 を素早く出し、要所のフレームを Read で確認:
+   ```bash
+   python3 ~/.claude/skills/reel-edit/scripts/render.py /home/user/reels/work/plan.json --preview
+   ffmpeg -y -v error -ss 0.5 -i /home/user/reels/output/reel_v1_preview.mp4 -frames:v 1 /home/user/reels/work/f.jpg
+   ```
+6. **本番書き出し** — `--preview` なしで実行。`reel-analyze` で完成品を分析し、尺・1080x1920・ラウドネス(-14 LUFS前後)を確認してから SendUserFile でユーザーに渡す。
+7. 修正依頼はプランを編集して再書き出し（`reel_v2.mp4` のようにバージョンを上げる）。
+
+## プランの項目
+トップレベル:
+| キー | 説明 | 既定 |
+|---|---|---|
+| `output` | 出力パス | `output.mp4` |
+| `fps` | フレームレート | 30 |
+| `loudness` | 目標ラウドネス(LUFS) | -14 |
+| `transition` | `{"type": "none"|"fade"|"slideleft"|"slideup"|"circleopen"|"wipeleft"|"dissolve"…, "duration": 秒}` ※ffmpeg xfade の種類 | none |
+| `bgm` | `{"src", "start"(曲の開始秒), "volume"(0.15〜0.35), "duck"(声に合わせて下げる), "fade_in", "fade_out"}` | なし |
+| `voice_volume` | 素材音声の音量 | 1.0 |
+| `voiceover` | アフレコ/ナレーション音声 `{"src", "start"(秒), "volume"}`。BGMのダッキングにも効く | なし |
+| `captions` | ASSファイルのパス、または `reel-captions` 形式の `{"items": [...]}` を直接 | なし |
+
+クリップ (`clips[]`):
+| キー | 説明 |
+|---|---|
+| `src` | 動画 or 画像(jpg/png) |
+| `in` / `out` | 使う区間(秒、元素材の時間) |
+| `duration` | 画像のときの表示秒数 |
+| `speed` | 再生速度（0.5=スロー、1.5〜2=早送り。音声もピッチ維持で追従） |
+| `fit` | `cover`(既定:画面いっぱいに切り抜き) / `blur`(横動画をぼかし背景つきで全体表示) / `contain`(黒帯) |
+| `focus_x` | cover時の切り抜き横位置 0.0(左)〜1.0(右)。人物が端にいる横動画で使う |
+| `zoom` | 固定ズーム倍率 (1.1 など。パンチインに) |
+| `kenburns` | `[開始倍率, 終了倍率]` ゆっくりズーム。写真や静かなショットに |
+| `eq` | 色調整 `{"brightness":0.03,"contrast":1.08,"saturation":1.15}` |
+| `hflip` | 左右反転 |
+| `mute` / `volume` | 素材音声の消音 / 音量 |
+
+## リール編集の定石（参考動画がないときの既定）
+- 尺は **7〜30秒**が基本。冒頭 **1秒以内**にフック（動き＋大見出しテロップ）。
+- カットは **0.8〜2秒**ごと。BGMのビート（2拍 or 4拍）に合わせると気持ちいい。
+- 同じ画角が続くときは `zoom: 1.1〜1.2` のパンチインで変化をつける。
+- 最後は保存・フォローを促すテロップ（CTA）か、冒頭にループして繋がる画で終える。
+- BGM は声がある場合 `volume 0.15〜0.25 + duck: true`、声がない場合 `0.6〜1.0`。
+- 書き出し仕様: H.264 High / 1080x1920 / 30fps / AAC 48kHz / -14 LUFS / faststart（Instagram推奨に準拠）。
+
+## 注意
+- 著作権: 参考リールの映像・音源をそのまま使わない。BGMは gen_bgm.py の自作曲、ユーザーが権利を持つ音源、または投稿時にInstagramアプリ内の楽曲を付ける運用（その場合はBGMなしで書き出す）のどれかにする。
+- 見本: `/home/user/reels/samples/plans/*.json` に3パターン（pop＝ナレーション＋自動テロップ、lofi＝Vlog、cinematic＝メッセージ系）のプランがある。新しいリールはこれを複製して作ると速い。
+- `librosa` / `faster-whisper` はコンテナ再起動で消えるので、使う前に `pip install` し直す。
+- エラー時は render.py が失敗した ffmpeg コマンドとログ末尾を表示する。`--keep` で中間ファイルを残せる。

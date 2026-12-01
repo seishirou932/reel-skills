@@ -1,0 +1,6 @@
+__pycache__/
+samples/assets/
+samples/out/
+reels/
+*.mp4
+!samples/**/*.json
