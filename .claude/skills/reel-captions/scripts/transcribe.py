@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """動画の音声を文字起こしして、make_ass.py 用の captions.json を作る (faster-whisper)。
 
-usage: python3 transcribe.py VIDEO -o captions.json [--model small] [--max-chars 14] [--style telop]
+usage: python3 transcribe.py VIDEO -o captions.json [--model small] [--max-chars 14] [--style telop] [--words]
 
 必要: pip install faster-whisper
       初回はモデルを huggingface.co からダウンロードする(ネットワーク許可が必要)。
@@ -21,7 +21,7 @@ def load_audio(path, sr=16000):
 
 def split_segment(words, max_chars):
     """単語タイムスタンプを使って、max_chars 文字以内の短いテロップに分割する。"""
-    chunks, cur, start = [], "", None
+    chunks, cur, start, ws = [], "", None, []
     for w in words:
         t = w.word.strip()
         if not t:
@@ -29,15 +29,16 @@ def split_segment(words, max_chars):
         if start is None:
             start = w.start
         if cur and len(cur) + len(t) > max_chars:
-            chunks.append((start, prev_end, cur))
-            cur, start = "", w.start
+            chunks.append((start, prev_end, cur, ws))
+            cur, start, ws = "", w.start, []
         cur += t
         prev_end = w.end
+        ws.append({"w": t, "start": round(w.start, 2), "end": round(w.end, 2)})
         if t[-1] in "。！？!?、,":
-            chunks.append((start, prev_end, cur.rstrip("、,")))
-            cur, start = "", None
+            chunks.append((start, prev_end, cur.rstrip("、,"), ws))
+            cur, start, ws = "", None, []
     if cur:
-        chunks.append((start, prev_end, cur))
+        chunks.append((start, prev_end, cur, ws))
     return chunks
 
 
@@ -49,6 +50,8 @@ def main():
     ap.add_argument("--lang", default="ja")
     ap.add_argument("--max-chars", type=int, default=14)
     ap.add_argument("--style", default="telop")
+    ap.add_argument("--words", action="store_true",
+                    help="各テロップに単語ごとの時刻(words)を残す。カラオケ字幕・1語ずつ表示に使う")
     ap.add_argument("--prompt", default=None,
                     help="固有名詞や表記の手がかり (例: 'ジム、プロテイン、筋トレ')")
     a = ap.parse_args()
@@ -63,9 +66,12 @@ def main():
                                vad_filter=True, initial_prompt=prompt)
     items = []
     for s in segs:
-        for st, en, text in split_segment(s.words or [], a.max_chars):
-            items.append({"start": round(st, 2), "end": round(en + 0.08, 2),
-                          "text": text.rstrip("。"), "style": a.style})
+        for st, en, text, ws in split_segment(s.words or [], a.max_chars):
+            it = {"start": round(st, 2), "end": round(en + 0.08, 2),
+                  "text": text.rstrip("。"), "style": a.style}
+            if a.words:
+                it["words"] = ws
+            items.append(it)
     # 隣り合うテロップの隙間が短ければ詰めて、チラつきを防ぐ
     for i in range(len(items) - 1):
         if items[i + 1]["start"] - items[i]["end"] < 0.25:

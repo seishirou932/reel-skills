@@ -98,6 +98,8 @@ def render_segment(i, c, W, H, FPS, tmp, base_dir, crf, preset):
         v.append("hflip")
     if "eq" in c:  # 例: {"brightness":0.03,"contrast":1.1,"saturation":1.2}
         v.append("eq=" + ":".join(f"{k}={val}" for k, val in c["eq"].items()))
+    if c.get("vf"):  # 追加の ffmpeg フィルタ (例 "hue=s=0,noise=alls=12:allf=t")。演出用
+        v.append(c["vf"])
     v.append(f"fps={FPS},setsar=1,format=yuv420p")
     vf = "[0:v]" + ",".join(v) + "[v]"
 
@@ -183,6 +185,8 @@ def look_filters(look):
         f.append(f"vignette=angle={0.3 + float(look['vignette'])}")
     if look.get("grain"):
         f.append(f"noise=alls={look['grain']}:allf=t")
+    # 任意の ffmpeg フィルタを全体に足す。時間指定は enable='between(t,a,b)' で
+    f += list(look.get("vf", []))
     fl = look.get("flashes") or []
     if fl:  # 指定秒に白く光るフラッシュ
         e = "+".join(f"0.55*exp(-pow((t-{float(x):.3f})/0.07,2))" for x in fl)
@@ -206,9 +210,11 @@ def finalize(joined, plan, base_dir, tmp, out, crf, preset, W, H):
     # 2) オーバーレイ (キラキラ等の透過動画)。テロップより下に重ねる
     for k, ov in enumerate(plan.get("overlays", [])):
         st = float(ov.get("start", 0))
-        cmd += ["-i", _p(base_dir, ov["src"])]
         dur = ov.get("duration")
         en = st + float(dur) if dur else total
+        if is_image(ov["src"]):  # 透過PNGの図解・ボード等は表示時間ぶんループさせる
+            cmd += ["-loop", "1", "-t", f"{en - st:.3f}"]
+        cmd += ["-i", _p(base_dir, ov["src"])]
         op = float(ov.get("opacity", 1.0))
         fc.append(f"[{idx}:v]scale={1080}:{1920},format=rgba,"
                   f"colorchannelmixer=aa={op},setpts=PTS-STARTPTS+{st}/TB[ov{k}]")

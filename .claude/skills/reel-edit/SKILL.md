@@ -51,8 +51,8 @@ description: Instagramリール/TikTok/YouTubeショート向けの縦型動画(
 | `voice_volume` | 素材音声の音量 | 1.0 |
 | `voiceover` | アフレコ/ナレーション音声 `{"src", "start"(秒), "volume"}`。BGMのダッキングにも効く | なし |
 | `captions` | ASSファイルのパス、または `reel-captions` 形式の `{"items": [...]}` を直接 | なし |
-| `look` | 全体の画づくり（グロー・暖色・彩度・シャープ・周辺減光・粒子・フラッシュ）。詳細は `reel-effects` | なし |
-| `overlays` | 透過素材の重ね（キラキラ等）`[{"src","start","duration","opacity"}]` | なし |
+| `look` | 全体の画づくり（グロー・暖色・彩度・シャープ・周辺減光・粒子・フラッシュ）。詳細は `reel-effects`。`"vf": [ffmpegフィルタ, ...]` で任意のフィルタも足せる（`enable='between(t,a,b)'` で時間指定） | なし |
+| `overlays` | 透過素材の重ね（キラキラ等の .mov、図解・ボード等の 1080x1920 透過PNG）`[{"src","start","duration","opacity"}]` | なし |
 | `sfx` | 効果音 `[{"src","at","volume"}]` | なし |
 
 クリップ (`clips[]`):
@@ -72,8 +72,10 @@ description: Instagramリール/TikTok/YouTubeショート向けの縦型動画(
 | `punch_in` / `punch_duration` | 冒頭で寄って素早く等倍に戻る（例 1.18 / 0.3秒） |
 | `zoom_focus` | `zoom`・`kenburns`・`punch_in` の中心 `[x, y]`（0〜1）。目元へ寄るなら `[0.5, 0.25]` 付近 |
 | `transition` | このクリップ直前のカットだけトランジションを変える `{"type","duration"}` |
+| `vf` | 追加の ffmpeg フィルタ（例 白黒の監視カメラ風 `"hue=s=0,noise=alls=18:allf=t"`）。t はクリップの頭からの秒 |
 
 エフェクトを足すとき（パンチイン、白フラッシュ、グロー、指先の丸、キラキラ、効果音、顔を避けるテロップ）は **`reel-effects` スキル**の手順に従う。
+テロップの技法や画面演出（帯・章見出し・図解・グラフ・ビフォーアフター・監視カメラ風・グリッチ等）は **`reel-telop` スキル**を参照。
 
 ## リール編集の定石（参考動画がないときの既定）
 - 尺は **7〜30秒**が基本。冒頭 **1秒以内**にフック（動き＋大見出しテロップ）。

@@ -50,14 +50,15 @@ python3 .claude/skills/reel-captions/scripts/make_ass.py reels/work/captions.jso
 | `pillw` | 濃灰文字×白い箱 | 下 | bounce |
 | `label` | 細縁の小見出し | 下 | fade |
 
-アニメ: `pop` / `bounce` / `unfold` / `spread` / `typewriter`（1文字ずつ、`type_speed`）/ `fade` / `none`。
+アニメ: `pop` / `bounce` / `unfold` / `spread` / `typewriter`（1文字ずつ、`type_speed`）/ `karaoke`（話している単語の色が変わる、`hl`）/ `words`（1語ずつ出る）/ `fade` / `none`。`karaoke`/`words` は `transcribe.py --words` で単語の時刻を残すと発話に合う。
 図形（脈打つ丸 `ring`、進行バー `progress`）と、**顔を避ける自動配置**は `reel-effects` スキルを参照。
 
 各項目で `"pos": "top|center|bottom"`、`"marginv": 下からpx`、`"top": 上からpx`、`"anim"`、`"color": "#RRGGBB"`、`"wrap": 文字数` を上書きできる。改行は `\n`。
+凝ったテロップ用に `size` / `font` / `pos_xy` / `an` / `layer` / `tags`（ASS上書きタグ）/ `raw`（本文中のタグを有効化）/ `move`・`move_out`（イージング付き移動）も使える。**テロップ技法100選・演出16選と、各技法の設定例は `reel-telop` スキル**を参照。
 
 ## リールのテロップ設計ルール
 - **セーフゾーン**: 1080x1920 のうち、上 ~250px（ユーザー名等）・下 ~420px（キャプション・音源表示）・右 ~140px（いいね等ボタン）はUIに隠れる。既定位置はこれを避けてある。
-- 1枚のテロップは **12〜14文字×2行まで**。1枚の表示は最低0.8秒。
+- 1枚のテロップは **12〜14文字×2行まで**。1枚の表示は最低1秒（1秒4文字が目安）。詳しいルールは `reel-telop` の「必ず守るルール」。
 - 冒頭のフックは**1秒以内に表示**し、結論・ベネフィット・問いかけのどれかにする。
 - 強調は1画面1か所まで。色を増やしすぎない。
 - フォントは既定で IPAGothic。太いゴシックがほしい場合、ユーザーがフォント(.ttf/.otf)を用意すれば `~/.fonts/` に置いて `fc-cache -f` し、`--font "フォント名"` で指定できる（`fc-list :lang=ja` で名前確認）。
