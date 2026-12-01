@@ -17,6 +17,7 @@ captions.json の形式:
 }
 style: telop | hook | emphasis | box | small
 pos:   top | center | bottom (省略時は style の既定位置)
+marginv: 画面下端からの距離(px, 1920基準)。顔を避けて服の上などに置きたいときに使う
 anim:  pop | fade | none      (省略時は style の既定)
 """
 import argparse, json, re, sys
@@ -125,7 +126,10 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
         if st not in STYLES:
             sys.exit(f"unknown style: {st} (使えるのは {', '.join(STYLES)})")
         tags = ANIMS[it.get("anim", DEFAULT_ANIM[st])]
-        if "pos" in it:
+        if "marginv" in it:  # 下端からの距離(px)で位置を細かく指定 (顔を避けたいとき)
+            tags = "{\\an2}" + tags
+            margin = int(it["marginv"])
+        elif "pos" in it:
             al, mv = POS_ALIGN[it["pos"]]
             tags = "{\\an%d}" % al + tags
             margin = mv
