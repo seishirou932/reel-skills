@@ -1,0 +1,84 @@
+---
+name: reel-effects
+description: リールにエフェクトを加える。顔を自動検出してテロップが顔にかからない位置へ配置、パンチイン(寄りズーム)、目元などへの焦点ズーム、白フラッシュ/ズーム系トランジション、グロー(ふんわり光る美肌感)・暖色・シャープの画づくり、指先やポイントを示す脈打つ丸、進行バー、1文字ずつ出るテロップ・弾むテロップ、透過キラキラ素材、効果音(シュッ・ポン・キラーン)の自作と配置。「エフェクトを足して」「もっと凝った編集に」「顔にテロップがかからないように」「キラキラ」「効果音」「メリハリ」と言われたときに使う。reel-edit / reel-captions と組み合わせて使う。
+---
+
+# reel-effects — エフェクト・演出
+
+> パスはリポジトリのルートからの相対パス。作業は `reels/` 以下で行う。
+
+## 前提ツール
+```bash
+python3 -c "import cv2" 2>/dev/null || pip install -q "opencv-python-headless<5"   # 顔検出 (5.x は顔検出器が同梱されないので 4.x)
+```
+
+## 手順（エフェクト版を作る流れ）
+1. **下書き**: `reel-edit` のプランから `captions`/`look`/`overlays`/`sfx` を除いて書き出す（カット・速度・トランジション・ズームは本番と同じにする）。
+2. **ポイント位置の確認**: 丸を置きたい瞬間のフレームを座標グリッド付きで書き出し、Read で見て座標(1080x1920基準)を読む:
+   ```bash
+   ffmpeg -y -v error -ss 7.3 -i reels/output/draft.mp4 -frames:v 1 -vf "crop=1080:1080:0:120,drawgrid=w=60:h=60:t=1:c=white@0.35,drawgrid=w=300:h=300:t=3:c=yellow@0.8,scale=540:540" reels/work/grid.jpg
+   ```
+   上の例では表示1pxあたり2倍、y には切り抜きの120を足す。手は動くので、丸は「測った瞬間 ±0.6秒」だけ出す。
+3. **テロップを顔から逃がす**:
+   ```bash
+   python3 .claude/skills/reel-effects/scripts/face_safe.py reels/output/draft.mp4 reels/work/captions.json -o reels/work/captions_placed.json
+   ```
+   同じ start/end のテキストは1ブロックとして上から順に積み、顔の下の空き（UIに隠れる下420pxは除く）に置く。入らなければ顔の上、どちらも無理なら広い方。`top`/`marginv`/`pos` を手で指定した項目は動かさない。
+4. **素材を作る**:
+   ```bash
+   python3 .claude/skills/reel-effects/scripts/sfx.py reels/input/sfx            # 効果音一式
+   python3 .claude/skills/reel-effects/scripts/sparkle.py -o reels/input/sparkle.mov --seconds 3 --region 140,250,940,1100 --burst
+   ```
+5. **本番プラン**に `look` / `captions`(配置済み) / `overlays` / `sfx` を足して `render.py` で書き出す。
+6. **確認**: 要所のフレームを並べて Read で見る（丸が指先に乗っているか、テロップが顔にかかっていないか、キラキラが濁っていないか）。音量は -14 LUFS 前後。
+
+## 使えるエフェクト一覧
+
+### クリップ単位（`clips[]` のキー）
+| キー | 効果 | 例 |
+|---|---|---|
+| `punch_in` | 冒頭で寄った状態から素早く等倍に戻る（カットにメリハリ） | `1.15`〜`1.25` |
+| `punch_duration` | パンチインの長さ(秒) | `0.3` |
+| `zoom` + `zoom_focus` | 指定位置に寄る（目元アップなど）。focus は 0〜1 | `1.22`, `[0.6, 0.22]` |
+| `kenburns` | ゆっくりズーム | `[1.0, 1.06]` |
+| `transition` | **このクリップの直前のカット**のトランジション | `{"type":"fadewhite","duration":0.2}` |
+
+トランジションの種類（ffmpeg xfade）: `none`(ハードカット) / `fade` / `fadewhite`(白フラッシュ) / `fadeblack` / `dissolve` / `zoomin` / `slideup` / `slideleft` / `smoothleft` / `circleopen` / `radial` / `pixelize` など。
+**拍に合わせるとき**: トランジションの秒数ぶん、直前のクリップを長くする（`out` を `(小節長 + d) × speed` に）。ハードカットも内部では1フレーム重なる。
+
+### 全体の画づくり（プランの `look`）
+```json
+"look": {"glow": 0.22, "glow_radius": 28, "warmth": 0.035, "saturation": 1.06,
+         "contrast": 1.03, "sharpen": 0.35, "vignette": 0.12, "grain": 0, "flashes": [5.85]}
+```
+- 美容・セルフケア系: glow 0.18〜0.25 ＋ warmth 0.03 ＋ sharpen 0.3（肌はふんわり、目元はくっきり）
+- Vlog・エモ系: warmth 0.05、grain 4〜6、vignette 0.3
+- `flashes`: 指定秒に白く光る（カット以外の場所で光らせたいとき）
+
+### 重ね素材（プランの `overlays`）・効果音（`sfx`）
+```json
+"overlays": [{"src": "../input/sparkle.mov", "start": 14.5, "duration": 3.0, "opacity": 1.0}],
+"sfx": [{"src": "../input/sfx/sfx_pop.wav", "at": 2.73, "volume": 0.3}]
+```
+効果音の当て方の目安: テロップ・STEP番号の登場＝`pop`、ハードカット＝`swipe`、白フラッシュ/ズーム系＝`whoosh`（0.25秒前から）、締め＝`sparkle`、ポイント＝`ding`。音量は 0.25〜0.35（BGMより目立ちすぎない）。
+
+### テロップ演出（`reel-captions` の項目）
+- スタイル: `pill`(白文字×ピンク箱) / `pillw`(濃灰文字×白箱) / `label` / `hook` / `telop` / `emphasis` / `box` / `small`
+- アニメ: `pop` / `bounce`(弾む) / `unfold`(縦に開く) / `spread`(字間が詰まる・上品) / `typewriter`(1文字ずつ、`type_speed` 秒/字) / `fade`
+- 文字色の上書き: `"color": "#FF6FA8"`
+- 位置: `marginv`(下からpx) / `top`(上からpx) / `pos`
+- 図形:
+  - 脈打つ丸 `{"type":"ring","start","end","x","y","r":78,"width":6,"color":"#FFE3EE"}`
+  - 進行バー `{"type":"progress","start":0,"end":全長,"y":1515,"height":8,"color":"#FF8FB8"}`（y はUIに隠れない 1500 前後）
+
+## 定番レシピ: 美容ハウツー（3ステップ）
+- 冒頭: `pill`「3 STEP」＋`hook`(spread) のタイトル、punch_in 1.18、`pop` 音
+- 各STEP: `pill` の番号(bounce)＋`telop` の説明(typewriter)、指先に `ring`、カット頭に punch_in
+- 寄りカット: `zoom` 1.2〜1.25 ＋ `zoom_focus` で目元へ
+- STEP間: `fadewhite` 0.2 / `zoomin` 0.3 ＋ `whoosh`
+- 締め: `fadewhite` 0.35 → 笑顔 ＋ `sparkle.py --burst` ＋ `sparkle` 音 ＋「保存して…」
+- 全体: `look` を美容系設定、`progress` バー
+
+## 注意
+- Instagram のリンクはログイン必須で中身を取得できない。参考リールに合わせたいときは、ユーザーに**画面収録した動画**をアップロードしてもらい `reel-analyze` で分析する（映像・音声は流用しない）。
+- 丸の座標・テロップ配置は**完成と同じタイムラインの下書き**で決める（ズームやパンチインで顔の位置が変わるため）。

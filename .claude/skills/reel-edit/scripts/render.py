@@ -79,12 +79,21 @@ def render_segment(i, c, W, H, FPS, tmp, base_dir, crf, preset):
         if "focus_x" in c:  # 横動画を縦に切り抜くときの横位置 0.0(左)〜1.0(右)
             v[-1] = (f"scale={W}:{H}:force_original_aspect_ratio=increase,"
                      f"crop={W}:{H}:(iw-{W})*{float(c['focus_x'])}:(ih-{H})/2")
-    if kb:
-        z0, z1 = map(float, kb)
-        v.append(f"scale=w='trunc({W}*({z0}+({z1}-{z0})*t/{seg_len:.4f})/2)*2'"
-                 f":h=-2:eval=frame:flags=bicubic,crop={W}:{H}")
-    elif zoom != 1.0:
-        v.append(f"scale=trunc({W}*{zoom}/2)*2:-2,crop={W}:{H}")
+    punch = c.get("punch_in")  # 例: 1.25 → 冒頭0.3秒で1.25倍から等倍へ素早く戻る
+    pdur = float(c.get("punch_duration", 0.3))
+    fx, fy = c.get("zoom_focus", [0.5, 0.5])  # ズームの中心 (0〜1)。目元に寄るなら [0.5, 0.3] など
+    if kb or punch or zoom != 1.0:
+        terms = [f"{zoom}"]
+        if kb:
+            z0, z1 = map(float, kb)
+            terms.append(f"({z0}+({z1}-{z0})*t/{seg_len:.4f})")
+        if punch:
+            terms.append(f"(1+({float(punch)}-1)*pow(max(0,1-t/{pdur}),2))")
+        zexpr = "*".join(terms)
+        dyn = bool(kb or punch)
+        v.append(f"scale=w='trunc({W}*{zexpr}/2)*2':h=-2"
+                 + (":eval=frame" if dyn else "") + ":flags=bicubic,"
+                 f"crop={W}:{H}:'(iw-{W})*{fx}':'(ih-{H})*{fy}'")
     if c.get("hflip"):
         v.append("hflip")
     if "eq" in c:  # 例: {"brightness":0.03,"contrast":1.1,"saturation":1.2}
@@ -115,26 +124,34 @@ def render_segment(i, c, W, H, FPS, tmp, base_dir, crf, preset):
     return out, duration(out)
 
 
-def join(segs, lens, trans, tmp):
+def join(segs, lens, trans, tmp, clips, fps):
+    """trans: 全体の既定 {"type","duration"}。clips[k]["transition"] で k 番目の直前のカットを上書き。
+    type は ffmpeg xfade の名前 (fade, fadewhite, fadeblack, dissolve, zoomin, slideup,
+    smoothleft, circleopen, wipeleft, radial, pixelize など) または "none"。"""
     out = os.path.join(tmp, "joined.mp4")
-    ttype = trans.get("type", "none") if trans else "none"
-    if ttype == "none" or len(segs) == 1:
+    default = trans or {"type": "none"}
+    cuts = [clips[k].get("transition", default) for k in range(1, len(segs))]
+    if len(segs) == 1 or all(c.get("type", "none") == "none" for c in cuts):
         lst = os.path.join(tmp, "list.txt")
         with open(lst, "w") as f:
             f.writelines(f"file '{s}'\n" for s in segs)
         sh(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst,
             "-c", "copy", out])
         return out
-    d = float(trans.get("duration", 0.25))
     cmd = ["ffmpeg", "-y", "-v", "error"]
     for s in segs:
         cmd += ["-i", s]
     fc, vprev, aprev, t = [], "[0:v]", "[0:a]", lens[0]
     for k in range(1, len(segs)):
+        c = cuts[k - 1]
+        ttype = c.get("type", "none")
+        d = float(c.get("duration", 0.25))
+        if ttype == "none":  # ハードカット = 1フレームのフェード
+            ttype, d = "fade", 1.0 / fps
         t -= d
         vo, ao = f"[v{k}]", f"[a{k}]"
-        fc.append(f"{vprev}[{k}:v]xfade=transition={ttype}:duration={d}:offset={t:.4f}{vo}")
-        fc.append(f"{aprev}[{k}:a]acrossfade=d={d}{ao}")
+        fc.append(f"{vprev}[{k}:v]xfade=transition={ttype}:duration={d:.4f}:offset={t:.4f}{vo}")
+        fc.append(f"{aprev}[{k}:a]acrossfade=d={d:.4f}{ao}")
         vprev, aprev = vo, ao
         t += lens[k]
     cmd += ["-filter_complex", ";".join(fc), "-map", vprev, "-map", aprev,
@@ -144,9 +161,61 @@ def join(segs, lens, trans, tmp):
     return out
 
 
+def look_filters(look):
+    """全体の画づくり。look = {"glow":0.25,"warmth":0.04,"saturation":1.05,"contrast":1.03,
+    "brightness":0.01,"vignette":0.35,"grain":4,"sharpen":0.4,"flashes":[秒,...]}"""
+    f = []
+    if not look:
+        return f
+    eq = {k: look[k] for k in ("saturation", "contrast", "brightness", "gamma") if k in look}
+    if eq:
+        f.append("eq=" + ":".join(f"{k}={v}" for k, v in eq.items()))
+    if look.get("warmth"):
+        w = float(look["warmth"])
+        f.append(f"colorbalance=rm={w}:gm={w * 0.3}:bm={-w}:rh={w * 0.5}:bh={-w * 0.5}")
+    if look.get("glow"):
+        g = float(look["glow"])
+        f.append(f"format=gbrp,split[gl_a][gl_b];[gl_b]gblur=sigma={look.get('glow_radius', 30)}[gl_c];"
+                 f"[gl_a][gl_c]blend=all_mode=screen:all_opacity={g},format=yuv420p")
+    if look.get("sharpen"):
+        f.append(f"unsharp=5:5:{look['sharpen']}:5:5:0")
+    if look.get("vignette"):
+        f.append(f"vignette=angle={0.3 + float(look['vignette'])}")
+    if look.get("grain"):
+        f.append(f"noise=alls={look['grain']}:allf=t")
+    fl = look.get("flashes") or []
+    if fl:  # 指定秒に白く光るフラッシュ
+        e = "+".join(f"0.55*exp(-pow((t-{float(x):.3f})/0.07,2))" for x in fl)
+        f.append(f"eq=brightness='{e}':eval=frame")
+    return f
+
+
+def _p(base_dir, path):
+    return path if os.path.isabs(path) else os.path.join(base_dir, path)
+
+
 def finalize(joined, plan, base_dir, tmp, out, crf, preset, W, H):
     total = duration(joined)
     cmd = ["ffmpeg", "-y", "-v", "error", "-i", joined]
+    idx = 1
+    fc = []
+    # 1) 画づくり
+    lf = look_filters(plan.get("look"))
+    fc.append("[0:v]" + (",".join(lf) if lf else "null") + "[base0]")
+    vlast = "[base0]"
+    # 2) オーバーレイ (キラキラ等の透過動画)。テロップより下に重ねる
+    for k, ov in enumerate(plan.get("overlays", [])):
+        st = float(ov.get("start", 0))
+        cmd += ["-i", _p(base_dir, ov["src"])]
+        dur = ov.get("duration")
+        en = st + float(dur) if dur else total
+        op = float(ov.get("opacity", 1.0))
+        fc.append(f"[{idx}:v]scale={1080}:{1920},format=rgba,"
+                  f"colorchannelmixer=aa={op},setpts=PTS-STARTPTS+{st}/TB[ov{k}]")
+        fc.append(f"{vlast}[ov{k}]overlay=0:0:eof_action=pass:enable='between(t,{st},{en:.3f})'[base{k + 1}]")
+        vlast = f"[base{k + 1}]"
+        idx += 1
+    # 3) テロップ
     vchain = []
     cap = plan.get("captions")
     if cap:
@@ -157,21 +226,19 @@ def finalize(joined, plan, base_dir, tmp, out, crf, preset, W, H):
             ass = os.path.join(tmp, "captions.ass")
             sh([sys.executable, MAKE_ASS, cj, "-o", ass])
         else:
-            ass = cap if os.path.isabs(cap) else os.path.join(base_dir, cap)
+            ass = _p(base_dir, cap)
         esc = ass.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
         vchain.append(f"ass='{esc}'")
     if (W, H) != (1080, 1920):
         vchain.append(f"scale={W}:{H}")
     vchain.append("format=yuv420p")
-    fc = ["[0:v]" + ",".join(vchain) + "[v]"]
+    fc.append(vlast + ",".join(vchain) + "[v]")
 
+    # 4) 音: 素材音声 + アフレコ → BGM(ダッキング) → 効果音 → ラウドネス
     voice_vol = plan.get("voice_volume", 1.0)
-    idx = 1
-    # アフレコ(ナレーション)を素材音声に重ねる
     vo = plan.get("voiceover")
     if vo:
-        vsrc = vo["src"] if os.path.isabs(vo["src"]) else os.path.join(base_dir, vo["src"])
-        cmd += ["-i", vsrc]
+        cmd += ["-i", _p(base_dir, vo["src"])]
         ms = int(float(vo.get("start", 0)) * 1000)
         fc.append(f"[{idx}:a]aresample=48000,aformat=channel_layouts=stereo,"
                   f"volume={vo.get('volume', 1.0)},adelay={ms}|{ms},apad[vo]")
@@ -182,8 +249,7 @@ def finalize(joined, plan, base_dir, tmp, out, crf, preset, W, H):
         fc.append(f"[0:a]volume={voice_vol}[voicebus]")
     bgm = plan.get("bgm")
     if bgm:
-        bsrc = bgm["src"] if os.path.isabs(bgm["src"]) else os.path.join(base_dir, bgm["src"])
-        cmd += ["-stream_loop", "-1", "-ss", str(bgm.get("start", 0)), "-i", bsrc]
+        cmd += ["-stream_loop", "-1", "-ss", str(bgm.get("start", 0)), "-i", _p(base_dir, bgm["src"])]
         fo = float(bgm.get("fade_out", 1.0))
         b = (f"[{idx}:a]atrim=0:{total:.4f},asetpts=PTS-STARTPTS,"
              f"volume={bgm.get('volume', 0.25)},afade=t=in:d={bgm.get('fade_in', 0.3)},"
@@ -201,7 +267,21 @@ def finalize(joined, plan, base_dir, tmp, out, crf, preset, W, H):
         fc.append("[voice][bg]amix=inputs=2:duration=first:normalize=0[mix]")
     else:
         fc.append("[voicebus]anull[mix]")
-    alast = "[mix]"
+    sfx = plan.get("sfx", [])
+    if sfx:
+        labels = []
+        for k, e in enumerate(sfx):
+            cmd += ["-i", _p(base_dir, e["src"])]
+            ms = int(float(e["at"]) * 1000)
+            fc.append(f"[{idx}:a]aresample=48000,aformat=channel_layouts=stereo,"
+                      f"volume={e.get('volume', 0.5)},adelay={ms}|{ms}[sfx{k}]")
+            labels.append(f"[sfx{k}]")
+            idx += 1
+        fc.append("[mix]" + "".join(labels) +
+                  f"amix=inputs={len(labels) + 1}:duration=first:normalize=0[mix2]")
+        alast = "[mix2]"
+    else:
+        alast = "[mix]"
     lufs = plan.get("loudness", -14)
     fc.append(f"{alast}loudnorm=I={lufs}:TP=-1.5:LRA=11,aresample=48000[a]")
 
@@ -242,7 +322,7 @@ def main():
                                   "fast" if not a.preview else "ultrafast")
             segs.append(s); lens.append(l)
             print(f"  clip {i}: {c['src']} → {l:.2f}s")
-        joined = join(segs, lens, plan.get("transition"), tmp)
+        joined = join(segs, lens, plan.get("transition"), tmp, plan["clips"], FPS)
         finalize(joined, plan, base_dir, tmp, out, crf, preset, outW, outH)
     finally:
         if a.keep:

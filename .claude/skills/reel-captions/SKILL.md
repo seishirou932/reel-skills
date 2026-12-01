@@ -46,8 +46,14 @@ python3 .claude/skills/reel-captions/scripts/make_ass.py reels/work/captions.jso
 | `emphasis` | キーワード強調（赤・白縁） | 中央 | pop |
 | `box` | 座布団付き（半透明黒背景） | 下 | fade |
 | `small` | 注釈・出典 | 下 | fade |
+| `pill` | 白文字×ピンクの箱（STEP番号・ラベル） | 下 | bounce |
+| `pillw` | 濃灰文字×白い箱 | 下 | bounce |
+| `label` | 細縁の小見出し | 下 | fade |
 
-各項目で `"pos": "top|center|bottom"`、`"anim": "pop|fade|none"`、`"wrap": 文字数` を上書きできる。改行は `\n`。
+アニメ: `pop` / `bounce` / `unfold` / `spread` / `typewriter`（1文字ずつ、`type_speed`）/ `fade` / `none`。
+図形（脈打つ丸 `ring`、進行バー `progress`）と、**顔を避ける自動配置**は `reel-effects` スキルを参照。
+
+各項目で `"pos": "top|center|bottom"`、`"marginv": 下からpx`、`"top": 上からpx`、`"anim"`、`"color": "#RRGGBB"`、`"wrap": 文字数` を上書きできる。改行は `\n`。
 
 ## リールのテロップ設計ルール
 - **セーフゾーン**: 1080x1920 のうち、上 ~250px（ユーザー名等）・下 ~420px（キャプション・音源表示）・右 ~140px（いいね等ボタン）はUIに隠れる。既定位置はこれを避けてある。

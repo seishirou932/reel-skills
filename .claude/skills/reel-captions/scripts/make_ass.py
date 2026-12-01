@@ -32,13 +32,27 @@ STYLES = {
     "emphasis": (124, "&H000040FF", "&H00FFFFFF", "&H80000000", -1, 7, 0, 5, 0),
     "box":      (64, "&H00FFFFFF", "&HB0000000", "&HB0000000", -1, 18, 0, 2, 560),
     "small":    (48, "&H00FFFFFF", "&H00000000", "&H80000000", 0, 4, 0, 2, 480),
+    # 座布団(背景ボックス)系: BorderStyle=3 では OutlineColour が箱の色
+    "pill":     (68, "&H00FFFFFF", "&H00A070F0", "&H00000000", -1, 16, 0, 2, 560),  # 白文字×ピンク箱
+    "pillw":    (68, "&H00333333", "&H00FFFFFF", "&H00000000", -1, 16, 0, 2, 560),  # 濃灰文字×白箱
+    "label":    (58, "&H00FFFFFF", "&H00000000", "&H80000000", -1, 3, 0, 2, 560),   # 細縁の小見出し
 }
-DEFAULT_ANIM = {"telop": "fade", "hook": "pop", "emphasis": "pop", "box": "fade", "small": "fade"}
+BOX_STYLES = {"box", "pill", "pillw"}
+DEFAULT_ANIM = {"telop": "fade", "hook": "pop", "emphasis": "pop", "box": "fade", "small": "fade",
+                "pill": "bounce", "pillw": "bounce", "label": "fade"}
 POS_ALIGN = {"top": (8, 330), "center": (5, 0), "bottom": (2, 560)}
 ANIMS = {
     "none": "",
     "fade": r"{\fad(120,120)}",
     "pop": r"{\fad(60,100)\fscx60\fscy60\t(0,110,\fscx112\fscy112)\t(110,200,\fscx100\fscy100)}",
+    # 弾むように出る
+    "bounce": r"{\fad(40,100)\fscx0\fscy0\t(0,140,\fscx118\fscy118)\t(140,230,\fscx94\fscy94)\t(230,300,\fscx100\fscy100)}",
+    # 縦に開いて出る
+    "unfold": r"{\fad(40,100)\fscy0\t(0,180,\fscy100)}",
+    # 字間が詰まりながら出る(上品)
+    "spread": r"{\fad(150,150)\fsp18\t(0,350,\fsp2)}",
+    # 1文字ずつ出る (typewriter は別処理)
+    "typewriter": "",
 }
 
 
@@ -104,6 +118,50 @@ def parse_srt(path):
     return items
 
 
+def ass_color(hexrgb, alpha=0):
+    h = hexrgb.lstrip("#")
+    r, g, b = h[0:2], h[2:4], h[4:6]
+    return f"&H{alpha:02X}{b}{g}{r}&".upper().replace("&H", "&H", 1)
+
+
+def circle_path(r):
+    """半径 r の円。libass は負の座標を含む図形の基準点がずれるので、(r, r) を中心に描く。"""
+    k = 0.5523 * r
+    c = lambda v: f"{v + r:.1f}"
+    return (f"m {c(0)} {c(-r)} b {c(k)} {c(-r)} {c(r)} {c(-k)} {c(r)} {c(0)} "
+            f"b {c(r)} {c(k)} {c(k)} {c(r)} {c(0)} {c(r)} "
+            f"b {c(-k)} {c(r)} {c(-r)} {c(k)} {c(-r)} {c(0)} "
+            f"b {c(-r)} {c(-k)} {c(-k)} {c(-r)} {c(0)} {c(-r)}")
+
+
+def ring_event(it):
+    """指先やポイントを示す、脈打つ丸。{"type":"ring","start","end","x","y","r":70,"color":"#FFFFFF"}
+    x,y は 1080x1920 上の座標。"""
+    r = float(it.get("r", 70)); col = ass_color(it.get("color", "#FFFFFF"))
+    width = float(it.get("width", 7))
+    dur = int((float(it["end"]) - float(it["start"])) * 1000)
+    pulse = ""
+    period = int(it.get("period", 700))
+    for t0 in range(0, max(dur - period, 0) + 1, period):
+        pulse += f"\\t({t0},{t0 + period // 2},\\fscx112\\fscy112)\\t({t0 + period // 2},{t0 + period},\\fscx100\\fscy100)"
+    tags = (f"{{\\an5\\pos({it['x']},{it['y']})\\1a&HFF&\\3c{col}\\bord{width}\\shad0"
+            f"\\blur1.5\\fad(120,150)\\fscx40\\fscy40\\t(0,180,\\fscx100\\fscy100){pulse}\\p1}}")
+    return (f"Dialogue: 2,{ts(it['start'])},{ts(it['end'])},telop,,0,0,0,,"
+            f"{tags}{circle_path(r)}{{\\p0}}\n")
+
+
+def progress_event(it):
+    """動画の進み具合を示すバー。{"type":"progress","start":0,"end":17.5,"y":1500,"height":10,"color":"#FF8FB8"}"""
+    y = int(it.get("y", 1500)); h = int(it.get("height", 10))
+    col = ass_color(it.get("color", "#FFFFFF"))
+    dur = int((float(it["end"]) - float(it["start"])) * 1000)
+    x0 = int(it.get("margin", 0)); w = 1080 - 2 * x0
+    tags = (f"{{\\an7\\pos({x0},{y})\\1c{col}\\bord0\\shad0\\fscx0"
+            f"\\t(0,{dur},\\fscx100)\\p1}}")
+    return (f"Dialogue: 2,{ts(it['start'])},{ts(it['end'])},telop,,0,0,0,,"
+            f"{tags}m 0 0 l {w} 0 {w} {h} 0 {h}{{\\p0}}\n")
+
+
 def build(items, font, wrap_n, default_style):
     head = f"""[Script Info]
 ScriptType: v4.00+
@@ -117,18 +175,31 @@ YCbCr Matrix: TV.709
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 """
     for name, (size, pc, oc, bc, bold, bord, shad, align, mv) in STYLES.items():
-        border_style = 3 if name == "box" else 1
+        border_style = 3 if name in BOX_STYLES else 1
         head += (f"Style: {name},{font},{size},{pc},&H000000FF,{oc},{bc},{bold},0,0,0,"
                  f"100,100,2,0,{border_style},{bord},{shad},{align},90,140,{mv},1\n")
     ev = "\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
     for it in items:
+        kind = it.get("type", "text")
+        if kind == "ring":
+            ev += ring_event(it)
+            continue
+        if kind == "progress":
+            ev += progress_event(it)
+            continue
         st = it.get("style", default_style)
         if st not in STYLES:
             sys.exit(f"unknown style: {st} (使えるのは {', '.join(STYLES)})")
-        tags = ANIMS[it.get("anim", DEFAULT_ANIM[st])]
+        anim = it.get("anim", DEFAULT_ANIM[st])
+        tags = ANIMS[anim]
+        if "color" in it:  # 文字色を上書き (#RRGGBB)
+            tags = "{\\1c%s}" % ass_color(it["color"]) + tags
         if "marginv" in it:  # 下端からの距離(px)で位置を細かく指定 (顔を避けたいとき)
             tags = "{\\an2}" + tags
             margin = int(it["marginv"])
+        elif "top" in it:  # 上端からの距離(px)
+            tags = "{\\an8}" + tags
+            margin = int(it["top"])
         elif "pos" in it:
             al, mv = POS_ALIGN[it["pos"]]
             tags = "{\\an%d}" % al + tags
@@ -136,8 +207,15 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
         else:
             margin = 0
         n = it.get("wrap", max(wrap_n - 2, 0) if st in ("hook", "emphasis") else wrap_n)
-        text = wrap(clean(it["text"]), n).replace("\n", "\\N")
-        ev += f"Dialogue: 0,{ts(it['start'])},{ts(it['end'])},{st},,0,0,{margin},,{tags}{text}\n"
+        text = wrap(clean(it["text"]), n)
+        if anim == "typewriter":
+            dur = float(it.get("type_speed", 0.06))
+            cs = max(1, int(dur * 100))
+            text = "{\\2a&HFF&}" + "".join(
+                ("\\N" if ch == "\n" else "{\\ko%d}%s" % (cs, ch)) for ch in text)
+        else:
+            text = text.replace("\n", "\\N")
+        ev += f"Dialogue: 1,{ts(it['start'])},{ts(it['end'])},{st},,0,0,{margin},,{tags}{text}\n"
     return head + ev
 
 
