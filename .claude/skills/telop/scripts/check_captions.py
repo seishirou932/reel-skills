@@ -62,7 +62,10 @@ def main():
                 report("ERROR", i, "11", f"行頭に「{l[0]}」", show)
         for k in range(len(plain) - 1):
             x, y = plain[k], plain[k + 1]
-            if x and y and x[-1].isascii() and x[-1].isalnum() and y[0].isascii() and y[0].isalnum():
+            # 元の文で空白なしに続いていた所で切れている場合だけ (単語間の空白で切るのは正しい)
+            flat = raw.replace("\n", "").replace("[[", "").replace("]]", "")
+            if (x and y and x[-1].isascii() and x[-1].isalnum() and y[0].isascii() and y[0].isalnum()
+                    and (x[-8:] + y[:8]) in flat):
                 report("ERROR", i, "21", "英単語・数字が行をまたいで分断されている", show)
         if re.search(r"[０-９]", raw):
             report("ERROR", i, "16", "全角数字がある (半角の算用数字に)", show)

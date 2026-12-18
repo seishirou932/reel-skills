@@ -8,7 +8,13 @@ description: 参考リール・素材動画を分析して編集の設計図を�
 > パスはリポジトリ（作業ディレクトリ）のルートからの相対パス。素材は `reels/input/`、作業ファイルは `reels/work/`、完成品は `reels/output/` に置く（`mkdir -p reels/{input,work,output}`）。
 
 ## 前提
-- InstagramなどのSNSはこの環境から直接取得できないことが多い。**動画ファイルはユーザーにアップロードしてもらう**（`reels/input/` に置くよう案内）。
+- InstagramなどのSNSはこの環境から直接取得できないことが多い（ログイン必須）。**動画ファイルはユーザーにアップロードしてもらう**。
+- Google Drive の素材: コネクタで一覧を確認し、10MB以下は `download_file_content` で取得、それより大きいものはフォルダごと zip で Drive からダウンロードしてチャットに添付してもらう（手順は リポジトリ直下の `CLAUDE.md`）。
+- 素材が多いときは、クリップごとに8コマの一覧（時刻入り）を作って中身を把握する:
+  ```bash
+  ffmpeg -y -v error -i CLIP -vf "fps=8/長さ秒,scale=-2:300,drawtext=fontfile=/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf:text='%{pts\:hms}':x=4:y=4:fontsize=16:fontcolor=yellow:box=1:boxcolor=black@0.6,tile=8x1:padding=2" -frames:v 1 sheet.jpg
+  ```
+  縦素材・横素材はそれぞれまとめて縦に並べて見る（幅が違うと並べられない）。
 - 他人のリールは「構成・テンポの参考」として分析するだけにし、映像・音声そのものを再利用しない。ユーザー自身の素材で同じ雰囲気を再現する。
 
 ## 手順
