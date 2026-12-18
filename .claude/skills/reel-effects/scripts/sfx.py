@@ -8,6 +8,7 @@ usage: python3 sfx.py OUT_DIR [--kinds whoosh,pop,sparkle,ding,click,swipe]
   sparkle : キラーン (締め・ビフォーアフター)
   ding    : チーン (ポイント・正解)
   click   : カチッ (切り替え・数字のカウント)
+  impact  : ドンッ (低いインパクト。打ち出し・ロゴの登場・場面の山場)
 """
 import argparse, os, wave
 import numpy as np
@@ -67,8 +68,17 @@ def click():
     return bp(rng.standard_normal(n), 1500, 6000) * env(n, 0.0005, 0.006)
 
 
+def impact():
+    n = int(1.8 * SR); t = np.arange(n) / SR; rng = np.random.default_rng(3)
+    f = 38 + 60 * np.exp(-t / 0.08)                      # 低音が下がりながら響く
+    boom = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.55)
+    hit = bp(rng.standard_normal(n), 60, 1800) * np.exp(-t / 0.05) * 0.6   # 頭のアタック
+    air = bp(rng.standard_normal(n), 2000, 9000) * np.exp(-t / 0.35) * 0.08 # 空気感
+    return (boom + hit + air) * np.minimum(t / 0.002, 1)
+
+
 KINDS = {"whoosh": whoosh, "swipe": lambda: whoosh(short=True), "pop": pop,
-         "sparkle": sparkle, "ding": ding, "click": click}
+         "sparkle": sparkle, "ding": ding, "click": click, "impact": impact}
 
 
 def save(path, x):

@@ -60,7 +60,7 @@ python3 -c "import cv2" 2>/dev/null || pip install -q "opencv-python-headless<5"
 "overlays": [{"src": "../input/sparkle.mov", "start": 14.5, "duration": 3.0, "opacity": 1.0}],
 "sfx": [{"src": "../input/sfx/sfx_pop.wav", "at": 2.73, "volume": 0.3}]
 ```
-効果音の当て方の目安: テロップ・STEP番号の登場＝`pop`、ハードカット＝`swipe`、白フラッシュ/ズーム系＝`whoosh`（0.25秒前から）、締め＝`sparkle`、ポイント＝`ding`。音量は 0.25〜0.35（BGMより目立ちすぎない）。
+効果音の当て方の目安: 打ち出し・ロゴの登場・山場＝`impact`（低いドンッ）、テロップ・STEP番号の登場＝`pop`、ハードカット＝`whoosh` か `swipe`（0.3秒前から）、スライド＝`swipe`、白フラッシュ/ズーム系＝`whoosh`、締め＝`sparkle`、ポイント＝`ding`。音量は 0.25〜0.35（BGMより目立ちすぎない）。
 
 ### テロップ演出（`reel-captions` の項目）
 - スタイル: `pill`(白文字×ピンク箱) / `pillw`(濃灰文字×白箱) / `label` / `hook` / `telop` / `emphasis` / `box` / `small`
@@ -70,6 +70,11 @@ python3 -c "import cv2" 2>/dev/null || pip install -q "opencv-python-headless<5"
 - 図形:
   - 脈打つ丸 `{"type":"ring","start","end","x","y","r":78,"width":6,"color":"#FFE3EE"}`
   - 進行バー `{"type":"progress","start":0,"end":全長,"y":1515,"height":8,"color":"#FF8FB8"}`（y はUIに隠れない 1500 前後）
+
+## 定番レシピ: 打ち出し（冒頭1秒）を強くする・単調にしない
+- 冒頭: `look.flashes: [0.04]`（白フラッシュから始まる）＋ `sfx impact` を 0.0秒 ＋ 最初のクリップに `punch_in 1.15, punch_duration 0.6`。最初のテロップは字間が広い状態から締まって現れる（`\\fsp14\\alpha&HFF&\\t(0,700,0.5,\\fsp3\\alpha&H00&)`）。
+- 切り替えを1種類にしない: 拍頭のハードカット（whoosh）→ ディゾルブ → スライド（smoothleft＋swipe）→ 白フラッシュ（fadewhite＋whoosh）…と変化をつけ、ところどころのクリップ頭にパンチイン。落ち着いた案件でも、ディゾルブだけが続くと単調になる。
+- 効果音は BGM より小さく（0.12〜0.38）、締めは sparkle で余韻。
 
 ## 定番レシピ: 美容ハウツー（3ステップ）
 - 冒頭: `pill`「3 STEP」＋`hook`(spread) のタイトル、punch_in 1.18、`pop` 音
