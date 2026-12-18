@@ -1,5 +1,5 @@
 {
- "output": "../output/store_tour_v8.mp4",
+ "output": "../output/store_tour_v9.mp4",
  "fps": 30,
  "loudness": -14,
  "clips": [
@@ -135,19 +135,19 @@
  },
  "captions": {
   "wrap": 13,
-  "font": "Noto Sans CJK JP",
+  "font": "Noto Serif CJK JP SemiBold",
   "items": [
    {
     "start": 0.3,
     "end": 7.4,
-    "text": "韓国発の先進\nビューティーケアを大阪で",
+    "text": "韓国発の\n先進ビューティーケアを大阪で",
     "style": "telop",
     "anim": "none",
     "wrap": 0,
     "align": 5,
     "x": 540,
     "y": 1080,
-    "tags": "\\fs110\\fsp2\\1c&HFFFFFF&\\bord2\\3c&H000000&\\3a&H80&\\shad0\\fad(500,400)"
+    "tags": "\\b0\\fs100\\fsp3\\1c&HFFFFFF&\\bord3\\3c&H000000&\\3a&H50&\\shad0\\fad(500,400)"
    },
    {
     "start": 7.5,
@@ -159,7 +159,7 @@
     "align": 5,
     "x": 540,
     "y": 960,
-    "tags": "\\fs150\\fsp2\\1c&HFFFFFF&\\bord2\\3c&H000000&\\3a&H80&\\shad0\\fad(500,400)"
+    "tags": "\\b0\\fs130\\fsp3\\1c&HFFFFFF&\\bord3\\3c&H000000&\\3a&H50&\\shad0\\fad(500,400)"
    },
    {
     "start": 10.833,
@@ -171,7 +171,7 @@
     "align": 5,
     "x": 540,
     "y": 960,
-    "tags": "\\fs150\\fsp2\\1c&HFFFFFF&\\bord2\\3c&H000000&\\3a&H80&\\shad0\\fad(500,400)"
+    "tags": "\\b0\\fs130\\fsp3\\1c&HFFFFFF&\\bord3\\3c&H000000&\\3a&H50&\\shad0\\fad(500,400)"
    },
    {
     "start": 14.167,
@@ -183,7 +183,7 @@
     "align": 5,
     "x": 540,
     "y": 960,
-    "tags": "\\fs130\\fsp2\\1c&HFFFFFF&\\bord2\\3c&H000000&\\3a&H80&\\shad0\\fad(500,400)"
+    "tags": "\\b0\\fs118\\fsp3\\1c&HFFFFFF&\\bord3\\3c&H000000&\\3a&H50&\\shad0\\fad(500,400)"
    },
    {
     "start": 19.167,
@@ -195,7 +195,7 @@
     "align": 5,
     "x": 540,
     "y": 960,
-    "tags": "\\fs150\\fsp2\\1c&HFFFFFF&\\bord2\\3c&H000000&\\3a&H80&\\shad0\\fad(500,400)"
+    "tags": "\\b0\\fs130\\fsp3\\1c&HFFFFFF&\\bord3\\3c&H000000&\\3a&H50&\\shad0\\fad(500,400)"
    },
    {
     "start": 22.5,
@@ -207,7 +207,7 @@
     "align": 5,
     "x": 540,
     "y": 960,
-    "tags": "\\fs150\\fsp2\\1c&HFFFFFF&\\bord2\\3c&H000000&\\3a&H80&\\shad0\\fad(500,400)"
+    "tags": "\\b0\\fs130\\fsp3\\1c&HFFFFFF&\\bord3\\3c&H000000&\\3a&H50&\\shad0\\fad(500,400)"
    },
    {
     "start": 29.167,
@@ -219,7 +219,7 @@
     "align": 5,
     "x": 540,
     "y": 960,
-    "tags": "\\fs140\\fsp2\\1c&HFFFFFF&\\bord2\\3c&H000000&\\3a&H80&\\shad0\\fad(500,400)"
+    "tags": "\\b0\\fs130\\fsp3\\1c&HFFFFFF&\\bord3\\3c&H000000&\\3a&H50&\\shad0\\fad(500,400)"
    },
    {
     "start": 36.433,
@@ -231,9 +231,9 @@
     "align": 5,
     "x": 540,
     "y": 1060,
-    "tags": "\\fs150\\fsp2\\1c&HFFFFFF&\\bord2\\3c&H000000&\\3a&H80&\\shad0\\fad(500,400)"
+    "tags": "\\b0\\fs130\\fsp3\\1c&HFFFFFF&\\bord3\\3c&H000000&\\3a&H50&\\shad0\\fad(500,400)"
    }
   ]
  },
- "_note": "店舗紹介レシピ (2026-12 美容サロン v8・シンプル白ゴシック)。72BPM。冒頭7.5秒・BGM start=3T-7.5。テロップは Noto Sans CJK JP Bold・白・影なし(\\shad0)・極細フチ(\\bord2, \\3a&H80&)・画面中央・素直なフェード。Noto CJK は fs の約0.7倍が字の幅なので、1行7字なら fs150、12字なら fs110 が画面幅の目安。詳細は docs/production-log.md"
+ "_note": "店舗紹介レシピ (2026-12 美容サロン v9・明朝・影なし)。72BPM。冒頭7.5秒・BGM start=3T-7.5。テロップは Noto Serif CJK JP SemiBold (\\b0)・白・影なし(\\shad0)・フチ3px半透明(\\3a&H50&)・画面中央・素直なフェード。fs: 1行7字=130、AI行=118、冒頭14字行=100。詳細は docs/production-log.md"
 }
