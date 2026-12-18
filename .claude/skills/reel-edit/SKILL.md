@@ -36,7 +36,7 @@ description: Instagramリール/TikTok/YouTubeショート向けの縦型動画(
    python3 .claude/skills/reel-edit/scripts/render.py reels/work/plan.json --preview
    ffmpeg -y -v error -ss 0.5 -i reels/output/reel_v1_preview.mp4 -frames:v 1 reels/work/f.jpg
    ```
-6. **本番書き出し** — `--preview` なしで実行。`reel-analyze` で完成品を分析し、尺・1080x1920・ラウドネス(-14 LUFS前後)を確認してから SendUserFile でユーザーに渡す。
+6. **本番書き出し** — `--preview` なしで実行。**映像と音声のストリーム長を確認する**（`ffprobe -v error -show_entries stream=codec_type,duration -of compact out.mp4`。映像だけ短いならトランジションのつなぎで途切れている）。`reel-analyze` で完成品を分析し、尺・1080x1920・ラウドネス(-14 LUFS前後)を確認してから SendUserFile でユーザーに渡す。
 7. 修正依頼はプランを編集して再書き出し（`reel_v2.mp4` のようにバージョンを上げる）。
 
 ## プランの項目
@@ -76,7 +76,7 @@ description: Instagramリール/TikTok/YouTubeショート向けの縦型動画(
 エフェクトを足すとき（パンチイン、白フラッシュ、グロー、指先の丸、キラキラ、効果音、顔を避けるテロップ）は **`reel-effects` スキル**の手順に従う。
 
 ## レシピ
-- **店舗紹介**: `templates/store_tour.plan.json`（実例と設定の理由は `docs/production-log.md`）。お客さんの動線順（ロゴ → ラウンジ → カウンセリング → 廊下 → 施術室 → 商品 → ロゴで締め）、cinematic 84BPM で1小節ごとのカット、英語の小見出し＋短い日本語のテロップ、エンドカードにキラキラ。
+- **店舗紹介**: `templates/store_tour.plan.json`（実例と設定の理由は `docs/production-log.md`）。お客さんの動線順（ロゴ → ラウンジ → カウンセリング → 廊下 → 施術室 → 商品 → ロゴで締め）、cinematic 72BPM（1小節3.33秒）で1小節ごとのカット、ほぼ等速＋ディゾルブ中心、日本語1行テロップをブラーインで、エンドカードにキラキラ（テンポを上げるなら 84BPM・1.25〜1.5倍）。
 
 ## リール編集の定石（参考動画がないときの既定）
 - 尺は **7〜30秒**が基本。冒頭 **1秒以内**にフック（動き＋大見出しテロップ）。

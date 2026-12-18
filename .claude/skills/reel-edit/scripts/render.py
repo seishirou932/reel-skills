@@ -6,7 +6,7 @@ usage: python3 render.py plan.json [--preview]
 
 plan.json の例は ../templates/plan.example.json を参照。
 """
-import argparse, json, os, shutil, subprocess, sys, tempfile
+import argparse, json, math, os, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAKE_ASS = os.path.join(HERE, "..", "..", "reel-captions", "scripts", "make_ass.py")
@@ -149,8 +149,11 @@ def join(segs, lens, trans, tmp, clips, fps):
         if ttype == "none":  # ハードカット = 1フレームのフェード
             ttype, d = "fade", 1.0 / fps
         t -= d
+        # 開始位置はフレーム境界に切り捨てる。四捨五入で直前の最終フレームより後ろになると、
+        # xfade が来ないフレームを待って映像がそこで途切れる (1フレームのハードカットで起きる)
+        off = max(0.0, math.floor(t * fps + 1e-6) / fps - 0.0005)
         vo, ao = f"[v{k}]", f"[a{k}]"
-        fc.append(f"{vprev}[{k}:v]xfade=transition={ttype}:duration={d:.4f}:offset={t:.4f}{vo}")
+        fc.append(f"{vprev}[{k}:v]xfade=transition={ttype}:duration={d:.4f}:offset={off:.4f}{vo}")
         fc.append(f"{aprev}[{k}:a]acrossfade=d={d:.4f}{ao}")
         vprev, aprev = vo, ao
         t += lens[k]

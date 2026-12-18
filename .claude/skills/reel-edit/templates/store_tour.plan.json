@@ -1,45 +1,46 @@
 {
- "output": "../output/store_tour_v1.mp4",
+ "output": "../output/store_tour_v2.mp4",
  "fps": 30,
  "loudness": -14,
  "clips": [
   {
    "src": "../input/DJI_20261204135209_0108_D.mp4",
    "in": 0.8,
-   "out": 5.686,
-   "speed": 1.5,
+   "out": 4.733,
+   "speed": 1.0,
    "mute": true
   },
   {
    "src": "../input/DJI_20261204142606_0119_D.mp4",
    "in": 3.0,
-   "out": 7.336,
-   "speed": 1.5,
+   "out": 6.833,
+   "speed": 1.0,
    "mute": true,
    "transition": {
-    "type": "hblur",
-    "duration": 0.4
+    "type": "dissolve",
+    "duration": 0.6
    }
   },
   {
    "src": "../input/IMG_9695.mov",
-   "in": 0.3,
-   "out": 3.507,
+   "in": 0.0,
+   "out": 3.533,
    "speed": 1.0,
    "mute": true,
    "focus_x": 0.32,
    "kenburns": [
     1.0,
-    1.06
+    1.05
    ],
    "transition": {
-    "type": "none"
+    "type": "dissolve",
+    "duration": 0.5
    }
   },
   {
    "src": "../input/IMG_9686.mov",
-   "in": 0.2,
-   "out": 3.09,
+   "in": 0.02,
+   "out": 3.387,
    "speed": 1.0,
    "mute": true,
    "kenburns": [
@@ -48,14 +49,14 @@
    ],
    "transition": {
     "type": "dissolve",
-    "duration": 0.35
+    "duration": 0.2
    }
   },
   {
    "src": "../input/IMG_9690.mov",
    "in": 0.0,
-   "out": 7.185,
-   "speed": 1.25,
+   "out": 7.067,
+   "speed": 1.0,
    "mute": true,
    "transition": {
     "type": "none"
@@ -63,44 +64,44 @@
   },
   {
    "src": "../input/IMG_9689.mov",
-   "in": 0.25,
-   "out": 3.507,
+   "in": 0.05,
+   "out": 3.417,
    "speed": 1.0,
    "mute": true,
    "kenburns": [
-    1.06,
+    1.05,
     1.0
    ],
-   "transition": {
-    "type": "none"
-   }
-  },
-  {
-   "src": "../input/DJI_20261204135138_0107_D.mp4",
-   "in": 4.0,
-   "out": 8.886,
-   "speed": 1.5,
-   "mute": true,
-   "transition": {
-    "type": "hblur",
-    "duration": 0.4
-   }
-  },
-  {
-   "src": "../input/DJI_20261204135244_0109_D.mp4",
-   "in": 2.0,
-   "out": 5.909,
-   "speed": 1.2,
-   "mute": true,
    "transition": {
     "type": "dissolve",
     "duration": 0.4
    }
   },
   {
+   "src": "../input/DJI_20261204135138_0107_D.mp4",
+   "in": 3.5,
+   "out": 7.433,
+   "speed": 1.0,
+   "mute": true,
+   "transition": {
+    "type": "none"
+   }
+  },
+  {
+   "src": "../input/DJI_20261204135244_0109_D.mp4",
+   "in": 2.0,
+   "out": 5.147,
+   "speed": 0.8,
+   "mute": true,
+   "transition": {
+    "type": "dissolve",
+    "duration": 0.6
+   }
+  },
+  {
    "src": "../input/IMG_9701.mov",
-   "in": 0.8,
-   "out": 3.657,
+   "in": 0.6,
+   "out": 3.933,
    "speed": 1.0,
    "mute": true,
    "fit": "blur",
@@ -109,8 +110,8 @@
     1.04
    ],
    "transition": {
-    "type": "fadewhite",
-    "duration": 0.4
+    "type": "dissolve",
+    "duration": 0.6
    }
   }
  ],
@@ -123,166 +124,122 @@
   "sharpen": 0.3
  },
  "bgm": {
-  "src": "../input/bgm_cinematic.mp3",
+  "src": "../input/bgm_cinematic72.mp3",
   "start": 0,
   "volume": 0.9,
   "duck": false,
-  "fade_in": 0.2,
-  "fade_out": 1.8
+  "fade_in": 0.4,
+  "fade_out": 2.2
  },
  "overlays": [
   {
    "src": "../input/sparkle_logo.mov",
-   "start": 25.714,
+   "start": 30.3,
    "duration": 2.8,
-   "opacity": 0.9
+   "opacity": 0.85
   }
  ],
  "sfx": [
   {
-   "src": "../input/sfx/sfx_whoosh.wav",
-   "at": 2.557,
-   "volume": 0.18
-  },
-  {
-   "src": "../input/sfx/sfx_whoosh.wav",
-   "at": 16.843,
-   "volume": 0.18
-  },
-  {
    "src": "../input/sfx/sfx_sparkle.wav",
-   "at": 25.614,
-   "volume": 0.22
+   "at": 30.2,
+   "volume": 0.2
   }
  ],
  "captions": {
   "wrap": 13,
   "items": [
    {
-    "start": 0.2,
-    "end": 2.857,
-    "text": "STORE TOUR",
-    "style": "label",
-    "anim": "spread",
-    "tags": "\\fsp6\\bord2\\shad2\\4a&H80&",
-    "marginv": 1010
-   },
-   {
-    "start": 0.2,
-    "end": 2.857,
-    "text": "（店名）の店内へ",
+    "start": 0.3,
+    "end": 3.333,
+    "text": "ようこそ （店名）へ",
     "style": "hook",
-    "anim": "spread",
-    "color": "#FFFFFF",
-    "tags": "\\bord4\\shad3\\4a&H80&",
-    "marginv": 880
+    "anim": "none",
+    "wrap": 0,
+    "marginv": 860,
+    "tags": "\\fsp4\\bord4\\shad3\\4a&H80&\\blur16\\alpha&H80&\\t(0,700,0.5,\\blur0\\alpha&H00&)\\fad(0,450)",
+    "color": "#FFFFFF"
    },
    {
-    "start": 2.857,
-    "end": 8.571,
-    "text": "LOUNGE",
-    "style": "label",
-    "anim": "spread",
-    "tags": "\\fsp6\\bord2\\shad2\\4a&H80&",
-    "marginv": 640
-   },
-   {
-    "start": 2.857,
-    "end": 8.571,
-    "text": "落ち着いた白のラウンジ",
+    "start": 3.333,
+    "end": 6.667,
+    "text": "白を基調にした明るい店内",
     "style": "telop",
-    "anim": "fade",
-    "tags": "\\bord3\\shad3\\4a&H80&",
-    "marginv": 540,
-    "wrap": 0
+    "anim": "none",
+    "wrap": 0,
+    "marginv": 560,
+    "tags": "\\fsp3\\bord3\\shad3\\4a&H80&\\blur14\\alpha&H80&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)"
    },
    {
-    "start": 8.571,
-    "end": 11.429,
-    "text": "COUNSELING",
-    "style": "label",
-    "anim": "spread",
-    "tags": "\\fsp6\\bord2\\shad2\\4a&H80&",
-    "marginv": 640
+    "start": 6.667,
+    "end": 10.0,
+    "text": "ゆったり座れるラウンジ",
+    "style": "telop",
+    "anim": "none",
+    "wrap": 0,
+    "marginv": 560,
+    "tags": "\\fsp3\\bord3\\shad3\\4a&H80&\\blur14\\alpha&H80&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)"
    },
    {
-    "start": 8.571,
-    "end": 11.429,
+    "start": 10.0,
+    "end": 13.333,
     "text": "カウンセリングスペース",
     "style": "telop",
-    "anim": "fade",
-    "tags": "\\bord3\\shad3\\4a&H80&",
-    "marginv": 540,
-    "wrap": 0
+    "anim": "none",
+    "wrap": 0,
+    "marginv": 560,
+    "tags": "\\fsp3\\bord3\\shad3\\4a&H80&\\blur14\\alpha&H80&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)"
    },
    {
-    "start": 11.429,
-    "end": 20.0,
-    "text": "TREATMENT ROOM",
-    "style": "label",
-    "anim": "spread",
-    "tags": "\\fsp6\\bord2\\shad2\\4a&H80&",
-    "marginv": 640,
-    "wrap": 0
-   },
-   {
-    "start": 11.429,
-    "end": 14.686,
-    "text": "アーチの廊下を抜けて",
+    "start": 13.333,
+    "end": 16.667,
+    "text": "アーチの廊下を抜けると",
     "style": "telop",
-    "anim": "fade",
-    "tags": "\\bord3\\shad3\\4a&H80&",
-    "marginv": 540,
-    "wrap": 0
+    "anim": "none",
+    "wrap": 0,
+    "marginv": 560,
+    "tags": "\\fsp3\\bord3\\shad3\\4a&H80&\\blur14\\alpha&H80&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)"
    },
    {
-    "start": 14.686,
-    "end": 20.0,
-    "text": "トリートメントルームへ",
+    "start": 16.667,
+    "end": 23.333,
+    "text": "落ち着いた施術ルーム",
     "style": "telop",
-    "anim": "fade",
-    "tags": "\\bord3\\shad3\\4a&H80&",
-    "marginv": 540,
-    "wrap": 0
+    "anim": "none",
+    "wrap": 0,
+    "marginv": 560,
+    "tags": "\\fsp3\\bord3\\shad3\\4a&H80&\\blur14\\alpha&H80&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)"
    },
    {
-    "start": 20.0,
-    "end": 22.857,
-    "text": "PRODUCTS",
-    "style": "label",
-    "anim": "spread",
-    "tags": "\\fsp6\\bord2\\shad2\\4a&H80&",
-    "marginv": 640
-   },
-   {
-    "start": 20.0,
-    "end": 22.857,
-    "text": "プロダクトも並びます",
+    "start": 23.333,
+    "end": 26.667,
+    "text": "プロダクトが並ぶ棚",
     "style": "telop",
-    "anim": "fade",
-    "tags": "\\bord3\\shad3\\4a&H80&",
-    "marginv": 540,
-    "wrap": 0
+    "anim": "none",
+    "wrap": 0,
+    "marginv": 560,
+    "tags": "\\fsp3\\bord3\\shad3\\4a&H80&\\blur14\\alpha&H80&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)"
    },
    {
-    "start": 25.714,
-    "end": 28.521,
-    "text": "保存して\nチェックしてね",
+    "start": 30.0,
+    "end": 33.283,
+    "text": "保存して\n来店の参考にしてね",
     "style": "hook",
-    "anim": "spread",
-    "color": "#FFFFFF",
-    "tags": "\\bord4\\shad3\\4a&H80&",
-    "marginv": 560
+    "anim": "none",
+    "wrap": 0,
+    "marginv": 560,
+    "tags": "\\fsp3\\bord4\\shad3\\4a&H80&\\blur16\\alpha&H80&\\t(0,700,0.5,\\blur0\\alpha&H00&)",
+    "color": "#FFFFFF"
    },
    {
     "type": "progress",
     "start": 0,
-    "end": 28.571,
+    "end": 33.333,
     "y": 1508,
     "height": 6,
     "color": "#E9DCC6"
    }
   ]
  },
- "_note": "店舗紹介レシピの実例 (2026-12 美容サロン)。84BPM=1小節2.857秒。clips の src/in/out と captions の文言を差し替えて使う。各クリップ長 = (小節数×2.857 + 次のトランジション秒) × speed。詳細は docs/production-log.md"
+ "_note": "店舗紹介レシピ (2026-12 美容サロン v2・ゆっくり版)。72BPM=1小節3.333秒、ほぼ等速、ディゾルブ中心。各クリップ長 = (小節数×3.333 + 次のトランジション秒) × speed。3秒台の短い素材の後はハードカット。テンポの速い版は v1 の設定 (84BPM・1.25〜1.5倍) を docs/production-log.md 参照"
 }
