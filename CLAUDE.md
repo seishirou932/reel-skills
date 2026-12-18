@@ -5,6 +5,7 @@ Instagram リールなど縦型動画を編集するリポジトリ。スキル�
 ## 作業を始める前に
 - **`docs/production-log.md` を読む**。過去の案件で使ったスキル・設定・判断が残っている。似た案件（例: 店舗紹介）はそのプランを流用する。
 - テロップは必ず `telop` スキルの「必ず守るルール（001–025）」に従い、`check_captions.py` で ERROR 0 にしてから書き出す。
+- 明朝体（高級感のあるテロップ）を使うときは、先に `apt-get install -y -q fonts-noto-cjk-extra` で Noto Serif CJK JP を入れる（新しいコンテナには入っていない）。
 
 ## 素材の受け取り
 1. Google Drive コネクタでフォルダを探して一覧とサイズを確認する。

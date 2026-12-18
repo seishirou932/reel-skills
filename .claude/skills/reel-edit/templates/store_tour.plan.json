@@ -1,5 +1,5 @@
 {
- "output": "../output/store_tour_v3.mp4",
+ "output": "../output/store_tour_v4.mp4",
  "fps": 30,
  "loudness": -14,
  "clips": [
@@ -103,7 +103,7 @@
   {
    "src": "../input/IMG_9699.mov",
    "in": 0.6,
-   "out": 3.933,
+   "out": 4.433,
    "speed": 1.0,
    "mute": true,
    "transition": {
@@ -131,7 +131,7 @@
   "volume": 0.9,
   "duck": false,
   "fade_in": 0.4,
-  "fade_out": 2.2
+  "fade_out": 2.4
  },
  "overlays": [
   {
@@ -154,12 +154,12 @@
    {
     "start": 0.3,
     "end": 3.333,
-    "text": "ようこそ （店名）へ",
+    "text": "-店名-",
     "style": "hook",
     "anim": "none",
     "wrap": 0,
     "marginv": 560,
-    "tags": "\\fsp4\\bord4\\shad3\\4a&H80&\\blur16\\alpha&H80&\\t(0,700,0.5,\\blur0\\alpha&H00&)\\fad(0,450)",
+    "tags": "\\b0\\fsp8\\bord4\\shad3\\4a&H80&\\blur16\\alpha&H80&\\t(0,700,0.5,\\blur0\\alpha&H00&)\\fad(0,450)",
     "color": "#FFFFFF"
    },
    {
@@ -170,7 +170,7 @@
     "anim": "none",
     "wrap": 0,
     "marginv": 560,
-    "tags": "\\fsp3\\bord3\\shad3\\4a&H80&\\blur14\\alpha&H80&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)"
+    "tags": "\\b0\\fsp3\\bord3\\shad3\\4a&H80&\\blur14\\alpha&H80&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)"
    },
    {
     "start": 6.667,
@@ -180,7 +180,7 @@
     "anim": "none",
     "wrap": 0,
     "marginv": 560,
-    "tags": "\\fsp3\\bord3\\shad3\\4a&H80&\\blur14\\alpha&H80&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)"
+    "tags": "\\b0\\fsp3\\bord3\\shad3\\4a&H80&\\blur14\\alpha&H80&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)"
    },
    {
     "start": 10.0,
@@ -190,7 +190,7 @@
     "anim": "none",
     "wrap": 0,
     "marginv": 560,
-    "tags": "\\fsp3\\bord3\\shad3\\4a&H80&\\blur14\\alpha&H80&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)"
+    "tags": "\\b0\\fsp3\\bord3\\shad3\\4a&H80&\\blur14\\alpha&H80&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)"
    },
    {
     "start": 13.333,
@@ -200,7 +200,7 @@
     "anim": "none",
     "wrap": 0,
     "marginv": 560,
-    "tags": "\\fsp3\\bord3\\shad3\\4a&H80&\\blur14\\alpha&H80&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)"
+    "tags": "\\b0\\fsp3\\bord3\\shad3\\4a&H80&\\blur14\\alpha&H80&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)"
    },
    {
     "start": 16.667,
@@ -210,38 +210,39 @@
     "anim": "none",
     "wrap": 0,
     "marginv": 560,
-    "tags": "\\fsp3\\bord3\\shad3\\4a&H80&\\blur14\\alpha&H80&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)"
+    "tags": "\\b0\\fsp3\\bord3\\shad3\\4a&H80&\\blur14\\alpha&H80&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)"
    },
    {
     "start": 23.333,
     "end": 26.667,
-    "text": "プロダクトが並ぶ棚",
+    "text": "プロダクトも充実",
     "style": "telop",
     "anim": "none",
     "wrap": 0,
     "marginv": 560,
-    "tags": "\\fsp3\\bord3\\shad3\\4a&H80&\\blur14\\alpha&H80&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)"
+    "tags": "\\b0\\fsp3\\bord3\\shad3\\4a&H80&\\blur14\\alpha&H80&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)"
    },
    {
     "start": 30.6,
-    "end": 33.283,
-    "text": "保存して\n来店の参考に",
+    "end": 33.783,
+    "text": "ご来店\nお待ちしております",
     "style": "hook",
     "anim": "none",
     "wrap": 0,
     "marginv": 560,
-    "tags": "\\fsp3\\bord4\\shad3\\4a&H80&\\blur16\\alpha&H80&\\t(0,700,0.5,\\blur0\\alpha&H00&)",
+    "tags": "\\b0\\fs80\\fsp4\\bord4\\shad3\\4a&H80&\\blur16\\alpha&H80&\\t(0,700,0.5,\\blur0\\alpha&H00&)",
     "color": "#FFFFFF"
    },
    {
     "type": "progress",
     "start": 0,
-    "end": 33.333,
+    "end": 33.833,
     "y": 1508,
     "height": 6,
     "color": "#E9DCC6"
    }
-  ]
+  ],
+  "font": "Noto Serif CJK JP SemiBold"
  },
- "_note": "店舗紹介レシピ (2026-12 美容サロン v3・ゆっくり版)。72BPM=1小節3.333秒、ほぼ等速、ディゾルブ中心。各クリップ長 = (小節数×3.333 + 次のトランジション秒) × speed。3秒台の短い素材の後はハードカット。映り込み(椅子など)は in をずらす＋ zoom/zoom_focus で端を切る。詳細は docs/production-log.md"
+ "_note": "店舗紹介レシピ (2026-12 美容サロン v4・ゆっくり＋明朝)。72BPM=1小節3.333秒、ほぼ等速、ディゾルブ中心。テロップは Noto Serif CJK JP SemiBold (apt: fonts-noto-cjk-extra)、各項目の tags 先頭に \\b0。各クリップ長 = (小節数×3.333 + 次のトランジション秒) × speed。詳細は docs/production-log.md"
 }
