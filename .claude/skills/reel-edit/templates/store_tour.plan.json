@@ -1,18 +1,18 @@
 {
- "output": "../output/store_tour_v5.mp4",
+ "output": "../output/store_tour_v6.mp4",
  "fps": 30,
  "loudness": -14,
  "clips": [
   {
    "src": "../input/DJI_20261204135209_0108_D.mp4",
-   "in": 7.5,
-   "out": 11.433,
+   "in": 8.5,
+   "out": 12.433,
    "speed": 1.0,
    "mute": true,
    "zoom": 1.12,
    "zoom_focus": [
     0.5,
-    0.2
+    0.95
    ]
   },
   {
@@ -110,10 +110,10 @@
     "type": "dissolve",
     "duration": 0.6
    },
-   "zoom": 1.1,
+   "zoom": 1.3,
    "zoom_focus": [
     0.5,
-    0.3
+    0.85
    ]
   }
  ],
@@ -135,7 +135,7 @@
  },
  "overlays": [
   {
-   "src": "../input/sparkle_logo2.mov",
+   "src": "../input/sparkle_logo3.mov",
    "start": 30.3,
    "duration": 2.8,
    "opacity": 0.85
@@ -158,11 +158,11 @@
     "style": "hook",
     "anim": "none",
     "wrap": 0,
-    "tags": "\\b0\\fs120\\fsp10\\bord2.5\\shad2\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\1a&H40&\\3a&H50&\\4a&H90&)\\fad(0,450)",
+    "tags": "\\b0\\fs140\\fsp12\\bord3\\shad3\\4a&H80&\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)",
     "color": "#FFFFFF",
     "align": 5,
     "x": 540,
-    "y": 1170
+    "y": 1040
    },
    {
     "start": 3.333,
@@ -171,7 +171,7 @@
     "style": "telop",
     "anim": "none",
     "wrap": 0,
-    "tags": "\\b0\\fs96\\fsp4\\bord2.5\\shad2\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\1a&H40&\\3a&H50&\\4a&H90&)\\fad(0,450)",
+    "tags": "\\b0\\fs120\\fsp4\\bord3\\shad3\\4a&H80&\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)",
     "align": 5,
     "x": 540,
     "y": 960
@@ -183,7 +183,7 @@
     "style": "telop",
     "anim": "none",
     "wrap": 0,
-    "tags": "\\b0\\fs96\\fsp4\\bord2.5\\shad2\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\1a&H40&\\3a&H50&\\4a&H90&)\\fad(0,450)",
+    "tags": "\\b0\\fs120\\fsp4\\bord3\\shad3\\4a&H80&\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)",
     "align": 5,
     "x": 540,
     "y": 960
@@ -195,7 +195,7 @@
     "style": "telop",
     "anim": "none",
     "wrap": 0,
-    "tags": "\\b0\\fs96\\fsp4\\bord2.5\\shad2\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\1a&H40&\\3a&H50&\\4a&H90&)\\fad(0,450)",
+    "tags": "\\b0\\fs120\\fsp4\\bord3\\shad3\\4a&H80&\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)",
     "align": 5,
     "x": 540,
     "y": 960
@@ -207,7 +207,7 @@
     "style": "telop",
     "anim": "none",
     "wrap": 0,
-    "tags": "\\b0\\fs96\\fsp4\\bord2.5\\shad2\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\1a&H40&\\3a&H50&\\4a&H90&)\\fad(0,450)",
+    "tags": "\\b0\\fs120\\fsp4\\bord3\\shad3\\4a&H80&\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)",
     "align": 5,
     "x": 540,
     "y": 960
@@ -219,7 +219,7 @@
     "style": "telop",
     "anim": "none",
     "wrap": 0,
-    "tags": "\\b0\\fs96\\fsp4\\bord2.5\\shad2\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\1a&H40&\\3a&H50&\\4a&H90&)\\fad(0,450)",
+    "tags": "\\b0\\fs120\\fsp4\\bord3\\shad3\\4a&H80&\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)",
     "align": 5,
     "x": 540,
     "y": 960
@@ -231,7 +231,7 @@
     "style": "telop",
     "anim": "none",
     "wrap": 0,
-    "tags": "\\b0\\fs96\\fsp4\\bord2.5\\shad2\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\1a&H40&\\3a&H50&\\4a&H90&)\\fad(0,450)",
+    "tags": "\\b0\\fs120\\fsp4\\bord3\\shad3\\4a&H80&\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)",
     "align": 5,
     "x": 540,
     "y": 960
@@ -243,11 +243,11 @@
     "style": "hook",
     "anim": "none",
     "wrap": 0,
-    "tags": "\\b0\\fs100\\fsp4\\bord2.5\\shad2\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\1a&H40&\\3a&H50&\\4a&H90&)\\fad(0,450)",
+    "tags": "\\b0\\fs108\\fsp4\\bord3\\shad3\\4a&H80&\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)",
     "color": "#FFFFFF",
     "align": 5,
     "x": 540,
-    "y": 1310
+    "y": 1150
    },
    {
     "type": "progress",
@@ -260,5 +260,5 @@
   ],
   "font": "Noto Serif CJK JP SemiBold"
  },
- "_note": "店舗紹介レシピ (2026-12 美容サロン v5・ゆっくり＋明朝＋中央大きめ半透明)。72BPM=1小節3.333秒、ほぼ等速、ディゾルブ中心。テロップは Noto Serif CJK JP SemiBold (apt: fonts-noto-cjk-extra)、96px・2行・画面中央 (align 5, x 540, y 960)、文字75%不透明 (\\1a&H40&)。ロゴが中央にあるカットだけロゴの真下に置く。詳細は docs/production-log.md"
+ "_note": "店舗紹介レシピ (2026-12 美容サロン v6・ゆっくり＋明朝＋中央に大きく)。72BPM=1小節3.333秒、ほぼ等速、ディゾルブ中心。テロップは Noto Serif CJK JP SemiBold、本文120px・2行・不透明・画面中央 (align 5, x 540, y 960)。ロゴのカットは zoom＋zoom_focus でロゴを画面上部へ寄せ、テロップはそのすぐ下 (y 1040〜1150)。詳細は docs/production-log.md"
 }
