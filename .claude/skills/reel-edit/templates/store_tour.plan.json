@@ -1,5 +1,5 @@
 {
- "output": "../output/store_tour_v4.mp4",
+ "output": "../output/store_tour_v5.mp4",
  "fps": 30,
  "loudness": -14,
  "clips": [
@@ -158,59 +158,71 @@
     "style": "hook",
     "anim": "none",
     "wrap": 0,
-    "marginv": 560,
-    "tags": "\\b0\\fsp8\\bord4\\shad3\\4a&H80&\\blur16\\alpha&H80&\\t(0,700,0.5,\\blur0\\alpha&H00&)\\fad(0,450)",
-    "color": "#FFFFFF"
+    "tags": "\\b0\\fs120\\fsp10\\bord2.5\\shad2\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\1a&H40&\\3a&H50&\\4a&H90&)\\fad(0,450)",
+    "color": "#FFFFFF",
+    "align": 5,
+    "x": 540,
+    "y": 1170
    },
    {
     "start": 3.333,
     "end": 6.667,
-    "text": "白を基調にした明るい店内",
+    "text": "白を基調にした\n明るい店内",
     "style": "telop",
     "anim": "none",
     "wrap": 0,
-    "marginv": 560,
-    "tags": "\\b0\\fsp3\\bord3\\shad3\\4a&H80&\\blur14\\alpha&H80&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)"
+    "tags": "\\b0\\fs96\\fsp4\\bord2.5\\shad2\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\1a&H40&\\3a&H50&\\4a&H90&)\\fad(0,450)",
+    "align": 5,
+    "x": 540,
+    "y": 960
    },
    {
     "start": 6.667,
     "end": 10.0,
-    "text": "ゆったり座れるラウンジ",
+    "text": "ゆったり座れる\nラウンジ",
     "style": "telop",
     "anim": "none",
     "wrap": 0,
-    "marginv": 560,
-    "tags": "\\b0\\fsp3\\bord3\\shad3\\4a&H80&\\blur14\\alpha&H80&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)"
+    "tags": "\\b0\\fs96\\fsp4\\bord2.5\\shad2\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\1a&H40&\\3a&H50&\\4a&H90&)\\fad(0,450)",
+    "align": 5,
+    "x": 540,
+    "y": 960
    },
    {
     "start": 10.0,
     "end": 13.333,
-    "text": "カウンセリングスペース",
+    "text": "カウンセリング\nスペース",
     "style": "telop",
     "anim": "none",
     "wrap": 0,
-    "marginv": 560,
-    "tags": "\\b0\\fsp3\\bord3\\shad3\\4a&H80&\\blur14\\alpha&H80&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)"
+    "tags": "\\b0\\fs96\\fsp4\\bord2.5\\shad2\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\1a&H40&\\3a&H50&\\4a&H90&)\\fad(0,450)",
+    "align": 5,
+    "x": 540,
+    "y": 960
    },
    {
     "start": 13.333,
     "end": 16.667,
-    "text": "アーチの廊下を抜けると",
+    "text": "アーチの廊下を\n抜けると",
     "style": "telop",
     "anim": "none",
     "wrap": 0,
-    "marginv": 560,
-    "tags": "\\b0\\fsp3\\bord3\\shad3\\4a&H80&\\blur14\\alpha&H80&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)"
+    "tags": "\\b0\\fs96\\fsp4\\bord2.5\\shad2\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\1a&H40&\\3a&H50&\\4a&H90&)\\fad(0,450)",
+    "align": 5,
+    "x": 540,
+    "y": 960
    },
    {
     "start": 16.667,
     "end": 23.333,
-    "text": "落ち着いた施術ルーム",
+    "text": "落ち着いた\n施術ルーム",
     "style": "telop",
     "anim": "none",
     "wrap": 0,
-    "marginv": 560,
-    "tags": "\\b0\\fsp3\\bord3\\shad3\\4a&H80&\\blur14\\alpha&H80&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)"
+    "tags": "\\b0\\fs96\\fsp4\\bord2.5\\shad2\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\1a&H40&\\3a&H50&\\4a&H90&)\\fad(0,450)",
+    "align": 5,
+    "x": 540,
+    "y": 960
    },
    {
     "start": 23.333,
@@ -219,8 +231,10 @@
     "style": "telop",
     "anim": "none",
     "wrap": 0,
-    "marginv": 560,
-    "tags": "\\b0\\fsp3\\bord3\\shad3\\4a&H80&\\blur14\\alpha&H80&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)"
+    "tags": "\\b0\\fs96\\fsp4\\bord2.5\\shad2\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\1a&H40&\\3a&H50&\\4a&H90&)\\fad(0,450)",
+    "align": 5,
+    "x": 540,
+    "y": 960
    },
    {
     "start": 30.6,
@@ -229,9 +243,11 @@
     "style": "hook",
     "anim": "none",
     "wrap": 0,
-    "marginv": 560,
-    "tags": "\\b0\\fs80\\fsp4\\bord4\\shad3\\4a&H80&\\blur16\\alpha&H80&\\t(0,700,0.5,\\blur0\\alpha&H00&)",
-    "color": "#FFFFFF"
+    "tags": "\\b0\\fs100\\fsp4\\bord2.5\\shad2\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\1a&H40&\\3a&H50&\\4a&H90&)\\fad(0,450)",
+    "color": "#FFFFFF",
+    "align": 5,
+    "x": 540,
+    "y": 1310
    },
    {
     "type": "progress",
@@ -244,5 +260,5 @@
   ],
   "font": "Noto Serif CJK JP SemiBold"
  },
- "_note": "店舗紹介レシピ (2026-12 美容サロン v4・ゆっくり＋明朝)。72BPM=1小節3.333秒、ほぼ等速、ディゾルブ中心。テロップは Noto Serif CJK JP SemiBold (apt: fonts-noto-cjk-extra)、各項目の tags 先頭に \\b0。各クリップ長 = (小節数×3.333 + 次のトランジション秒) × speed。詳細は docs/production-log.md"
+ "_note": "店舗紹介レシピ (2026-12 美容サロン v5・ゆっくり＋明朝＋中央大きめ半透明)。72BPM=1小節3.333秒、ほぼ等速、ディゾルブ中心。テロップは Noto Serif CJK JP SemiBold (apt: fonts-noto-cjk-extra)、96px・2行・画面中央 (align 5, x 540, y 960)、文字75%不透明 (\\1a&H40&)。ロゴが中央にあるカットだけロゴの真下に置く。詳細は docs/production-log.md"
 }
