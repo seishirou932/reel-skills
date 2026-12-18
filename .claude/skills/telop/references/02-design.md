@@ -88,7 +88,12 @@ ASS の色は `&HBBGGRR&`（青緑赤の順）。`"color"` などの JSON 側は
 - 原典: 上品で落ち着いた印象 ／「明朝体で上品に表示して」（作例: 明朝体のテロップです）
 - **目的**: 上品・高級・落ち着いた印象を出す。
 - **使う場面**: 美容・ラグジュアリー・旅・エッセイ調、店舗紹介、地名テロップ（P11）。「高級感のあるフォントに」と言われたらこれ。
-- **実装方法**: 新しいコンテナでは毎回導入が必要: `apt-get install -y -q fonts-noto-cjk-extra`（失敗したら `apt-get update -q` してから再実行）。captions の JSON に `"font": "Noto Serif CJK JP SemiBold"`（細めなら Medium）を書き、**各項目の `tags` の先頭に `\\b0`** を付ける（スタイルの太字指定で擬似ボールドになるのを防ぐ）。線が細いのでフチは細め（`\\bord3`）＋影（032）、字間を少し広げる（`\\fsp3`〜`\\fsp8`）。英字も同じ書体で上品に出る。実例は `reel-edit/templates/store_tour.plan.json`。
+- **実装方法**: 新しいコンテナでは毎回導入が必要（環境の setup script に入れてある）。
+  - **BIZ UDP明朝**（モリサワ、OFL）: `apt-get install -y -q fonts-morisawa-bizud-mincho` → `"font": "BIZ UDPMincho"`。画面表示向けに横画が太めで、細い線がつぶれにくい。Regular のみ。**同じ fs でも Noto より大きく出る**（92px ≒ Noto Serif の120px）。
+  - **Noto Serif CJK JP**（OFL）: `apt-get install -y -q fonts-noto-cjk-extra` → `"font": "Noto Serif CJK JP SemiBold"`（または Medium）。太さを選べる。
+  - どちらも各項目の `tags` の先頭に `\\b0` を付ける（スタイルの太字指定で擬似ボールドになるのを防ぐ）。線が細いのでフチは細め（`\\bord2`）＋やわらかい影（032）、字間を少し広げる（`\\fsp3`）。
+  - **「テロップ明朝」（フォントワークス）などの有償フォントはこちらで入手できない**。ライセンスのあるユーザーにフォントファイル（.otf/.ttf）をもらい、`~/.fonts/` に置いて `fc-cache -f`、`fc-list` で表示名を確認して `"font"` に指定する。もらえるまでは BIZ UDP明朝で代用する（コンセプトが近い）。
+  - 実例は `reel-edit/templates/store_tour.plan.json`。
 - **指示の例文**: 「明朝体で上品に表示して」／「テロップを高級感のあるフォントにして」
 
 ### 038 丸ゴシック ⬜

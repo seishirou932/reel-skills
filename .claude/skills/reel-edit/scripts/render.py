@@ -141,19 +141,26 @@ def join(segs, lens, trans, tmp, clips, fps):
     cmd = ["ffmpeg", "-y", "-v", "error"]
     for s in segs:
         cmd += ["-i", s]
-    fc, vprev, aprev, t = [], "[0:v]", "[0:a]", lens[0]
+    # concat と xfade を混ぜると時間の単位(timebase)が食い違うので、全入力を同じ単位にそろえる
+    fc = [f"[{k}:v]settb=AVTB[in{k}]" for k in range(len(segs))]
+    vprev, aprev, t = "[in0]", "[0:a]", lens[0]
     for k in range(1, len(segs)):
         c = cuts[k - 1]
         ttype = c.get("type", "none")
         d = float(c.get("duration", 0.25))
-        if ttype == "none":  # ハードカット = 1フレームのフェード
-            ttype, d = "fade", 1.0 / fps
+        vo, ao = f"[v{k}]", f"[a{k}]"
+        if ttype == "none":
+            # ハードカットは xfade を使わずにそのままつなぐ。1フレームの xfade だと、
+            # 直前クリップの最後のフレームちょうどで切り替えるときに映像が途切れる
+            fc.append(f"{vprev}{aprev}[in{k}][{k}:a]concat=n=2:v=1:a=1{vo}{ao}")
+            vprev, aprev = vo, ao
+            t += lens[k]
+            continue
         t -= d
         # 開始位置はフレーム境界に切り捨てる。四捨五入で直前の最終フレームより後ろになると、
         # xfade が来ないフレームを待って映像がそこで途切れる (1フレームのハードカットで起きる)
         off = max(0.0, math.floor(t * fps + 1e-6) / fps - 0.0005)
-        vo, ao = f"[v{k}]", f"[a{k}]"
-        fc.append(f"{vprev}[{k}:v]xfade=transition={ttype}:duration={d:.4f}:offset={off:.4f}{vo}")
+        fc.append(f"{vprev}[in{k}]xfade=transition={ttype}:duration={d:.4f}:offset={off:.4f}{vo}")
         fc.append(f"{aprev}[{k}:a]acrossfade=d={d:.4f}{ao}")
         vprev, aprev = vo, ao
         t += lens[k]

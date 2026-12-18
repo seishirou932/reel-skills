@@ -44,7 +44,7 @@ python3 -c "import cv2" 2>/dev/null || pip install -q "opencv-python-headless<5"
 | `transition` | **このクリップの直前のカット**のトランジション | `{"type":"fadewhite","duration":0.2}` |
 
 トランジションの種類（ffmpeg xfade）: `none`(ハードカット) / `fade` / `fadewhite`(白フラッシュ) / `fadeblack` / `dissolve` / `zoomin` / `slideup` / `slideleft` / `smoothleft` / `circleopen` / `radial` / `pixelize` など。
-**拍に合わせるとき**: トランジションの秒数ぶん、直前のクリップを長くする（`out` を `(小節長 + d) × speed` に）。ハードカットも内部では1フレーム重なる。
+**拍に合わせるとき**: トランジションの秒数ぶん、直前のクリップを長くする（`out` を `(小節長 + d) × speed` に）。ハードカット（none）は重ならずにそのままつながる。
 
 ### 全体の画づくり（プランの `look`）
 ```json

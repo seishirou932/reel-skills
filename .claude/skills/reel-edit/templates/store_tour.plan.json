@@ -1,12 +1,12 @@
 {
- "output": "../output/store_tour_v6.mp4",
+ "output": "../output/store_tour_v7.mp4",
  "fps": 30,
  "loudness": -14,
  "clips": [
   {
    "src": "../input/DJI_20261204135209_0108_D.mp4",
    "in": 8.5,
-   "out": 12.433,
+   "out": 16.6,
    "speed": 1.0,
    "mute": true,
    "zoom": 1.12,
@@ -43,14 +43,14 @@
    }
   },
   {
-   "src": "../input/IMG_9686.mov",
-   "in": 0.02,
-   "out": 3.387,
-   "speed": 1.0,
+   "src": "../input/IMG_9686_slow.mp4",
+   "in": 0.0,
+   "out": 4.933,
+   "speed": 0.98,
    "mute": true,
    "kenburns": [
     1.0,
-    1.05
+    1.06
    ],
    "transition": {
     "type": "dissolve",
@@ -106,19 +106,19 @@
    "out": 4.433,
    "speed": 1.0,
    "mute": true,
-   "transition": {
-    "type": "dissolve",
-    "duration": 0.6
-   },
    "zoom": 1.3,
    "zoom_focus": [
     0.5,
     0.85
-   ]
+   ],
+   "transition": {
+    "type": "dissolve",
+    "duration": 0.6
+   }
   }
  ],
  "look": {
-  "glow": 0.14,
+  "glow": 0.12,
   "glow_radius": 26,
   "warmth": 0.02,
   "saturation": 1.03,
@@ -126,139 +126,138 @@
   "sharpen": 0.3
  },
  "bgm": {
-  "src": "../input/bgm_cinematic72.mp3",
-  "start": 0,
+  "src": "../input/bgm_cinematic72_long.mp3",
+  "start": 2.5,
   "volume": 0.9,
   "duck": false,
-  "fade_in": 0.4,
+  "fade_in": 0.6,
   "fade_out": 2.4
  },
- "overlays": [
-  {
-   "src": "../input/sparkle_logo3.mov",
-   "start": 30.3,
-   "duration": 2.8,
-   "opacity": 0.85
-  }
- ],
- "sfx": [
-  {
-   "src": "../input/sfx/sfx_sparkle.wav",
-   "at": 30.2,
-   "volume": 0.2
-  }
- ],
  "captions": {
   "wrap": 13,
+  "font": "BIZ UDPMincho",
   "items": [
    {
-    "start": 0.3,
-    "end": 3.333,
-    "text": "-店名-",
-    "style": "hook",
+    "start": 0.2,
+    "end": 2.7,
+    "text": "韓国発の先進技術で",
+    "style": "telop",
     "anim": "none",
     "wrap": 0,
-    "tags": "\\b0\\fs140\\fsp12\\bord3\\shad3\\4a&H80&\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)",
-    "color": "#FFFFFF",
     "align": 5,
     "x": 540,
-    "y": 1040
+    "y": 1060,
+    "tags": "\\b0\\fs92\\fsp3\\bord2\\3a&H40&\\shad3\\4a&H90&\\fad(500,400)"
    },
    {
-    "start": 3.333,
-    "end": 6.667,
+    "start": 2.7,
+    "end": 4.4,
+    "text": "癒しを超えた",
+    "style": "telop",
+    "anim": "none",
+    "wrap": 0,
+    "align": 5,
+    "x": 540,
+    "y": 1060,
+    "tags": "\\b0\\fs92\\fsp3\\bord2\\3a&H40&\\shad3\\4a&H90&\\fad(500,400)"
+   },
+   {
+    "start": 4.4,
+    "end": 7.5,
+    "text": "ワンランク上の\n美容体験を",
+    "style": "telop",
+    "anim": "none",
+    "wrap": 0,
+    "align": 5,
+    "x": 540,
+    "y": 1100,
+    "tags": "\\b0\\fs92\\fsp3\\bord2\\3a&H40&\\shad3\\4a&H90&\\fad(500,400)"
+   },
+   {
+    "start": 7.5,
+    "end": 10.833,
     "text": "白を基調にした\n明るい店内",
     "style": "telop",
     "anim": "none",
     "wrap": 0,
-    "tags": "\\b0\\fs120\\fsp4\\bord3\\shad3\\4a&H80&\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)",
     "align": 5,
     "x": 540,
-    "y": 960
+    "y": 960,
+    "tags": "\\b0\\fs92\\fsp3\\bord2\\3a&H40&\\shad3\\4a&H90&\\fad(500,400)"
    },
    {
-    "start": 6.667,
-    "end": 10.0,
+    "start": 10.833,
+    "end": 14.167,
     "text": "ゆったり座れる\nラウンジ",
     "style": "telop",
     "anim": "none",
     "wrap": 0,
-    "tags": "\\b0\\fs120\\fsp4\\bord3\\shad3\\4a&H80&\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)",
     "align": 5,
     "x": 540,
-    "y": 960
+    "y": 960,
+    "tags": "\\b0\\fs92\\fsp3\\bord2\\3a&H40&\\shad3\\4a&H90&\\fad(500,400)"
    },
    {
-    "start": 10.0,
-    "end": 13.333,
-    "text": "カウンセリング\nスペース",
+    "start": 14.167,
+    "end": 19.167,
+    "text": "AIボディスキャナーで\n体の変化を可視化",
     "style": "telop",
     "anim": "none",
     "wrap": 0,
-    "tags": "\\b0\\fs120\\fsp4\\bord3\\shad3\\4a&H80&\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)",
     "align": 5,
     "x": 540,
-    "y": 960
+    "y": 960,
+    "tags": "\\b0\\fs92\\fsp3\\bord2\\3a&H40&\\shad3\\4a&H90&\\fad(500,400)"
    },
    {
-    "start": 13.333,
-    "end": 16.667,
+    "start": 19.167,
+    "end": 22.5,
     "text": "アーチの廊下を\n抜けると",
     "style": "telop",
     "anim": "none",
     "wrap": 0,
-    "tags": "\\b0\\fs120\\fsp4\\bord3\\shad3\\4a&H80&\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)",
     "align": 5,
     "x": 540,
-    "y": 960
+    "y": 960,
+    "tags": "\\b0\\fs92\\fsp3\\bord2\\3a&H40&\\shad3\\4a&H90&\\fad(500,400)"
    },
    {
-    "start": 16.667,
-    "end": 23.333,
+    "start": 22.5,
+    "end": 29.167,
     "text": "落ち着いた\n施術ルーム",
     "style": "telop",
     "anim": "none",
     "wrap": 0,
-    "tags": "\\b0\\fs120\\fsp4\\bord3\\shad3\\4a&H80&\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)",
     "align": 5,
     "x": 540,
-    "y": 960
+    "y": 960,
+    "tags": "\\b0\\fs92\\fsp3\\bord2\\3a&H40&\\shad3\\4a&H90&\\fad(500,400)"
    },
    {
-    "start": 23.333,
-    "end": 26.667,
+    "start": 29.167,
+    "end": 32.5,
     "text": "プロダクトも充実",
     "style": "telop",
     "anim": "none",
     "wrap": 0,
-    "tags": "\\b0\\fs120\\fsp4\\bord3\\shad3\\4a&H80&\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)",
     "align": 5,
     "x": 540,
-    "y": 960
+    "y": 960,
+    "tags": "\\b0\\fs92\\fsp3\\bord2\\3a&H40&\\shad3\\4a&H90&\\fad(500,400)"
    },
    {
-    "start": 30.6,
-    "end": 33.783,
+    "start": 36.433,
+    "end": 39.617,
     "text": "ご来店\nお待ちしております",
-    "style": "hook",
+    "style": "telop",
     "anim": "none",
     "wrap": 0,
-    "tags": "\\b0\\fs108\\fsp4\\bord3\\shad3\\4a&H80&\\blur14\\alpha&HB0&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)",
-    "color": "#FFFFFF",
     "align": 5,
     "x": 540,
-    "y": 1150
-   },
-   {
-    "type": "progress",
-    "start": 0,
-    "end": 33.833,
-    "y": 1508,
-    "height": 6,
-    "color": "#E9DCC6"
+    "y": 1150,
+    "tags": "\\b0\\fs92\\fsp3\\bord2\\3a&H40&\\shad3\\4a&H90&\\fad(500,400)"
    }
-  ],
-  "font": "Noto Serif CJK JP SemiBold"
+  ]
  },
- "_note": "店舗紹介レシピ (2026-12 美容サロン v6・ゆっくり＋明朝＋中央に大きく)。72BPM=1小節3.333秒、ほぼ等速、ディゾルブ中心。テロップは Noto Serif CJK JP SemiBold、本文120px・2行・不透明・画面中央 (align 5, x 540, y 960)。ロゴのカットは zoom＋zoom_focus でロゴを画面上部へ寄せ、テロップはそのすぐ下 (y 1040〜1150)。詳細は docs/production-log.md"
+ "_note": "店舗紹介レシピ (2026-12 美容サロン v7・シンプル高級)。72BPM。冒頭はキャッチコピーを3枚に分けて7.5秒、BGM start=3T-7.5 で以降のカットを小節頭へ。テロップは BIZ UDP明朝 Regular (apt: fonts-morisawa-bizud-mincho)、92px、画面中央、素直なフェード。進行バー・キラキラなし。短い素材に長い文言を載せるときは minterpolate でスロー化した素材を作る。詳細は docs/production-log.md"
 }
