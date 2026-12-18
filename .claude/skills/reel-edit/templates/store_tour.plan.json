@@ -1,38 +1,30 @@
 {
- "output": "../output/store_tour_v10.mp4",
+ "output": "../output/store_tour_v11.mp4",
  "fps": 30,
  "loudness": -14,
  "clips": [
   {
    "src": "../input/DJI_20261204135209_0108_D.mp4",
    "in": 8.5,
-   "out": 15.1,
+   "out": 15.76,
    "speed": 1.1,
-   "mute": true,
-   "zoom": 1.12,
-   "zoom_focus": [
-    0.5,
-    1.0
-   ],
-   "punch_in": 1.15,
-   "punch_duration": 0.6
+   "mute": true
   },
   {
    "src": "../input/DJI_20261204142606_0119_D.mp4",
    "in": 3.0,
-   "out": 6.91,
+   "out": 7.025,
    "speed": 1.15,
    "mute": true,
-   "punch_in": 1.12,
-   "punch_duration": 0.35,
    "transition": {
-    "type": "none"
+    "type": "dissolve",
+    "duration": 0.6
    }
   },
   {
    "src": "../input/IMG_9695.mov",
    "in": 0.0,
-   "out": 3.518,
+   "out": 3.36,
    "speed": 1.05,
    "mute": true,
    "focus_x": 0.32,
@@ -42,7 +34,7 @@
    ],
    "transition": {
     "type": "dissolve",
-    "duration": 0.4
+    "duration": 0.5
    }
   },
   {
@@ -56,14 +48,14 @@
     1.06
    ],
    "transition": {
-    "type": "smoothleft",
-    "duration": 0.35
+    "type": "dissolve",
+    "duration": 0.2
    }
   },
   {
    "src": "../input/IMG_9690.mov",
    "in": 0.0,
-   "out": 7.245,
+   "out": 7.36,
    "speed": 1.15,
    "mute": true,
    "transition": {
@@ -73,35 +65,34 @@
   {
    "src": "../input/IMG_9688.mov",
    "in": 0.3,
-   "out": 3.75,
+   "out": 4.21,
    "speed": 1.15,
    "mute": true,
    "transition": {
-    "type": "fadewhite",
-    "duration": 0.3
+    "type": "dissolve",
+    "duration": 0.4
    }
   },
   {
    "src": "../input/DJI_20261204135138_0107_D.mp4",
    "in": 3.5,
-   "out": 7.525,
+   "out": 7.64,
    "speed": 1.15,
    "mute": true,
-   "punch_in": 1.1,
-   "punch_duration": 0.35,
    "transition": {
-    "type": "none"
+    "type": "dissolve",
+    "duration": 0.4
    }
   },
   {
    "src": "../input/DJI_20261204135244_0109_D.mp4",
    "in": 2.0,
-   "out": 4.79,
+   "out": 4.97,
    "speed": 0.9,
    "mute": true,
    "transition": {
     "type": "dissolve",
-    "duration": 0.5
+    "duration": 0.6
    }
   },
   {
@@ -116,8 +107,8 @@
     1.0
    ],
    "transition": {
-    "type": "fadewhite",
-    "duration": 0.4
+    "type": "dissolve",
+    "duration": 0.6
    }
   }
  ],
@@ -127,10 +118,7 @@
   "warmth": 0.02,
   "saturation": 1.03,
   "contrast": 1.04,
-  "sharpen": 0.3,
-  "flashes": [
-   0.04
-  ]
+  "sharpen": 0.3
  },
  "bgm": {
   "src": "../input/bgm_cinematic80.mp3",
@@ -153,7 +141,7 @@
     "wrap": 0,
     "align": 5,
     "x": 540,
-    "y": 1080,
+    "y": 1150,
     "tags": "\\b0\\fs100\\fsp14\\1c&HFFFFFF&\\bord0\\shad0\\alpha&HFF&\\t(0,700,0.5,\\fsp3\\alpha&H00&)\\fad(0,400)"
    },
    {
@@ -229,7 +217,7 @@
     "tags": "\\b0\\fs130\\fsp3\\1c&HFFFFFF&\\bord0\\3c&H000000&\\3a&H50&\\shad0\\fad(500,400)"
    },
    {
-    "start": 31.95,
+    "start": 32.1,
     "end": 35.15,
     "text": "ご来店\nお待ちしております",
     "style": "telop",
@@ -244,45 +232,15 @@
  },
  "sfx": [
   {
-   "src": "../input/sfx/sfx_impact.wav",
-   "at": 0.0,
-   "volume": 0.38
-  },
-  {
    "src": "../input/sfx/sfx_sparkle.wav",
    "at": 0.45,
-   "volume": 0.12
-  },
-  {
-   "src": "../input/sfx/sfx_whoosh.wav",
-   "at": 5.7,
-   "volume": 0.2
-  },
-  {
-   "src": "../input/sfx/sfx_swipe.wav",
-   "at": 11.95,
-   "volume": 0.2
-  },
-  {
-   "src": "../input/sfx/sfx_whoosh.wav",
-   "at": 16.5,
-   "volume": 0.2
-  },
-  {
-   "src": "../input/sfx/sfx_whoosh.wav",
-   "at": 22.5,
-   "volume": 0.18
-  },
-  {
-   "src": "../input/sfx/sfx_swipe.wav",
-   "at": 25.7,
-   "volume": 0.16
+   "volume": 0.14
   },
   {
    "src": "../input/sfx/sfx_sparkle.wav",
-   "at": 31.45,
+   "at": 32.05,
    "volume": 0.2
   }
  ],
- "_note": "店舗紹介レシピ (2026-12 美容サロン v10・テンポ速め＋打ち出し＋効果音)。80BPM=1小節3.0秒、素材1.1〜1.15倍。打ち出し: 白フラッシュ(look.flashes)＋impact音＋パンチイン＋字間が締まるテロップ。切り替えはハードカット/ディゾルブ/スライド/白フラッシュを使い分け、効果音を合わせる。テロップは明朝・白・枠も影もなし。詳細は docs/production-log.md"
+ "_note": "店舗紹介レシピ (2026-12 美容サロン v11)。80BPM=1小節3.0秒・素材1.1〜1.15倍、切り替えはディゾルブ中心（パンチインなし）。効果音はテロップの出に合わせた sparkle だけ。冒頭のロゴはズームなしで左右に余白。テロップは明朝・白・枠も影もなし。詳細は docs/production-log.md"
 }
