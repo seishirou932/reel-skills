@@ -1,14 +1,19 @@
 {
- "output": "../output/store_tour_v2.mp4",
+ "output": "../output/store_tour_v3.mp4",
  "fps": 30,
  "loudness": -14,
  "clips": [
   {
    "src": "../input/DJI_20261204135209_0108_D.mp4",
-   "in": 0.8,
-   "out": 4.733,
+   "in": 7.5,
+   "out": 11.433,
    "speed": 1.0,
-   "mute": true
+   "mute": true,
+   "zoom": 1.12,
+   "zoom_focus": [
+    0.5,
+    0.2
+   ]
   },
   {
    "src": "../input/DJI_20261204142606_0119_D.mp4",
@@ -63,15 +68,11 @@
    }
   },
   {
-   "src": "../input/IMG_9689.mov",
-   "in": 0.05,
-   "out": 3.417,
+   "src": "../input/IMG_9688.mov",
+   "in": 0.3,
+   "out": 4.033,
    "speed": 1.0,
    "mute": true,
-   "kenburns": [
-    1.05,
-    1.0
-   ],
    "transition": {
     "type": "dissolve",
     "duration": 0.4
@@ -84,7 +85,8 @@
    "speed": 1.0,
    "mute": true,
    "transition": {
-    "type": "none"
+    "type": "dissolve",
+    "duration": 0.4
    }
   },
   {
@@ -99,20 +101,20 @@
    }
   },
   {
-   "src": "../input/IMG_9701.mov",
+   "src": "../input/IMG_9699.mov",
    "in": 0.6,
    "out": 3.933,
    "speed": 1.0,
    "mute": true,
-   "fit": "blur",
-   "kenburns": [
-    1.0,
-    1.04
-   ],
    "transition": {
     "type": "dissolve",
     "duration": 0.6
-   }
+   },
+   "zoom": 1.1,
+   "zoom_focus": [
+    0.5,
+    0.3
+   ]
   }
  ],
  "look": {
@@ -133,7 +135,7 @@
  },
  "overlays": [
   {
-   "src": "../input/sparkle_logo.mov",
+   "src": "../input/sparkle_logo2.mov",
    "start": 30.3,
    "duration": 2.8,
    "opacity": 0.85
@@ -156,7 +158,7 @@
     "style": "hook",
     "anim": "none",
     "wrap": 0,
-    "marginv": 860,
+    "marginv": 560,
     "tags": "\\fsp4\\bord4\\shad3\\4a&H80&\\blur16\\alpha&H80&\\t(0,700,0.5,\\blur0\\alpha&H00&)\\fad(0,450)",
     "color": "#FFFFFF"
    },
@@ -221,9 +223,9 @@
     "tags": "\\fsp3\\bord3\\shad3\\4a&H80&\\blur14\\alpha&H80&\\t(0,600,0.5,\\blur0\\alpha&H00&)\\fad(0,450)"
    },
    {
-    "start": 30.0,
+    "start": 30.6,
     "end": 33.283,
-    "text": "保存して\n来店の参考にしてね",
+    "text": "保存して\n来店の参考に",
     "style": "hook",
     "anim": "none",
     "wrap": 0,
@@ -241,5 +243,5 @@
    }
   ]
  },
- "_note": "店舗紹介レシピ (2026-12 美容サロン v2・ゆっくり版)。72BPM=1小節3.333秒、ほぼ等速、ディゾルブ中心。各クリップ長 = (小節数×3.333 + 次のトランジション秒) × speed。3秒台の短い素材の後はハードカット。テンポの速い版は v1 の設定 (84BPM・1.25〜1.5倍) を docs/production-log.md 参照"
+ "_note": "店舗紹介レシピ (2026-12 美容サロン v3・ゆっくり版)。72BPM=1小節3.333秒、ほぼ等速、ディゾルブ中心。各クリップ長 = (小節数×3.333 + 次のトランジション秒) × speed。3秒台の短い素材の後はハードカット。映り込み(椅子など)は in をずらす＋ zoom/zoom_focus で端を切る。詳細は docs/production-log.md"
 }
