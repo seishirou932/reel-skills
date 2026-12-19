@@ -32,6 +32,17 @@ python3 -c "import cv2" 2>/dev/null || pip install -q "opencv-python-headless<5"
 5. **本番プラン**に `look` / `captions`(配置済み) / `overlays` / `sfx` を足して `render.py` で書き出す。
 6. **確認**: 要所のフレームを並べて Read で見る（丸が指先に乗っているか、テロップが顔にかかっていないか、キラキラが濁っていないか）。音量は -14 LUFS 前後。
 
+## 縦書きテロップを顔の反対側に置く（左右の使い分け）
+1. テロップなしの下書きを `--preview` で書き出す。
+2. 顔の横位置をカットごとに出す:
+   ```python
+   from face_safe import detect          # .claude/skills/reel-effects/scripts
+   faces = detect("draft_preview.mp4", fps=4)   # [{"t", "x0","x1","y0","y1"}] 1080x1920座標
+   ```
+   **Haar は誤検出が多い**（商品ポスターや背中を「顔」と判定した）。必ずカットの中ほどのコマに中央線を引いて Read で目視し、最終判断する。
+3. 顔が右半分 → テロップは左（列の中心 x≈165〜300）、顔が左〜中央 → 右（x≈925 から左へ fs×1.3 間隔）。**左に置いても読み順は右→左**なので、最初の列を左グループの一番右に置く。
+4. 複数カットにまたがって列を積み上げると、どこかのカットで顔に重なりやすい。顔が映るカットが続くところは「1カット1列」にして、カットごとに左右を変える（その分、1カットを文字数÷4秒以上に）。
+
 ## エンドカード（予約・登録の案内）
 ```bash
 python3 .claude/skills/reel-effects/scripts/endcard.py -o reels/<案件>/input/endcard.png --logo logo.jpg --logo-crop x0,y0,x1,y1 --name 店名 \
