@@ -59,6 +59,7 @@ python3 .claude/skills/reel-captions/scripts/make_ass.py reels/work/captions.jso
 アニメ: `pop` / `bounce` / `unfold` / `spread` / `typewriter`（1文字ずつ、`type_speed`）/ `fade` / `none`。
 図形（脈打つ丸 `ring`、進行バー `progress`）と、**顔を避ける自動配置**は `reel-effects` スキルを参照。
 
+**縦書き**: `{"vertical": true, "x": 列の中心, "y": 列の上端, "fs": 文字サイズ, "wrap": 0}`（1項目＝1列）。@付きフォント＋回転で縦組みにするので「ー」「？」も縦向きになる。半角英字は横倒しになるので「ＡＩ」のように全角にする。右から左へ列を増やすときは、列の間隔を fs×1.3 程度に。
 各項目で `"pos": "top|center|bottom"`、`"marginv": 下からpx`、`"top": 上からpx`、`"anim"`、`"color": "#RRGGBB"`、`"wrap": 文字数` を上書きできる。改行は `\n`。
 
 ## リールのテロップ設計ルール

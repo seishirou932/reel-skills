@@ -63,7 +63,7 @@ def main():
         for k in range(len(plain) - 1):
             x, y = plain[k], plain[k + 1]
             # 元の文で空白なしに続いていた所で切れている場合だけ (単語間の空白で切るのは正しい)
-            flat = raw.replace("\n", "").replace("[[", "").replace("]]", "")
+            flat = raw.replace("\n", " ").replace("[[", "").replace("]]", "")  # 手で入れた改行は単語の区切り扱い
             if (x and y and x[-1].isascii() and x[-1].isalnum() and y[0].isascii() and y[0].isalnum()
                     and (x[-8:] + y[:8]) in flat):
                 report("ERROR", i, "21", "英単語・数字が行をまたいで分断されている", show)

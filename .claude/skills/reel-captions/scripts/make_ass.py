@@ -17,6 +17,7 @@ captions.json の形式:
 }
 style: telop | hook | emphasis | box | small
 pos:   top | center | bottom (省略時は style の既定位置)
+vertical: true で縦書き。"x"(列の中心), "y"(列の上端), "fs"(文字サイズ) を指定。1項目 = 1列 (wrap 0)
 marginv: 画面下端からの距離(px, 1920基準)。顔を避けて服の上などに置きたいときに使う
 anim:  pop | fade | none      (省略時は style の既定)
 """
@@ -252,7 +253,15 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
         tags = ANIMS[anim]
         if "color" in it:  # 文字色を上書き (#RRGGBB)
             tags = "{\\1c%s}" % ass_color(it["color"]) + tags
-        if "align" in it:  # テンキー配置 1〜9 (1=左下, 3=右下, 7=左上, 9=右上)。x,y で座標指定も可
+        if it.get("vertical"):
+            # 縦書き: @付きフォント＋90度回転 (libass/HarfBuzz の縦組みで「ー」「？」なども縦向きになる)。
+            # x = 列の中心、y = 列の上端 (1080x1920)。実測で列の中心は \pos より 0.54×fs 左に来る
+            fs = float(it.get("fs", STYLES[st][0]))
+            fn = it.get("font", font)
+            tags = "{\\an7\\frz-90\\fn@%s\\fs%g\\pos(%d,%d)}" % (
+                fn, fs, round(float(it["x"]) + 0.54 * fs), round(float(it["y"]))) + tags
+            margin = 0
+        elif "align" in it:  # テンキー配置 1〜9 (1=左下, 3=右下, 7=左上, 9=右上)。x,y で座標指定も可
             al = int(it["align"])
             tags = ("{\\an%d\\pos(%d,%d)}" % (al, it["x"], it["y"]) if "x" in it
                     else "{\\an%d}" % al) + tags
