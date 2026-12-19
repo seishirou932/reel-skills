@@ -48,7 +48,7 @@ python3 -c "import cv2" 2>/dev/null || pip install -q "opencv-python-headless<5"
 python3 .claude/skills/reel-effects/scripts/titlecard.py -o reels/<案件>/input/title.mov --title 店名 --sub "PREVENTION・BEAUTY・WELLNESS" \
   --seconds 2.5 --y 960 --box --title-size 160 --sub-size 44
 ```
-背景透過の動画（フェードイン/アウト付き）を作り、`overlays` で重ねる。`--box` で白い箱（参考リールの場所テロップ風）、省略で白文字＋影。**英語のタグラインなどロゴとして見せる文字は、テロップ（読む文字）として入れると「1秒4文字」に収まらない**（27文字で約7秒必要）ので、こちらで画像として入れる。
+背景透過の動画（フェードイン/アウト付き）を作り、`overlays` で重ねる。`--box` で白い箱（参考リールの場所テロップ風）、省略で白文字＋影。枠なしの白文字を白っぽい背景に乗せるときは `--shadow 215 --blur 12` で影を濃くし、そのカットに `"eq": {"brightness": -0.08}` を付けて少し暗くすると読める。**英語のタグラインなどロゴとして見せる文字は、テロップ（読む文字）として入れると「1秒4文字」に収まらない**（27文字で約7秒必要）ので、こちらで画像として入れる。
 
 ## エンドカード（予約・登録の案内）
 ```bash

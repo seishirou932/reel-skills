@@ -41,6 +41,8 @@ def main():
     ap.add_argument("--title-size", type=int, default=150)
     ap.add_argument("--sub-size", type=int, default=46)
     ap.add_argument("--box", action="store_true")
+    ap.add_argument("--shadow", type=int, default=160, help="枠なしのときの影の濃さ 0〜255 (白い背景の上では 210 前後)")
+    ap.add_argument("--blur", type=int, default=8, help="影のぼかし半径")
     a = ap.parse_args()
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
     ft, fsb = font(SERIF_B, a.title_size), font(SERIF_M, a.sub_size)
@@ -55,10 +57,10 @@ def main():
         d.rectangle([(W - bw) / 2, top - 50, (W + bw) / 2, top + block_h + 40], fill=(255, 255, 255, 235))
     else:  # 白文字の下にやわらかい影
         shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(shadow)
-        draw_spaced(sd, (W - tw) / 2 + 4, top + 6 - a.title_size * 0.2, a.title, ft, (0, 0, 0, 160), sp_t)
+        draw_spaced(sd, (W - tw) / 2 + 4, top + 6 - a.title_size * 0.2, a.title, ft, (0, 0, 0, a.shadow), sp_t)
         if a.sub:
-            draw_spaced(sd, (W - sw) / 2 + 3, top + th + gap + 4, a.sub, fsb, (0, 0, 0, 160), sp_s)
-        img = Image.alpha_composite(img, shadow.filter(ImageFilter.GaussianBlur(8))); d = ImageDraw.Draw(img)
+            draw_spaced(sd, (W - sw) / 2 + 3, top + th + gap + 4, a.sub, fsb, (0, 0, 0, a.shadow), sp_s)
+        img = Image.alpha_composite(img, shadow.filter(ImageFilter.GaussianBlur(a.blur))); d = ImageDraw.Draw(img)
     draw_spaced(d, (W - tw) / 2, top - a.title_size * 0.2, a.title, ft, ink, sp_t)
     if a.sub:
         draw_spaced(d, (W - sw) / 2, top + th + gap, a.sub, fsb, ink, sp_s)
