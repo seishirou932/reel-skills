@@ -82,8 +82,14 @@ description: Instagramリール/TikTok/YouTubeショート向けの縦型動画(
   |---|---|---|---|
   | `elevenlabs` | `api.elevenlabs.io` | `xi-api-key` | なし（`--list-voices` で voice_id を選ぶ） |
   | `google` | `texttospeech.googleapis.com` | `X-Goog-Api-Key` | `ja-JP-Neural2-B`（女性・落ち着き） |
+  | `kokoro` | **キー不要**（このコンテナの CPU で動く） | なし | `jf_alpha`。落ち着いた女性は `jf_gongitsune`（低め・ゆっくり） |
   | `draft` | なし | なし | 文字数から長さを見積もった無音。キーなしで尺とプランを確認 |
   ユーザーが環境設定に手で入れたシークレットは **新しいセッションから** 効く。
+- **キー不要の kokoro**: Kokoro-82M（Apache-2.0、商用可・クレジット不要）を onnxruntime で動かす。初回に `tts.py --setup-kokoro`（kokoro-onnx・misaki・fugashi を入れ、unidic-lite は新しい setuptools でビルドできないのでソースから辞書だけ置き、モデル約350MBを GitHub から取る）。1セリフ2〜4秒で作れる。
+  - 女性の声4種の比較（同じ文）: alpha 272Hz・速め／**gongitsune 237Hz・ゆっくり（落ち着き）**／nezumi 249Hz・抑揚大／tebukuro 348Hz・高め。
+  - **読みの確認は whisper で聞き取らせる**（faster-whisper に ffmpeg で 16kHz の配列を渡す。`av` 経由は今の環境でエラー）。同音異義（以上→異常、頭皮→逃避）は問題なし。
+  - 読みが途切れる語は `say` に音素を直接書く: `"say": "[ph]… kaɕika."`（misaki が「可視化」を `kaɕi ka` と区切るため）。音素は `python3 -c "from misaki import ja; print(ja.JAG2P()('文'))"` で確認して直す。数字は `say` を漢数字に（3000→三千）。
+  - 前のセリフの語尾と次のセリフの頭が詰まると聞き違えやすいので、セリフ間は 0.3秒以上空ける。
 - **手順**:
   ```bash
   python3 .claude/skills/reel-edit/scripts/tts.py --list-voices --provider elevenlabs   # 声を選ぶ

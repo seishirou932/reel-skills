@@ -12,6 +12,9 @@ provider:
   elevenlabs  ElevenLabs API  (host api.elevenlabs.io, header xi-api-key)
   google      Google Cloud Text-to-Speech (host texttospeech.googleapis.com,
               header X-Goog-Api-Key)
+  kokoro      APIキー不要。Kokoro-82M (Apache-2.0, 商用可) をこのコンテナの CPU で動かす。
+              日本語の声: jf_alpha(既定・落ち着いた女性) jf_gongitsune jf_nezumi jf_tebukuro(女性)
+              jm_kumo(男性)。初回に --setup-kokoro でモデル(約350MB)と辞書を入れる。
   draft       APIを呼ばない下書き。文字数から長さを見積もった無音を置く。
               キーが無くても尺に収まるか・プランが通るかを確認できる。
 
@@ -51,8 +54,12 @@ DEFAULT_VOICE = {
     "elevenlabs": "",
     # Google: 落ち着いた女性の声。男性は ja-JP-Neural2-C / D
     "google": "ja-JP-Neural2-B",
+    "kokoro": "jf_alpha",
     "draft": "draft",
 }
+KOKORO_DIR = os.path.join(CACHE, "kokoro")
+KOKORO_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
+_KOKORO = {}
 
 
 def sh(cmd):
@@ -134,7 +141,57 @@ def synth_draft(text, cfg, out_mp3):
         f"anullsrc=r={SR}:cl=mono", "-t", f"{sec:.3f}", "-c:a", "libmp3lame", out_mp3])
 
 
-PROVIDERS = {"elevenlabs": synth_elevenlabs, "google": synth_google, "draft": synth_draft}
+def setup_kokoro():
+    """kokoro-onnx・日本語の読み(misaki + fugashi + unidic-lite)・モデルを入れる。"""
+    sh_ok = lambda c: subprocess.run(c, shell=True).returncode == 0
+    sh_ok(f"{sys.executable} -m pip install -q kokoro-onnx fugashi jaconv mojimoji regex")
+    sh_ok(f"{sys.executable} -m pip install -q --no-deps misaki")
+    try:
+        import unidic_lite  # noqa: F401
+    except ImportError:
+        # unidic-lite は新しい setuptools でビルドに失敗するので、ソースから辞書だけ置く
+        import site, tarfile, glob, shutil
+        d = tempfile.mkdtemp(prefix="unidic_")
+        sh_ok(f"{sys.executable} -m pip download -q unidic-lite --no-deps --no-binary :all: "
+              f"--no-build-isolation -d {d}")
+        tarfile.open(glob.glob(os.path.join(d, "unidic-lite-*.tar.gz"))[0]).extractall(d)
+        src = glob.glob(os.path.join(d, "unidic-lite-*", "unidic_lite"))[0]
+        shutil.copytree(src, os.path.join(site.getsitepackages()[0], "unidic_lite"), dirs_exist_ok=True)
+    os.makedirs(KOKORO_DIR, exist_ok=True)
+    for f in ("kokoro-v1.0.onnx", "voices-v1.0.bin"):
+        dst = os.path.join(KOKORO_DIR, f)
+        if not os.path.exists(dst) or os.path.getsize(dst) == 0:
+            sh_ok(f"curl -sSL -o {dst}.part {KOKORO_URL}{f} && mv {dst}.part {dst}")
+    print("kokoro ready:", KOKORO_DIR)
+
+
+def synth_kokoro(text, cfg, out_mp3):
+    if not _KOKORO:
+        try:
+            from kokoro_onnx import Kokoro
+            from misaki import ja
+        except ImportError:
+            sys.exit("kokoro が入っていない。先に: python3 tts.py --setup-kokoro")
+        _KOKORO["tts"] = Kokoro(os.path.join(KOKORO_DIR, "kokoro-v1.0.onnx"),
+                                os.path.join(KOKORO_DIR, "voices-v1.0.bin"))
+        _KOKORO["g2p"] = ja.JAG2P()
+    if text.startswith("[ph]"):        # 読みの細かい修正: say に音素を直接書く
+        ph = text[4:].strip()
+    else:
+        ph = _KOKORO["g2p"](text)
+        ph = ph[0] if isinstance(ph, tuple) else ph
+    audio, sr = _KOKORO["tts"].create(ph, voice=cfg.get("voice") or DEFAULT_VOICE["kokoro"],
+                                      speed=float(cfg.get("speed", 1.0)), lang="ja",
+                                      is_phonemes=True)
+    raw = out_mp3 + ".f32"
+    audio.astype("float32").tofile(raw)
+    sh(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", raw,
+        "-c:a", "libmp3lame", "-q:a", "2", out_mp3])
+    os.remove(raw)
+
+
+PROVIDERS = {"elevenlabs": synth_elevenlabs, "google": synth_google, "kokoro": synth_kokoro,
+             "draft": synth_draft}
 
 
 def list_voices(provider):
@@ -155,8 +212,11 @@ def list_voices(provider):
         _check(r)
         for v in r.json().get("voices", []):
             print(f"{v['name']}\t{v.get('ssmlGender')}\t{v.get('naturalSampleRateHertz')}")
+    elif provider == "kokoro":
+        print("jf_alpha\tfemale (既定・落ち着いた標準の声)\njf_gongitsune\tfemale\n"
+              "jf_nezumi\tfemale\njf_tebukuro\tfemale\njm_kumo\tmale")
     else:
-        sys.exit("--list-voices は elevenlabs / google のみ")
+        sys.exit("--list-voices は elevenlabs / google / kokoro のみ")
 
 
 # ---------------------------------------------------------------- build
@@ -259,7 +319,11 @@ def main():
     ap.add_argument("--report")
     ap.add_argument("--patch-plan", nargs=2, metavar=("IN_PLAN", "OUT_PLAN"))
     ap.add_argument("--list-voices", action="store_true")
+    ap.add_argument("--setup-kokoro", action="store_true", help="キー不要の kokoro を準備する")
     a = ap.parse_args()
+    if a.setup_kokoro:
+        setup_kokoro()
+        return
     if a.list_voices:
         list_voices(a.provider or "elevenlabs")
         return

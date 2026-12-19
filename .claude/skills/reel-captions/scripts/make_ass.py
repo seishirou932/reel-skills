@@ -119,10 +119,11 @@ def clean(text):
 
 def apply_accent(text, style, it):
     """[[語]] を強調色・大きめの文字にする (強調語の色替え・ジャンプ率)。"""
-    size = STYLES[style][0]
+    size = int(float(it.get("fs", STYLES[style][0])))   # 項目の fs があればそれを基準に
     col = ass_color(it.get("accent_color", "#FFE600"))
     big = int(size * float(it.get("accent_scale", 1.35)))
-    base = STYLES[style][1] if "color" not in it else ass_color(it["color"])
+    base = ass_color(it["color"]) if "color" in it else (
+        "&HFFFFFF&" if "\\1c&HFFFFFF&" in it.get("tags", "") else STYLES[style][1])
     return (text.replace(ACC_OPEN, "{\\1c%s\\fs%d}" % (col, big))
                 .replace(ACC_CLOSE, "{\\1c%s\\fs%d}" % (base, size)))
 

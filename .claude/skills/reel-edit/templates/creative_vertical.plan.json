@@ -1,5 +1,5 @@
 {
- "output": "../output/creative_v7.mp4",
+ "output": "../output/creative_v9.mp4",
  "fps": 30,
  "loudness": -14,
  "clips": [
@@ -86,7 +86,7 @@
     1.0,
     1.06
    ],
-   "duration": 2.66667,
+   "duration": 4.26667,
    "transition": {
     "type": "none"
    }
@@ -98,7 +98,7 @@
     1.06,
     1.0
    ],
-   "duration": 1.06667,
+   "duration": 2.66667,
    "transition": {
     "type": "none"
    }
@@ -204,8 +204,8 @@
  "bgm": {
   "src": "../input/bgm_pop112.mp3",
   "start": 0,
-  "volume": 0.75,
-  "duck": false,
+  "volume": 0.4,
+  "duck": true,
   "fade_in": 0.05,
   "fade_out": 1.8
  },
@@ -217,8 +217,14 @@
    "opacity": 0.85
   },
   {
-   "src": "../input/title_nuvina_white.mov",
-   "start": 30.05,
+   "src": "../input/sparkle_product.mov",
+   "start": 16.6,
+   "duration": 2.667,
+   "opacity": 0.6
+  },
+  {
+   "src": "../input/title_salon_white.mov",
+   "start": 33.25,
    "opacity": 1.0
   }
  ],
@@ -265,57 +271,62 @@
   },
   {
    "src": "../input/sfx/sfx_pop.wav",
-   "at": 16.117,
+   "at": 16.65,
    "volume": 0.1
   },
   {
    "src": "../input/sfx/sfx_pop.wav",
-   "at": 18.784,
+   "at": 19.317,
    "volume": 0.1
   },
   {
    "src": "../input/sfx/sfx_pop.wav",
-   "at": 20.417,
+   "at": 21.984,
    "volume": 0.1
   },
   {
    "src": "../input/sfx/sfx_pop.wav",
-   "at": 22.017,
+   "at": 23.617,
+   "volume": 0.1
+  },
+  {
+   "src": "../input/sfx/sfx_pop.wav",
+   "at": 25.217,
    "volume": 0.18
   },
   {
    "src": "../input/sfx/sfx_sparkle.wav",
-   "at": 24.5,
+   "at": 27.7,
    "volume": 0.12
   },
   {
    "src": "../input/sfx/sfx_whoosh.wav",
-   "at": 27.034,
+   "at": 30.234,
    "volume": 0.14
   },
   {
    "src": "../input/sfx/sfx_pop.wav",
-   "at": 27.384,
+   "at": 30.584,
    "volume": 0.12
   },
   {
    "src": "../input/sfx/sfx_pop.wav",
-   "at": 30.1,
+   "at": 33.3,
    "volume": 0.18
   },
   {
    "src": "../input/sfx/sfx_sparkle.wav",
-   "at": 32.434,
+   "at": 35.634,
    "volume": 0.15
   },
   {
    "src": "../input/sfx/sfx_click.wav",
-   "at": 33.134,
+   "at": 36.334,
    "volume": 0.3
   },
   {
    "src": "../input/sfx/sfx_click.wav",
-   "at": 35.834,
+   "at": 39.034,
    "volume": 0.3
   }
  ],
@@ -494,19 +505,35 @@
    },
    {
     "start": 12.433,
-    "end": 16.047,
-    "text": "韓国発の\nビューティーテック",
+    "end": 16.5,
+    "text": "韓国[[3000]]店舗以上への\n導入実績",
     "style": "telop",
     "anim": "none",
     "wrap": 0,
     "align": 5,
     "x": 540,
     "y": 1450,
-    "tags": "\\fs92\\fsp3\\1c&HFFFFFF&\\bord8\\3c&H000000&\\3a&H70&\\blur9\\shad0\\fad(150,150)"
+    "tags": "\\fs84\\fsp3\\1c&HFFFFFF&\\bord8\\3c&H000000&\\3a&H70&\\blur9\\shad0\\fad(150,150)",
+    "fs": 84,
+    "accent_color": "#E9CF8E",
+    "accent_scale": 1.15
    },
    {
-    "start": 16.117,
-    "end": 18.683,
+    "start": 16.65,
+    "end": 19.167,
+    "text": "ビューティーシステム",
+    "style": "telop",
+    "anim": "none",
+    "wrap": 0,
+    "align": 5,
+    "x": 540,
+    "y": 1450,
+    "tags": "\\fs88\\fsp3\\1c&HFFFFFF&\\bord8\\3c&H000000&\\3a&H70&\\blur9\\shad0\\fad(150,150)",
+    "fs": 88
+   },
+   {
+    "start": 19.317,
+    "end": 21.883,
     "text": "ボディだけじゃない",
     "style": "telop",
     "anim": "none",
@@ -518,8 +545,8 @@
     "tags": "\\1c&HFFFFFF&\\bord8\\3c&H000000&\\3a&H70&\\blur9\\shad0\\fad(150,150)"
    },
    {
-    "start": 18.783,
-    "end": 20.317,
+    "start": 21.983,
+    "end": 23.517,
     "text": "フェイスも",
     "style": "telop",
     "anim": "none",
@@ -531,8 +558,8 @@
     "tags": "\\1c&HFFFFFF&\\bord8\\3c&H000000&\\3a&H70&\\blur9\\shad0\\fad(150,150)"
    },
    {
-    "start": 20.417,
-    "end": 21.917,
+    "start": 23.617,
+    "end": 25.117,
     "text": "頭皮まで",
     "style": "telop",
     "anim": "none",
@@ -544,8 +571,8 @@
     "tags": "\\1c&HFFFFFF&\\bord8\\3c&H000000&\\3a&H70&\\blur9\\shad0\\fad(150,150)"
    },
    {
-    "start": 22.017,
-    "end": 24.1,
+    "start": 25.217,
+    "end": 27.3,
     "text": "新感覚ボディケア",
     "style": "pillw",
     "anim": "bounce",
@@ -556,8 +583,8 @@
     "tags": "\\fs100\\fsp2\\1c&H111111&"
    },
    {
-    "start": 24.2,
-    "end": 27.283,
+    "start": 27.4,
+    "end": 30.483,
     "text": "目を閉じて",
     "style": "telop",
     "anim": "none",
@@ -569,8 +596,8 @@
     "tags": "\\1c&HFFFFFF&\\bord8\\3c&H000000&\\3a&H70&\\blur9\\shad0\\fad(150,150)"
    },
    {
-    "start": 24.5,
-    "end": 27.283,
+    "start": 27.7,
+    "end": 30.483,
     "text": "ゆったり癒しのひととき",
     "style": "pillw",
     "anim": "none",
@@ -582,8 +609,8 @@
     "tags": "\\1c&H111111&\\bord14\\fad(150,150)"
    },
    {
-    "start": 27.384,
-    "end": 29.95,
+    "start": 30.584,
+    "end": 33.15,
     "text": "ここで受けられるよ",
     "style": "box",
     "anim": "none",
@@ -596,8 +623,8 @@
    },
    {
     "type": "ring",
-    "start": 33.134,
-    "end": 35.734,
+    "start": 36.334,
+    "end": 38.934,
     "x": 730,
     "y": 1138,
     "r": 62,
@@ -607,8 +634,8 @@
    },
    {
     "type": "ring",
-    "start": 35.834,
-    "end": 38.534,
+    "start": 39.034,
+    "end": 41.734,
     "x": 760,
     "y": 1265,
     "r": 55,
@@ -618,5 +645,10 @@
    }
   ]
  },
- "_note": "参考リール模倣型クリエイティブ (2026-12 美容サロン v8)。来店→施術内容→予約の案内。pop 112BPM、17カット。場所のカットは titlecard.py の枠なし白文字タイトル (--shadow 215 --blur 12) ＋写真を少し暗く (eq brightness -0.08)。縦書きは顔の反対側。エンドカードは予約の案内のみ (--line1 \"ご予約：プロフィールのリンクをタップ\")。詳細は docs/production-log.md"
+ "voiceover": {
+  "src": "narration.wav",
+  "start": 0,
+  "volume": 1.0
+ },
+ "_note": "参考リール模倣型クリエイティブ (2026-12 美容サロン v9, 41.9秒)。来店→施術内容→予約の案内。pop 112BPM、17カット。機器のカットは「韓国[[3000]]店舗以上への/導入実績」(数字だけ金色・1.15倍)→「ビューティーシステム」の2枚に分け、画像2枚を各+1.6秒 (6拍) 延長、以降を+3.2秒ずらした。ナレーションは tts.py の kokoro (jf_gongitsune) で creative_vertical.narration.json から作り voiceover に、BGM は 0.4 + duck。場所のカットは titlecard.py の枠なし白文字タイトル (--shadow 215 --blur 12)。エンドカードは予約の案内のみ。詳細は docs/production-log.md"
 }
