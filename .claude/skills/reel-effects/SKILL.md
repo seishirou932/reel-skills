@@ -32,6 +32,13 @@ python3 -c "import cv2" 2>/dev/null || pip install -q "opencv-python-headless<5"
 5. **本番プラン**に `look` / `captions`(配置済み) / `overlays` / `sfx` を足して `render.py` で書き出す。
 6. **確認**: 要所のフレームを並べて Read で見る（丸が指先に乗っているか、テロップが顔にかかっていないか、キラキラが濁っていないか）。音量は -14 LUFS 前後。
 
+## エンドカード（予約・登録の案内）
+```bash
+python3 .claude/skills/reel-effects/scripts/endcard.py -o reels/<案件>/input/endcard.png --logo logo.jpg --logo-crop x0,y0,x1,y1 --name 店名 \
+  --line1 "ご予約・ご登録：プロフィールのリンクをタップ" --line2 "お問い合わせ：メッセージより" --json reels/<案件>/work/endcard.json
+```
+淡いグラデーション背景＋THANK YOU FOR WATCHING＋案内の枠＋スマホ画面（ロゴ・店名・「プロフィールのリンク」「メッセージ」ボタンを強調）。実在のSNS画面は模さず、数字やアカウント名は描かない。`--json` のボタン位置に reel-captions の `ring` を置き、`sfx click` と合わせて「タップ」を見せる。
+
 ## 使えるエフェクト一覧
 
 ### クリップ単位（`clips[]` のキー）

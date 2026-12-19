@@ -1,20 +1,78 @@
 {
- "output": "../output/creative_v3.mp4",
+ "output": "../output/creative_v4.mp4",
  "fps": 30,
  "loudness": -14,
  "clips": [
   {
-   "src": "../input/body_23.mp4",
+   "src": "../input/salon_9.jpg",
    "mute": true,
-   "in": 0.5,
-   "out": 1.7,
-   "speed": 1.0
+   "kenburns": [
+    1.06,
+    1.0
+   ],
+   "duration": 1.06667
   },
   {
-   "src": "../input/body_1.mp4",
+   "src": "../input/salon_11.jpg",
+   "mute": true,
+   "kenburns": [
+    1.0,
+    1.05
+   ],
+   "duration": 1.6,
+   "transition": {
+    "type": "none"
+   }
+  },
+  {
+   "src": "../input/salon_15.jpg",
+   "mute": true,
+   "kenburns": [
+    1.0,
+    1.08
+   ],
+   "duration": 1.63333,
+   "transition": {
+    "type": "none"
+   }
+  },
+  {
+   "src": "../input/salon_16.jpg",
+   "mute": true,
+   "kenburns": [
+    1.0,
+    1.05
+   ],
+   "duration": 2.13333,
+   "transition": {
+    "type": "none"
+   }
+  },
+  {
+   "src": "../input/other_1.mp4",
+   "mute": true,
+   "in": 9.0,
+   "out": 11.66667,
+   "speed": 1.0,
+   "transition": {
+    "type": "none"
+   }
+  },
+  {
+   "src": "../input/ai_scanner_15.mp4",
    "mute": true,
    "in": 6.0,
-   "out": 9.6,
+   "out": 8.16667,
+   "speed": 1.0,
+   "transition": {
+    "type": "none"
+   }
+  },
+  {
+   "src": "../input/ai_scanner_4.mp4",
+   "mute": true,
+   "in": 1.0,
+   "out": 2.06667,
    "speed": 1.0,
    "transition": {
     "type": "none"
@@ -28,7 +86,7 @@
     1.0,
     1.06
    ],
-   "duration": 2.4,
+   "duration": 2.66667,
    "transition": {
     "type": "none"
    }
@@ -40,7 +98,7 @@
     1.06,
     1.0
    ],
-   "duration": 1.2,
+   "duration": 1.06667,
    "transition": {
     "type": "none"
    }
@@ -49,7 +107,7 @@
    "src": "../input/body_16.mp4",
    "mute": true,
    "in": 8.0,
-   "out": 9.8,
+   "out": 9.6,
    "speed": 1.0,
    "transition": {
     "type": "none"
@@ -59,17 +117,7 @@
    "src": "../input/face_3.mp4",
    "mute": true,
    "in": 26.0,
-   "out": 27.8,
-   "speed": 1.0,
-   "transition": {
-    "type": "none"
-   }
-  },
-  {
-   "src": "../input/face_1.mp4",
-   "mute": true,
-   "in": 3.0,
-   "out": 4.2,
+   "out": 27.63333,
    "speed": 1.0,
    "transition": {
     "type": "none"
@@ -80,57 +128,17 @@
    "mute": true,
    "focus_x": 0.5,
    "in": 0.5,
-   "out": 1.58,
+   "out": 1.46,
    "speed": 0.6,
    "transition": {
     "type": "none"
    }
   },
   {
-   "src": "../input/hash_a11c.mp4",
-   "mute": true,
-   "in": 0.5,
-   "out": 1.7,
-   "speed": 1.0,
-   "transition": {
-    "type": "none"
-   }
-  },
-  {
-   "src": "../input/body_8.mp4",
-   "mute": true,
-   "in": 54.0,
-   "out": 56.4,
-   "speed": 1.0,
-   "transition": {
-    "type": "none"
-   }
-  },
-  {
-   "src": "../input/ai_scanner_15.mp4",
+   "src": "../input/body_1.mp4",
    "mute": true,
    "in": 6.0,
-   "out": 7.8,
-   "speed": 1.0,
-   "transition": {
-    "type": "none"
-   }
-  },
-  {
-   "src": "../input/ai_scanner_4.mp4",
-   "mute": true,
-   "in": 1.0,
-   "out": 2.2,
-   "speed": 1.0,
-   "transition": {
-    "type": "none"
-   }
-  },
-  {
-   "src": "../input/other_1.mp4",
-   "mute": true,
-   "in": 9.0,
-   "out": 12.3,
+   "out": 8.13333,
    "speed": 1.0,
    "transition": {
     "type": "none"
@@ -140,225 +148,346 @@
    "src": "../input/hash_2ba2.mp4",
    "mute": true,
    "in": 43.5,
-   "out": 46.5,
-   "speed": 1.0,
-   "transition": {
-    "type": "dissolve",
-    "duration": 0.3
-   }
-  },
-  {
-   "src": "../input/salon_16.jpg",
-   "mute": true,
-   "kenburns": [
-    1.0,
-    1.06
-   ],
-   "duration": 2.4,
-   "transition": {
-    "type": "none"
-   }
-  },
-  {
-   "src": "../input/body_1.mp4",
-   "mute": true,
-   "in": 15.0,
-   "out": 17.4,
+   "out": 46.73333,
    "speed": 1.0,
    "transition": {
     "type": "none"
    }
   },
   {
-   "src": "../input/salon_11.jpg",
+   "src": "../input/salon_12.jpg",
    "mute": true,
    "kenburns": [
     1.0,
     1.05
    ],
-   "duration": 2.4,
+   "duration": 2.66667,
    "transition": {
     "type": "none"
    }
   },
   {
-   "src": "../input/salon_9.jpg",
+   "src": "../input/salon_10.jpg",
    "mute": true,
    "kenburns": [
     1.0,
     1.04
    ],
-   "duration": 2.9,
+   "duration": 2.53333,
    "transition": {
     "type": "none"
    }
   },
   {
-   "src": "../input/salon_1_logo.jpg",
+   "src": "../input/endcard.png",
    "mute": true,
-   "kenburns": [
-    1.0,
-    1.03
-   ],
-   "duration": 5.7,
+   "duration": 6.5,
    "transition": {
     "type": "dissolve",
-    "duration": 0.5
+    "duration": 0.4
    }
   }
  ],
  "look": {
-  "glow": 0.12,
-  "glow_radius": 26,
+  "glow": 0.1,
+  "glow_radius": 24,
   "warmth": 0.02,
-  "saturation": 1.04,
-  "contrast": 1.04,
-  "sharpen": 0.3
+  "saturation": 1.05,
+  "contrast": 1.05,
+  "sharpen": 0.3,
+  "flashes": [
+   12.363
+  ]
  },
  "bgm": {
-  "src": "../input/bgm_cinematic100.mp3",
+  "src": "../input/bgm_pop112.mp3",
   "start": 0,
-  "volume": 0.85,
+  "volume": 0.75,
   "duck": false,
-  "fade_in": 0.1,
-  "fade_out": 2.0
+  "fade_in": 0.05,
+  "fade_out": 1.8
  },
+ "overlays": [
+  {
+   "src": "../input/sparkle_product.mov",
+   "start": 12.333,
+   "duration": 3.733,
+   "opacity": 0.85
+  }
+ ],
  "sfx": [
   {
-   "src": "../input/sfx/sfx_sparkle.wav",
-   "at": 0.1,
+   "src": "../input/sfx/sfx_pop.wav",
+   "at": 0.5,
    "volume": 0.12
   },
   {
    "src": "../input/sfx/sfx_pop.wav",
    "at": 0.9,
+   "volume": 0.12
+  },
+  {
+   "src": "../input/sfx/sfx_pop.wav",
+   "at": 4.6,
    "volume": 0.1
   },
   {
    "src": "../input/sfx/sfx_whoosh.wav",
-   "at": 4.5,
-   "volume": 0.16
-  },
-  {
-   "src": "../input/sfx/sfx_sparkle.wav",
-   "at": 4.9,
+   "at": 6.133,
    "volume": 0.14
   },
   {
    "src": "../input/sfx/sfx_pop.wav",
-   "at": 8.45,
+   "at": 6.533,
    "volume": 0.1
   },
   {
    "src": "../input/sfx/sfx_pop.wav",
-   "at": 10.25,
-   "volume": 0.1
-  },
-  {
-   "src": "../input/sfx/sfx_pop.wav",
-   "at": 13.25,
-   "volume": 0.1
-  },
-  {
-   "src": "../input/sfx/sfx_pop.wav",
-   "at": 16.3,
-   "volume": 0.18
-  },
-  {
-   "src": "../input/sfx/sfx_whoosh.wav",
-   "at": 18.3,
-   "volume": 0.14
-  },
-  {
-   "src": "../input/sfx/sfx_pop.wav",
-   "at": 18.65,
-   "volume": 0.1
-  },
-  {
-   "src": "../input/sfx/sfx_sparkle.wav",
-   "at": 24.75,
+   "at": 9.15,
    "volume": 0.12
   },
   {
    "src": "../input/sfx/sfx_whoosh.wav",
-   "at": 29.7,
-   "volume": 0.14
+   "at": 12.033,
+   "volume": 0.16
+  },
+  {
+   "src": "../input/sfx/sfx_sparkle.wav",
+   "at": 12.433,
+   "volume": 0.15
   },
   {
    "src": "../input/sfx/sfx_pop.wav",
-   "at": 30.05,
+   "at": 16.117,
    "volume": 0.1
   },
   {
    "src": "../input/sfx/sfx_pop.wav",
-   "at": 34.9,
+   "at": 17.717,
+   "volume": 0.1
+  },
+  {
+   "src": "../input/sfx/sfx_pop.wav",
+   "at": 19.35,
+   "volume": 0.1
+  },
+  {
+   "src": "../input/sfx/sfx_pop.wav",
+   "at": 20.95,
    "volume": 0.18
   },
   {
    "src": "../input/sfx/sfx_sparkle.wav",
-   "at": 37.5,
-   "volume": 0.16
+   "at": 23.433,
+   "volume": 0.12
+  },
+  {
+   "src": "../input/sfx/sfx_whoosh.wav",
+   "at": 25.967,
+   "volume": 0.14
+  },
+  {
+   "src": "../input/sfx/sfx_pop.wav",
+   "at": 26.317,
+   "volume": 0.12
+  },
+  {
+   "src": "../input/sfx/sfx_pop.wav",
+   "at": 29.033,
+   "volume": 0.18
+  },
+  {
+   "src": "../input/sfx/sfx_sparkle.wav",
+   "at": 31.367,
+   "volume": 0.15
+  },
+  {
+   "src": "../input/sfx/sfx_click.wav",
+   "at": 32.067,
+   "volume": 0.3
+  },
+  {
+   "src": "../input/sfx/sfx_click.wav",
+   "at": 34.767,
+   "volume": 0.3
   }
  ],
  "captions": {
   "wrap": 13,
-  "font": "Noto Serif CJK JP SemiBold",
+  "font": "Noto Serif CJK JP",
   "items": [
    {
     "start": 0.1,
-    "end": 4.75,
+    "end": 4.25,
     "text": "大阪で",
     "style": "telop",
     "anim": "none",
     "wrap": 0,
     "vertical": true,
-    "fs": 104,
-    "x": 905,
-    "y": 270,
-    "tags": "\\b0\\1c&HFFFFFF&\\bord10\\3c&H000000&\\3a&H60&\\blur11\\shad0\\fad(200,200)"
+    "fs": 124,
+    "x": 920,
+    "y": 250,
+    "tags": "\\1c&HFFFFFF&\\bord8\\3c&H000000&\\3a&H70&\\blur9\\shad0\\fad(150,150)"
    },
    {
     "start": 0.5,
-    "end": 4.75,
-    "text": "韓国発の",
+    "end": 4.25,
+    "text": "韓国発",
+    "style": "box",
+    "anim": "none",
+    "wrap": 0,
+    "vertical": true,
+    "fs": 100,
+    "x": 770,
+    "y": 300,
+    "tags": "\\bord14\\3c&H222222&\\3a&H40&\\fad(150,150)"
+   },
+   {
+    "start": 0.5,
+    "end": 4.25,
+    "text": "の",
     "style": "telop",
     "anim": "none",
     "wrap": 0,
     "vertical": true,
-    "fs": 104,
+    "fs": 76,
     "x": 770,
-    "y": 270,
-    "tags": "\\b0\\1c&HFFFFFF&\\bord10\\3c&H000000&\\3a&H60&\\blur11\\shad0\\fad(200,200)"
+    "y": 532.0,
+    "tags": "\\1c&HFFFFFF&\\bord8\\3c&H000000&\\3a&H70&\\blur9\\shad0\\fad(150,150)"
    },
    {
     "start": 0.9,
-    "end": 4.75,
-    "text": "先進ボディケアが",
+    "end": 4.25,
+    "text": "先進ビューティーケア",
+    "style": "pillw",
+    "anim": "none",
+    "wrap": 0,
+    "vertical": true,
+    "fs": 96,
+    "x": 620,
+    "y": 300,
+    "tags": "\\1c&H111111&\\bord14\\fad(150,150)"
+   },
+   {
+    "start": 0.9,
+    "end": 4.25,
+    "text": "が",
     "style": "telop",
     "anim": "none",
     "wrap": 0,
     "vertical": true,
-    "fs": 104,
-    "x": 635,
-    "y": 270,
-    "tags": "\\b0\\1c&HFFFFFF&\\bord10\\3c&H000000&\\3a&H60&\\blur11\\shad0\\fad(200,200)"
+    "fs": 72,
+    "x": 620,
+    "y": 980.8000000000001,
+    "tags": "\\1c&HFFFFFF&\\bord8\\3c&H000000&\\3a&H70&\\blur9\\shad0\\fad(150,150)"
    },
    {
     "start": 1.2,
-    "end": 4.75,
+    "end": 4.25,
     "text": "受けられるって知ってる？",
     "style": "telop",
     "anim": "none",
     "wrap": 0,
     "vertical": true,
-    "fs": 66,
-    "x": 520,
-    "y": 300,
-    "tags": "\\b0\\1c&HE6E6E6&\\bord9\\3c&H000000&\\3a&H60&\\blur10\\shad0\\fad(200,200)"
+    "fs": 78,
+    "x": 490,
+    "y": 330,
+    "tags": "\\1c&HFFFFFF&\\bord8\\3c&H000000&\\3a&H70&\\blur9\\shad0\\fad(150,150)"
    },
    {
-    "start": 4.9,
-    "end": 8.38,
+    "start": 4.35,
+    "end": 6.383,
+    "text": "白を基調にした",
+    "style": "telop",
+    "anim": "none",
+    "wrap": 0,
+    "vertical": true,
+    "fs": 100,
+    "x": 920,
+    "y": 280,
+    "tags": "\\1c&HFFFFFF&\\bord8\\3c&H000000&\\3a&H70&\\blur9\\shad0\\fad(150,150)"
+   },
+   {
+    "start": 4.6,
+    "end": 6.383,
+    "text": "くつろぎの空間",
+    "style": "pillw",
+    "anim": "none",
+    "wrap": 0,
+    "vertical": true,
+    "fs": 96,
+    "x": 775,
+    "y": 320,
+    "tags": "\\1c&H111111&\\bord14\\fad(150,150)"
+   },
+   {
+    "start": 6.483,
+    "end": 9.05,
+    "text": "まずは",
+    "style": "telop",
+    "anim": "none",
+    "wrap": 0,
+    "vertical": true,
+    "fs": 100,
+    "x": 920,
+    "y": 280,
+    "tags": "\\1c&HFFFFFF&\\bord8\\3c&H000000&\\3a&H70&\\blur9\\shad0\\fad(150,150)"
+   },
+   {
+    "start": 6.533,
+    "end": 9.05,
+    "text": "丁寧なカウンセリング",
+    "style": "pillw",
+    "anim": "none",
+    "wrap": 0,
+    "vertical": true,
+    "fs": 96,
+    "x": 780,
+    "y": 320,
+    "tags": "\\1c&H111111&\\bord14\\fad(150,150)"
+   },
+   {
+    "start": 9.15,
+    "end": 12.283,
+    "text": "ＡＩボディスキャナー",
+    "style": "box",
+    "anim": "none",
+    "wrap": 0,
+    "vertical": true,
+    "fs": 96,
+    "x": 920,
+    "y": 260,
+    "tags": "\\bord14\\3c&H222222&\\3a&H40&\\fad(150,150)"
+   },
+   {
+    "start": 9.15,
+    "end": 12.283,
+    "text": "で",
+    "style": "telop",
+    "anim": "none",
+    "wrap": 0,
+    "vertical": true,
+    "fs": 72,
+    "x": 920,
+    "y": 940.8000000000001,
+    "tags": "\\1c&HFFFFFF&\\bord8\\3c&H000000&\\3a&H70&\\blur9\\shad0\\fad(150,150)"
+   },
+   {
+    "start": 9.6,
+    "end": 12.283,
+    "text": "体の変化を可視化",
+    "style": "telop",
+    "anim": "none",
+    "wrap": 0,
+    "vertical": true,
+    "fs": 100,
+    "x": 770,
+    "y": 300,
+    "tags": "\\1c&HFFFFFF&\\bord8\\3c&H000000&\\3a&H70&\\blur9\\shad0\\fad(150,150)"
+   },
+   {
+    "start": 12.433,
+    "end": 16.047,
     "text": "韓国発の\nビューティーテック",
     "style": "telop",
     "anim": "none",
@@ -366,50 +495,50 @@
     "align": 5,
     "x": 540,
     "y": 1450,
-    "tags": "\\fs92\\fsp3\\b0\\1c&HFFFFFF&\\bord10\\3c&H000000&\\3a&H60&\\blur11\\shad0\\fad(200,200)"
+    "tags": "\\fs92\\fsp3\\1c&HFFFFFF&\\bord8\\3c&H000000&\\3a&H70&\\blur9\\shad0\\fad(150,150)"
    },
    {
-    "start": 8.45,
-    "end": 16.15,
+    "start": 16.117,
+    "end": 20.85,
     "text": "ボディだけじゃない",
     "style": "telop",
     "anim": "none",
     "wrap": 0,
     "vertical": true,
     "fs": 100,
-    "x": 905,
+    "x": 920,
     "y": 270,
-    "tags": "\\b0\\1c&HFFFFFF&\\bord10\\3c&H000000&\\3a&H60&\\blur11\\shad0\\fad(200,200)"
+    "tags": "\\1c&HFFFFFF&\\bord8\\3c&H000000&\\3a&H70&\\blur9\\shad0\\fad(150,150)"
    },
    {
-    "start": 10.25,
-    "end": 16.15,
+    "start": 17.717,
+    "end": 20.85,
     "text": "フェイスも",
     "style": "telop",
     "anim": "none",
     "wrap": 0,
     "vertical": true,
     "fs": 100,
-    "x": 775,
+    "x": 790,
     "y": 270,
-    "tags": "\\b0\\1c&HFFFFFF&\\bord10\\3c&H000000&\\3a&H60&\\blur11\\shad0\\fad(200,200)"
+    "tags": "\\1c&HFFFFFF&\\bord8\\3c&H000000&\\3a&H70&\\blur9\\shad0\\fad(150,150)"
    },
    {
-    "start": 13.25,
-    "end": 16.15,
+    "start": 19.35,
+    "end": 20.85,
     "text": "頭皮まで",
     "style": "telop",
     "anim": "none",
     "wrap": 0,
     "vertical": true,
     "fs": 100,
-    "x": 645,
+    "x": 660,
     "y": 270,
-    "tags": "\\b0\\1c&HFFFFFF&\\bord10\\3c&H000000&\\3a&H60&\\blur11\\shad0\\fad(200,200)"
+    "tags": "\\1c&HFFFFFF&\\bord8\\3c&H000000&\\3a&H70&\\blur9\\shad0\\fad(150,150)"
    },
    {
-    "start": 16.3,
-    "end": 18.55,
+    "start": 20.95,
+    "end": 23.033,
     "text": "新感覚ボディケア",
     "style": "pillw",
     "anim": "bounce",
@@ -417,128 +546,50 @@
     "align": 5,
     "x": 540,
     "y": 1250,
-    "tags": "\\b0\\fs96\\fsp2"
+    "tags": "\\fs100\\fsp2\\1c&H111111&"
    },
    {
-    "start": 18.65,
-    "end": 21.55,
-    "text": "ＡＩボディスキャナーで",
+    "start": 23.133,
+    "end": 26.217,
+    "text": "目を閉じて",
     "style": "telop",
     "anim": "none",
     "wrap": 0,
     "vertical": true,
     "fs": 100,
-    "x": 905,
-    "y": 270,
-    "tags": "\\b0\\1c&HFFFFFF&\\bord10\\3c&H000000&\\3a&H60&\\blur11\\shad0\\fad(200,200)"
+    "x": 920,
+    "y": 280,
+    "tags": "\\1c&HFFFFFF&\\bord8\\3c&H000000&\\3a&H70&\\blur9\\shad0\\fad(150,150)"
    },
    {
-    "start": 19.2,
-    "end": 21.55,
-    "text": "体の変化を可視化",
-    "style": "telop",
-    "anim": "none",
-    "wrap": 0,
-    "vertical": true,
-    "fs": 100,
-    "x": 775,
-    "y": 270,
-    "tags": "\\b0\\1c&HFFFFFF&\\bord10\\3c&H000000&\\3a&H60&\\blur11\\shad0\\fad(200,200)"
-   },
-   {
-    "start": 21.7,
-    "end": 24.55,
-    "text": "丁寧にカウンセリング",
-    "style": "telop",
-    "anim": "none",
-    "wrap": 0,
-    "vertical": true,
-    "fs": 100,
-    "x": 905,
-    "y": 270,
-    "tags": "\\b0\\1c&HFFFFFF&\\bord10\\3c&H000000&\\3a&H60&\\blur11\\shad0\\fad(200,200)"
-   },
-   {
-    "start": 24.75,
-    "end": 27.55,
+    "start": 23.433,
+    "end": 26.217,
     "text": "ゆったり癒しのひととき",
-    "style": "telop",
+    "style": "pillw",
     "anim": "none",
     "wrap": 0,
     "vertical": true,
-    "fs": 100,
-    "x": 905,
-    "y": 270,
-    "tags": "\\b0\\1c&HFFFFFF&\\bord10\\3c&H000000&\\3a&H60&\\blur11\\shad0\\fad(200,200)"
+    "fs": 92,
+    "x": 780,
+    "y": 320,
+    "tags": "\\1c&H111111&\\bord14\\fad(150,150)"
    },
    {
-    "start": 27.65,
-    "end": 29.95,
-    "text": "白を基調にした",
-    "style": "telop",
-    "anim": "none",
-    "wrap": 0,
-    "vertical": true,
-    "fs": 100,
-    "x": 905,
-    "y": 270,
-    "tags": "\\b0\\1c&HFFFFFF&\\bord10\\3c&H000000&\\3a&H60&\\blur11\\shad0\\fad(200,200)"
-   },
-   {
-    "start": 28.0,
-    "end": 29.95,
-    "text": "くつろぎの空間",
-    "style": "telop",
-    "anim": "none",
-    "wrap": 0,
-    "vertical": true,
-    "fs": 100,
-    "x": 775,
-    "y": 270,
-    "tags": "\\b0\\1c&HFFFFFF&\\bord10\\3c&H000000&\\3a&H60&\\blur11\\shad0\\fad(200,200)"
-   },
-   {
-    "start": 30.05,
-    "end": 32.35,
-    "text": "一度体験してほしい",
-    "style": "telop",
-    "anim": "none",
-    "wrap": 0,
-    "vertical": true,
-    "fs": 100,
-    "x": 905,
-    "y": 270,
-    "tags": "\\b0\\1c&HFFFFFF&\\bord10\\3c&H000000&\\3a&H60&\\blur11\\shad0\\fad(200,200)"
-   },
-   {
-    "start": 30.3,
-    "end": 32.35,
-    "text": "新感覚ボディケア",
-    "style": "telop",
-    "anim": "none",
-    "wrap": 0,
-    "vertical": true,
-    "fs": 100,
-    "x": 775,
-    "y": 270,
-    "tags": "\\b0\\1c&HFFFFFF&\\bord10\\3c&H000000&\\3a&H60&\\blur11\\shad0\\fad(200,200)"
-   },
-   {
-    "start": 32.45,
-    "end": 34.75,
+    "start": 26.317,
+    "end": 28.883,
     "text": "ここで受けられるよ",
-    "style": "telop",
+    "style": "box",
     "anim": "none",
     "wrap": 0,
     "vertical": true,
     "fs": 100,
-    "x": 905,
-    "y": 270,
-    "tags": "\\b0\\1c&HFFFFFF&\\bord10\\3c&H000000&\\3a&H60&\\blur11\\shad0\\fad(200,200)"
+    "x": 920,
+    "y": 300,
+    "tags": "\\bord14\\3c&H222222&\\3a&H40&\\fad(150,150)"
    },
    {
-    "start": 34.9,
-    "end": 37.15,
+    "start": 28.983,
+    "end": 31.117,
     "text": "大阪\n店名",
     "style": "pillw",
     "anim": "bounce",
@@ -546,45 +597,31 @@
     "align": 5,
     "x": 540,
     "y": 960,
-    "tags": "\\b0\\fs100\\fsp2"
+    "tags": "\\fs104\\fsp2\\1c&H111111&"
    },
    {
-    "start": 37.5,
-    "end": 42.85,
-    "text": "THANK YOU\nFOR WATCHING",
-    "style": "telop",
-    "anim": "none",
-    "wrap": 0,
-    "align": 5,
-    "x": 540,
-    "y": 360,
-    "tags": "\\b0\\fs58\\fsp8\\1c&H3C6A8F&\\bord0\\shad0\\fad(300,300)"
+    "type": "ring",
+    "start": 32.067,
+    "end": 34.667,
+    "x": 730,
+    "y": 1138,
+    "r": 62,
+    "width": 7,
+    "color": "#B4546E",
+    "period": 650
    },
    {
-    "start": 37.7,
-    "end": 42.85,
-    "text": "ご来店お待ちしております",
-    "style": "telop",
-    "anim": "none",
-    "wrap": 0,
-    "align": 5,
-    "x": 540,
-    "y": 1400,
-    "tags": "\\b0\\fs84\\fsp3\\1c&H324A5A&\\bord0\\shad0\\fad(300,300)"
-   },
-   {
-    "start": 37.9,
-    "end": 42.85,
-    "text": "ご予約はプロフィールのリンクから",
-    "style": "telop",
-    "anim": "none",
-    "wrap": 0,
-    "align": 5,
-    "x": 540,
-    "y": 1500,
-    "tags": "\\b0\\fs58\\fsp2\\1c&H324A5A&\\bord0\\shad0\\fad(300,300)"
+    "type": "ring",
+    "start": 34.767,
+    "end": 37.467,
+    "x": 760,
+    "y": 1265,
+    "r": 55,
+    "width": 7,
+    "color": "#B4546E",
+    "period": 650
    }
   ]
  },
- "_note": "参考リール模倣型クリエイティブ (2026-12 美容サロン v3・テンポよく＋効果音)。cinematic 100BPM、19カット (1.2〜3秒・拍頭のハードカット中心)。縦書きテロップを右から1列ずつ。効果音はテロップの出に合わせた pop/sparkle (音量0.10〜0.18) ＋区切りだけ whoosh。詳細は docs/production-log.md"
+ "_note": "参考リール模倣型クリエイティブ (2026-12 美容サロン v4)。来店→施術内容→登録の案内。pop 112BPM、17カット、拍頭のハードカット。縦書きは参考どおり『素の大きな文字』『半透明黒の箱(box)』『白箱(pillw)＋下に小さい助詞』の3種。エンドカードは endcard.py。詳細は docs/production-log.md"
 }
