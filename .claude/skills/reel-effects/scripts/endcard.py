@@ -2,7 +2,7 @@
 """リールのエンドカード(予約・登録の案内)画像を作る。参考リールによくある
 「THANK YOU FOR WATCHING ＋ 案内の枠 ＋ スマホ画面でリンクを強調」の型。
 
-usage: python3 endcard.py -o endcard.png --logo logo.jpg --name NUVINA \
+usage: python3 endcard.py -o endcard.png --logo logo.jpg --name "SALON NAME" \
         --line1 "ご予約・ご登録：プロフィールのリンクをタップ" --line2 "お問い合わせ：メッセージより" \
         [--link-label "プロフィールのリンク"] [--json endcard.json]
 --json には、リンクとメッセージボタンの位置(1080x1920座標)を書き出す。reel-captions の ring で強調するのに使う。

@@ -1,0 +1,23 @@
+{
+  "_note": "creative_vertical.plan.json (v7, 38.7秒) 用のナレーション。at は各テロップの出だし。読みを直すときは say を足す。voice は --list-voices で選ぶ。",
+  "provider": "elevenlabs",
+  "voice": "",
+  "model": "eleven_multilingual_v2",
+  "speed": 1.0,
+  "settings": {"stability": 0.55, "similarity_boost": 0.75, "style": 0.1},
+  "end": 38.7,
+  "gap": 0.15,
+  "max_tempo": 1.15,
+  "volume": 1.0,
+  "bgm_volume": 0.4,
+  "lines": [
+    {"at": 0.15,  "text": "大阪で、韓国発の先進ビューティーケアが受けられるって、知ってる？", "until": 6.3},
+    {"at": 6.55,  "text": "まずは、丁寧なカウンセリング。"},
+    {"at": 9.2,   "text": "AIボディスキャナーで、体の変化を可視化。", "say": "エーアイボディスキャナーで、体の変化を可視化。"},
+    {"at": 12.5,  "text": "使うのは、韓国発のビューティーテック。"},
+    {"at": 16.2,  "text": "ボディだけじゃなく、フェイスや頭皮まで。"},
+    {"at": 22.1,  "text": "新感覚のボディケアで、ゆったり癒しのひとときを。"},
+    {"at": 27.5,  "text": "この空間で、あなたも体験してみませんか？", "until": 32.9},
+    {"at": 33.25, "text": "ご予約・ご登録は、プロフィールのリンクから。", "until": 38.3}
+  ]
+}

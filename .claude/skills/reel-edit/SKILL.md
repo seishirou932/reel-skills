@@ -49,7 +49,7 @@ description: Instagramリール/TikTok/YouTubeショート向けの縦型動画(
 | `transition` | `{"type": "none"|"fade"|"slideleft"|"slideup"|"circleopen"|"wipeleft"|"dissolve"…, "duration": 秒}` ※ffmpeg xfade の種類 | none |
 | `bgm` | `{"src", "start"(曲の開始秒), "volume"(0.15〜0.35), "duck"(声に合わせて下げる), "fade_in", "fade_out"}` | なし |
 | `voice_volume` | 素材音声の音量 | 1.0 |
-| `voiceover` | アフレコ/ナレーション音声 `{"src", "start"(秒), "volume"}`。BGMのダッキングにも効く | なし |
+| `voiceover` | アフレコ/ナレーション音声 `{"src", "start"(秒), "volume"}`。BGMのダッキングにも効く。AI音声は `tts.py` で作る（下の「AIナレーション」） | なし |
 | `captions` | ASSファイルのパス、または `reel-captions` 形式の `{"items": [...]}` を直接 | なし |
 | `look` | 全体の画づくり（グロー・暖色・彩度・シャープ・周辺減光・粒子・フラッシュ）。詳細は `reel-effects` | なし |
 | `overlays` | 透過素材の重ね（キラキラ等）`[{"src","start","duration","opacity"}]` | なし |
@@ -74,6 +74,27 @@ description: Instagramリール/TikTok/YouTubeショート向けの縦型動画(
 | `transition` | このクリップ直前のカットだけトランジションを変える `{"type","duration"}` |
 
 エフェクトを足すとき（パンチイン、白フラッシュ、グロー、指先の丸、キラキラ、効果音、顔を避けるテロップ）は **`reel-effects` スキル**の手順に従う。
+
+## AIナレーション（自動音声）
+`scripts/tts.py` でセリフごとに読み上げ音声を作り、指定の秒位置に並べた1本のトラックにする。プランの `voiceover` に入り、BGM は自動で下がる（duck）。
+- **APIキーは環境のネットワークシークレットに置く**（コードやチャットにキーを書かない）。プロキシがヘッダーを付けるので、スクリプトはキーを持たない。
+  | provider | ホスト | ヘッダー | 既定の声 |
+  |---|---|---|---|
+  | `elevenlabs` | `api.elevenlabs.io` | `xi-api-key` | なし（`--list-voices` で voice_id を選ぶ） |
+  | `google` | `texttospeech.googleapis.com` | `X-Goog-Api-Key` | `ja-JP-Neural2-B`（女性・落ち着き） |
+  | `draft` | なし | なし | 文字数から長さを見積もった無音。キーなしで尺とプランを確認 |
+  ユーザーが環境設定に手で入れたシークレットは **新しいセッションから** 効く。
+- **手順**:
+  ```bash
+  python3 .claude/skills/reel-edit/scripts/tts.py --list-voices --provider elevenlabs   # 声を選ぶ
+  python3 .claude/skills/reel-edit/scripts/tts.py reels/<案件>/work/narration.json --provider draft -o reels/<案件>/work/narration.wav   # 尺の確認
+  python3 .claude/skills/reel-edit/scripts/tts.py reels/<案件>/work/narration.json -o reels/<案件>/work/narration.wav \
+      --report reels/<案件>/work/narration_report.json --patch-plan reels/<案件>/work/plan_v7.json reels/<案件>/work/plan_v8.json
+  ```
+  `--patch-plan` は元プランに `voiceover` を足し、BGM を `duck: true`・音量 0.4（`bgm_volume`）にして、出力名に `_vo` を付けた新プランを書く。
+- **ナレーション定義**: `templates/creative_vertical.narration.json` が見本。`at` は各テロップの出だしに合わせる。枠（次のセリフの `at` − `gap`、または `until`）に収まらないセリフは最大 `max_tempo`（1.15倍）まで早回しし、それでも収まらなければ「枠に収まらない」と出るので文を削る。読み間違えやすい語（ＡＩ、英字の店名、数字）は `say` に読み方（カタカナ）を書く。日本語は 1秒7.5文字前後が聞きやすい。
+- 同じ文・声・設定の音声は `~/.cache/reel-tts/` に保存され、作り直しても API を再度呼ばない（料金の節約）。
+- **ナレーションとテロップ**: テロップは短い要点、ナレーションは文にして補う（同じ文を読み上げるだけにしない）。効能をうたう表現は避ける。
 
 ## レシピ
 - **店舗紹介**: `templates/store_tour.plan.json`（実例と設定の理由は `docs/production-log.md`）。お客さんの動線順（ロゴ → ラウンジ → カウンセリング → 廊下 → 施術室 → 商品 → ロゴで締め）、cinematic 72BPM（1小節3.33秒）で1小節ごとのカット、ほぼ等速＋ディゾルブ中心、日本語1行テロップをブラーインで、エンドカードにキラキラ（テンポを上げるなら 84BPM・1.25〜1.5倍）。

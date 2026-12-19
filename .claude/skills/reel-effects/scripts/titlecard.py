@@ -2,7 +2,7 @@
 """ロゴ風の文字タイトル(大きな見出し＋小さな副題)を、背景透過の素材として作る。
 render.py の "overlays" に指定して重ねる。テロップ(読む文字)ではなくロゴ扱いの文字に使う。
 
-usage: python3 titlecard.py -o title.mov --title NUVINA --sub "PREVENTION・BEAUTY・WELLNESS" \
+usage: python3 titlecard.py -o title.mov --title "SALON NAME" --sub "PREVENTION・BEAUTY・WELLNESS" \
         [--seconds 2.1] [--y 960] [--box] [--title-size 150] [--sub-size 46]
   --box   : 白い半透明の箱に入れる(参考リールの場所テロップ風)。省略時は白文字＋影
 """
