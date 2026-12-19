@@ -15,6 +15,10 @@ provider:
   kokoro      APIキー不要。Kokoro-82M (Apache-2.0, 商用可) をこのコンテナの CPU で動かす。
               日本語の声: jf_alpha(既定・落ち着いた女性) jf_gongitsune jf_nezumi jf_tebukuro(女性)
               jm_kumo(男性)。初回に --setup-kokoro でモデル(約350MB)と辞書を入れる。
+  sbv2        APIキー不要。Style-Bert-VITS2 JP-Extra（日本語で最も自然なOSSの一つ）を CPU で動かす。
+              voice = モデル名: koharune-ami(既定) amitaro jvnv-F1-jp jvnv-F2-jp。
+              初回に --setup-sbv2（Python3.11 の専用環境・BERT・モデルで約8GB）。
+              **生成音声の公開にはクレジット表記が必要**（モデルの規約）。
   draft       APIを呼ばない下書き。文字数から長さを見積もった無音を置く。
               キーが無くても尺に収まるか・プランが通るかを確認できる。
 
@@ -55,11 +59,36 @@ DEFAULT_VOICE = {
     # Google: 落ち着いた女性の声。男性は ja-JP-Neural2-C / D
     "google": "ja-JP-Neural2-B",
     "kokoro": "jf_alpha",
+    "sbv2": "koharune-ami",
     "draft": "draft",
 }
 KOKORO_DIR = os.path.join(CACHE, "kokoro")
 KOKORO_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 _KOKORO = {}
+SBV2_ROOT = os.path.join(CACHE, "sbv2")
+SBV2_PY = os.path.join(CACHE, "sbv2-venv", "bin", "python")
+SBV2_MODELS = {   # モデル名: (HFリポジトリ, ファイル)。規約は各モデルカードを確認
+    "koharune-ami": ("litagin/sbv2_koharune_ami", ["koharune-ami/config.json",
+                     "koharune-ami/koharune-ami.safetensors", "koharune-ami/style_vectors.npy"]),
+    "amitaro": ("litagin/sbv2_amitaro", ["amitaro/config.json", "amitaro/amitaro.safetensors",
+                "amitaro/style_vectors.npy"]),
+    "jvnv-F1-jp": ("litagin/style_bert_vits2_jvnv", ["jvnv-F1-jp/config.json",
+                   "jvnv-F1-jp/jvnv-F1-jp_e160_s14000.safetensors", "jvnv-F1-jp/style_vectors.npy"]),
+    "jvnv-F2-jp": ("litagin/style_bert_vits2_jvnv", ["jvnv-F2-jp/config.json",
+                   "jvnv-F2-jp/jvnv-F2_e166_s20000.safetensors", "jvnv-F2-jp/style_vectors.npy"]),
+}
+SBV2_CREDIT = {
+    "koharune-ami": "Style-Bert-VITS2モデル: 小春音アミ、あみたろの声素材工房 (https://amitaro.net/)",
+    "amitaro": "Style-Bert-VITS2モデル: あみたろ、あみたろの声素材工房 (https://amitaro.net/)",
+    "jvnv-F1-jp": "Style-Bert-VITS2 JVNVモデル (JVNV corpus, CC BY-SA 4.0)",
+    "jvnv-F2-jp": "Style-Bert-VITS2 JVNVモデル (JVNV corpus, CC BY-SA 4.0)",
+}
+SBV2_KEYS = ("style", "style_weight", "sdp_ratio", "noise", "noise_w", "length",
+             "pitch_scale", "intonation_scale", "assist_text", "assist_text_weight")
+# 合成っぽさを減らす仕上げ: 低域のこもり除去・軽いコンプ・少し温かく・金属的な高域を抑え・ごく小さい部屋鳴り
+POLISH = ("highpass=f=70,equalizer=f=220:t=q:w=1:g=1.5,equalizer=f=6800:t=q:w=1.5:g=-2.5,"
+          "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=1.5,"
+          "aecho=0.85:0.6:23|37:0.07|0.045")
 
 
 def sh(cmd):
@@ -190,8 +219,84 @@ def synth_kokoro(text, cfg, out_mp3):
     os.remove(raw)
 
 
+def setup_sbv2(models=("koharune-ami",)):
+    ok = lambda c: subprocess.run(c, shell=True).returncode == 0
+    venv = os.path.dirname(os.path.dirname(SBV2_PY))
+    if not os.path.exists(SBV2_PY):
+        ok(f"{sys.executable} -m pip install -q uv")
+        ok(f"uv venv -q -p /usr/bin/python3.11 {venv}")
+    # torch 2.6 以降は torch.jit.script が無く SBV2 が読み込めないので 2.5 系に固定
+    ok(f"VIRTUAL_ENV={venv} uv pip install -q style-bert-vits2 'torch==2.5.1' "
+       f"'transformers>=4.40,<4.47' 'numpy<2' 'setuptools<70'")
+
+    def dl(repo, f, dst):
+        if not os.path.exists(dst) or os.path.getsize(dst) == 0:
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            ok(f"curl -sSL -o {dst}.part https://huggingface.co/{repo}/resolve/main/{f} && mv {dst}.part {dst}")
+    for f in ("config.json", "model.safetensors", "special_tokens_map.json",
+              "tokenizer_config.json", "vocab.txt"):
+        dl("ku-nlp/deberta-v2-large-japanese-char-wwm", f, os.path.join(SBV2_ROOT, "bert", f))
+    for m in models:
+        repo, files = SBV2_MODELS[m]
+        for f in files:
+            dl(repo, f, os.path.join(SBV2_ROOT, "models", f))
+    print("sbv2 ready:", SBV2_ROOT)
+
+
+_ASR = {}
+
+
+def asr_score(path, text):
+    """whisper で聞き取らせ、台本との一致度(0〜1)を返す。同音異義は全テイク共通なので相対比較に使える。"""
+    import difflib
+    import re
+    import numpy as np
+    if "m" not in _ASR:
+        from faster_whisper import WhisperModel
+        _ASR["m"] = WhisperModel("small", device="cpu", compute_type="int8")
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "1",
+                          "-ar", "16000", "-"], capture_output=True).stdout
+    segs, _ = _ASR["m"].transcribe(np.frombuffer(raw, np.float32), language="ja")
+    hyp = "".join(x.text for x in segs)
+    norm = lambda x: re.sub(r"[、。，．！？!?,.・\s「」]", "", x)
+    return difflib.SequenceMatcher(None, norm(text), norm(hyp)).ratio(), hyp
+
+
+def synth_sbv2(text, cfg, out_mp3):
+    sbv2_batch([(text, cfg, out_mp3)])
+
+
+def sbv2_batch(items):
+    """(text, cfg, out) をまとめて1回で合成（モデルの読み込みは1回）。"""
+    if not os.path.exists(SBV2_PY):
+        sys.exit("sbv2 が入っていない。先に: python3 tts.py --setup-sbv2")
+    by_model = {}
+    for text, cfg, out in items:
+        by_model.setdefault(cfg.get("voice") or DEFAULT_VOICE["sbv2"], []).append((text, cfg, out))
+    tmp = tempfile.mkdtemp(prefix="sbv2_")
+    for model, its in by_model.items():
+        jobs = []
+        for k, (text, cfg, out) in enumerate(its):
+            j = {"text": text, "out": os.path.join(tmp, f"{model}_{k}.wav")}
+            j.update({x: cfg["sbv2"][x] for x in SBV2_KEYS if x in cfg.get("sbv2", {})})
+            if cfg.get("accent"):
+                j["accent"] = cfg["accent"]
+            jobs.append(j)
+        jf = os.path.join(tmp, f"{model}.json")
+        json.dump({"model": model, "jobs": jobs}, open(jf, "w", encoding="utf-8"), ensure_ascii=False)
+        r = subprocess.run([SBV2_PY, os.path.join(HERE, "sbv2_synth.py"), jf],
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            sys.exit("sbv2 failed:\n" + r.stderr[-2000:])
+        for w in r.stderr.splitlines():
+            if w.startswith("warn:"):
+                print(w)
+        for j, (_, _, out) in zip(jobs, its):
+            sh(["ffmpeg", "-y", "-v", "error", "-i", j["out"], "-c:a", "libmp3lame", "-q:a", "2", out])
+
+
 PROVIDERS = {"elevenlabs": synth_elevenlabs, "google": synth_google, "kokoro": synth_kokoro,
-             "draft": synth_draft}
+             "sbv2": synth_sbv2, "draft": synth_draft}
 
 
 def list_voices(provider):
@@ -212,6 +317,9 @@ def list_voices(provider):
         _check(r)
         for v in r.json().get("voices", []):
             print(f"{v['name']}\t{v.get('ssmlGender')}\t{v.get('naturalSampleRateHertz')}")
+    elif provider == "sbv2":
+        for k, v in SBV2_CREDIT.items():
+            print(f"{k}\t{v}")
     elif provider == "kokoro":
         print("jf_alpha\tfemale (既定・落ち着いた標準の声)\njf_gongitsune\tfemale\n"
               "jf_nezumi\tfemale\njf_tebukuro\tfemale\njm_kumo\tmale")
@@ -220,13 +328,29 @@ def list_voices(provider):
 
 
 # ---------------------------------------------------------------- build
-def synth_cached(provider, text, cfg):
+def cache_path(provider, text, cfg):
     sig = json.dumps({"p": provider, "t": text, "v": cfg.get("voice"), "m": cfg.get("model"),
                       "s": cfg.get("settings"), "sp": cfg.get("speed"), "pi": cfg.get("pitch"),
-                      "lc": cfg.get("language_code")}, sort_keys=True, ensure_ascii=False)
+                      "lc": cfg.get("language_code"), "sb": cfg.get("sbv2"),
+                      "ac": cfg.get("accent")}, sort_keys=True, ensure_ascii=False)
     h = hashlib.sha1(sig.encode()).hexdigest()[:16]
     os.makedirs(CACHE, exist_ok=True)
-    path = os.path.join(CACHE, f"{provider}_{h}.mp3")
+    return os.path.join(CACHE, f"{provider}_{h}.mp3")
+
+
+def line_cfg(cfg, ln):
+    c = dict(cfg)
+    if "accent" in ln:
+        c["accent"] = ln["accent"]
+    if "takes" in ln:
+        c["takes"] = ln["takes"]
+    if "sbv2" in ln:                      # セリフごとに sbv2 の設定を上書き
+        c["sbv2"] = {**cfg.get("sbv2", {}), **ln["sbv2"]}
+    return c
+
+
+def synth_cached(provider, text, cfg):
+    path = cache_path(provider, text, cfg)
     if not os.path.exists(path) or os.path.getsize(path) == 0:
         part = path[:-4] + ".part.mp3"
         PROVIDERS[provider](text, cfg, part)
@@ -243,6 +367,35 @@ def build(cfg, out_wav, provider=None):
     max_tempo = float(cfg.get("max_tempo", 1.15))
     end = cfg.get("end")
     tmp = tempfile.mkdtemp(prefix="tts_")
+    if provider == "sbv2":   # まだ無いセリフをまとめて合成（モデル読み込みを1回に）
+        todo = []
+        for ln in lines:
+            c = line_cfg(cfg, ln)
+            t = ln.get("say") or ln["text"]
+            pth = cache_path(provider, t, c)
+            if not os.path.exists(pth) or os.path.getsize(pth) == 0:
+                todo.append((t, c, pth))
+        tk = lambda c: int(c.get("takes", 1))
+        single = [x for x in todo if tk(x[1]) <= 1]
+        multi = [x for x in todo if tk(x[1]) > 1]
+        if single:
+            sbv2_batch(single)
+        if multi:   # 1セリフ takes 本作り、whisper で台本に一番近いテイクを採用
+            sbv2_batch([(t, c, f"{pth[:-4]}.take{k}.mp3") for t, c, pth in multi for k in range(tk(c))])
+            for t, c, pth in multi:
+                ln = next(l for l in lines if (l.get("say") or l["text"]) == t)
+                ref = ln.get("check") or ln["text"]
+                scored = []
+                for k in range(tk(c)):
+                    sc, hyp = asr_score(f"{pth[:-4]}.take{k}.mp3", ref)
+                    scored.append((sc, -k, hyp))
+                sc, k, hyp = max(scored)
+                k = -k
+                os.replace(f"{pth[:-4]}.take{k}.mp3", pth)
+                for j in range(tk(c)):
+                    if j != k and os.path.exists(f"{pth[:-4]}.take{j}.mp3"):
+                        os.remove(f"{pth[:-4]}.take{j}.mp3")
+                print(f"  take {k + 1}/{tk(c)} 採用 ({sc:.2f}) 「{hyp}」")
     report, inputs, chains = [], [], []
     for i, ln in enumerate(lines):
         at = float(ln["at"])
@@ -253,7 +406,7 @@ def build(cfg, out_wav, provider=None):
         else:
             until = float(end) if end is not None else at + 60
         text = ln.get("say") or ln["text"]
-        src = synth_cached(provider, text, cfg)
+        src = synth_cached(provider, text, line_cfg(cfg, ln))
         # 前後の無音を削って長さをそろえる
         trimmed = os.path.join(tmp, f"l{i}.wav")
         sh(["ffmpeg", "-y", "-v", "error", "-i", src, "-af",
@@ -284,6 +437,8 @@ def build(cfg, out_wav, provider=None):
     total = float(end) if end is not None else max(r["end"] for r in report) + 0.5
     fc = ";".join(chains) + ";" + "".join(f"[n{i}]" for i in range(len(lines))) + \
         f"amix=inputs={len(lines)}:duration=longest:normalize=0,apad,atrim=0:{total:.3f}"
+    if cfg.get("polish", provider == "sbv2"):
+        fc += "," + POLISH
     if provider != "draft":
         fc += ",loudnorm=I=-16:TP=-1.5:LRA=11"
     fc += f",aresample={SR},aformat=channel_layouts=stereo[out]"
@@ -320,7 +475,12 @@ def main():
     ap.add_argument("--patch-plan", nargs=2, metavar=("IN_PLAN", "OUT_PLAN"))
     ap.add_argument("--list-voices", action="store_true")
     ap.add_argument("--setup-kokoro", action="store_true", help="キー不要の kokoro を準備する")
+    ap.add_argument("--setup-sbv2", nargs="*", metavar="MODEL",
+                    help="キー不要の Style-Bert-VITS2 を準備する（モデル名を並べる。既定 koharune-ami）")
     a = ap.parse_args()
+    if a.setup_sbv2 is not None:
+        setup_sbv2(a.setup_sbv2 or ("koharune-ami",))
+        return
     if a.setup_kokoro:
         setup_kokoro()
         return
@@ -343,6 +503,10 @@ def main():
         patch_plan(a.patch_plan[0], a.patch_plan[1], a.output, cfg)
         print("plan:", a.patch_plan[1])
     print("narration:", a.output, f"({'OVER ' + str(over) if over else 'all fit'})")
+    prov = a.provider or cfg.get("provider")
+    if prov == "sbv2":
+        print("クレジット表記（投稿文などに必ず入れる）:",
+              SBV2_CREDIT.get(cfg.get("voice") or DEFAULT_VOICE["sbv2"], "モデルカードを確認"))
 
 
 if __name__ == "__main__":

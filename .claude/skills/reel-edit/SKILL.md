@@ -82,9 +82,18 @@ description: Instagramリール/TikTok/YouTubeショート向けの縦型動画(
   |---|---|---|---|
   | `elevenlabs` | `api.elevenlabs.io` | `xi-api-key` | なし（`--list-voices` で voice_id を選ぶ） |
   | `google` | `texttospeech.googleapis.com` | `X-Goog-Api-Key` | `ja-JP-Neural2-B`（女性・落ち着き） |
-  | `kokoro` | **キー不要**（このコンテナの CPU で動く） | なし | `jf_alpha`。落ち着いた女性は `jf_gongitsune`（低め・ゆっくり） |
+  | `sbv2` | **キー不要・いちばん自然**（Style-Bert-VITS2 JP-Extra を CPU で） | なし | `koharune-ami`（小春音アミ）。他に amitaro / jvnv-F1-jp / jvnv-F2-jp。**公開時にクレジット表記が必要** |
+  | `kokoro` | **キー不要**（このコンテナの CPU で動く） | なし | `jf_alpha`。落ち着いた女性は `jf_gongitsune`（低め・ゆっくり）。クレジット不要だが機械っぽい |
   | `draft` | なし | なし | 文字数から長さを見積もった無音。キーなしで尺とプランを確認 |
   ユーザーが環境設定に手で入れたシークレットは **新しいセッションから** 効く。
+- **キー不要で自然な声 = sbv2（Style-Bert-VITS2）**: 「AI感のない声」を求められたらこれ。
+  - 準備: `tts.py --setup-sbv2`（uv で Python 3.11 の専用環境 `~/.cache/reel-tts/sbv2-venv` を作り、style-bert-vits2・**torch 2.5.1**（2.6以降は `torch.jit.script` が無く動かない）・transformers<4.47・numpy<2・setuptools<70（pyopenjtalk が pkg_resources を使う）を入れ、BERT `ku-nlp/deberta-v2-large-japanese-char-wwm` とモデルを Hugging Face から取る。合計約8GB・数分）。合成は `scripts/sbv2_synth.py` を専用環境で呼ぶ（モデル読み込み約20秒、1セリフ数秒）。
+  - narration.json に `"provider": "sbv2", "voice": "koharune-ami", "sbv2": {style, sdp_ratio, noise, length, pitch_scale, intonation_scale, assist_text, assist_text_weight}`。落ち着いた語りの設定: `ノーマル`・sdp 0.3・noise 0.55・length 1.12・pitch 0.96・intonation 1.1・assist_text「落ち着いて、やさしく語りかけるように話します。」0.4。
+  - **アクセント**: pyopenjtalk の推定がずれる語はセリフの `"accent": {"語": "HL…"}`（モーラごとに H/L。長音・ン・ッも1モーラ。ビューティー=4、プロフィール=5）。効いた例: ボディ=HL（ポリ/ボリ と聞こえるのが直った）、店舗=HLL・以上=HLL。ずれた数だと warn が出る。
+  - **テイク選び**: SBV2 は毎回少しずつ違う声になり、語頭の子音（ご・ボ・ビュ）が弱くなるテイクがある。`"takes": 5`（セリフごとにも指定可）で複数作り、whisper の聞き取りが台本に一番近いテイクを自動で採用する。難しいセリフは 12 本など増やす。
+  - 語頭の「ご予約」は弱くなりやすい → 「**ぜひ、**ご予約は…」のように前に一語置くと安定（来店を促す言葉にもなる）。
+  - 仕上げ（polish、sbv2 では既定で有効）: 低域カット・軽いコンプ・200Hz 少し持ち上げ・7kHz 付近の金属的な響きを抑え・ごく短い部屋鳴り。録音したナレーションに近い質感にする。
+  - **ライセンス**: 小春音アミ / あみたろ は「あみたろの声素材工房」の規約（クレジット表記必須、本人の声として扱わない、年齢制限・政治宗教・誹謗中傷に使わない）。JVNV は CC BY-SA 4.0（クレジット必須）。tts.py が最後にクレジット文を表示するので、**投稿文やプロフィールに入れるよう依頼主に伝える**。商用の可否は依頼主が規約を確認する。
 - **キー不要の kokoro**: Kokoro-82M（Apache-2.0、商用可・クレジット不要）を onnxruntime で動かす。初回に `tts.py --setup-kokoro`（kokoro-onnx・misaki・fugashi を入れ、unidic-lite は新しい setuptools でビルドできないのでソースから辞書だけ置き、モデル約350MBを GitHub から取る）。1セリフ2〜4秒で作れる。
   - 女性の声4種の比較（同じ文）: alpha 272Hz・速め／**gongitsune 237Hz・ゆっくり（落ち着き）**／nezumi 249Hz・抑揚大／tebukuro 348Hz・高め。
   - **読みの確認は whisper で聞き取らせる**（faster-whisper に ffmpeg で 16kHz の配列を渡す。`av` 経由は今の環境でエラー）。同音異義（以上→異常、頭皮→逃避）は問題なし。

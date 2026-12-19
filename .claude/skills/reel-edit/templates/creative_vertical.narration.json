@@ -1,23 +1,74 @@
 {
-  "_note": "creative_vertical.plan.json (v9, 41.9秒) 用のナレーション。at は各テロップの出だし。読みを直すときは say を足す。キー不要の kokoro（jf_gongitsune＝低めで落ち着いた女性）で作成。ElevenLabs/Google に切り替えるときは provider と voice を変える。",
-  "provider": "kokoro",
-  "voice": "jf_gongitsune",
+  "_note": "creative_vertical.plan.json (v9/v10, 41.9秒) 用のナレーション。at は各テロップの出だし。読みを直すときは say、アクセントは accent（モーラごとに L/H）。v10 はキー不要の sbv2（Style-Bert-VITS2・小春音アミ）。投稿時はクレジット表記が必要。kokoro に戻すなら provider=kokoro, voice=jf_gongitsune。",
+  "provider": "sbv2",
+  "voice": "koharune-ami",
   "voice_pref": "女性・落ち着いた声（依頼主の指定）",
   "speed": 1.0,
-  "settings": {"stability": 0.6, "similarity_boost": 0.75, "style": 0.1},
   "end": 41.9,
   "gap": 0.15,
   "max_tempo": 1.15,
   "volume": 1.0,
   "bgm_volume": 0.4,
   "lines": [
-    {"at": 0.15,  "text": "大阪で、韓国発の先進ビューティーケアが受けられるって、知ってる？", "until": 6.3},
-    {"at": 6.55,  "text": "まずは、丁寧なカウンセリング。"},
-    {"at": 9.2,   "text": "AIボディスキャナーで、体の変化を可視化。", "say": "[ph]eːaibodʲisɨkʲanaː de, kaɾada no heŋka o kaɕika."},
-    {"at": 12.7,  "text": "韓国3000店舗以上への導入実績を持つ、ビューティーシステム。", "say": "韓国三千店舗以上への導入実績を持つ、ビューティーシステム。"},
-    {"at": 19.4,  "text": "ボディだけじゃなく、フェイスや頭皮まで。"},
-    {"at": 25.3,  "text": "新感覚のボディケアで、ゆったり癒しのひとときを。"},
-    {"at": 30.7,  "text": "この空間で、あなたも体験してみませんか？", "until": 36.1},
-    {"at": 36.45, "text": "ご予約は、プロフィールのリンクから。", "until": 41.5}
-  ]
+    {
+      "at": 0.15,
+      "text": "大阪で、韓国発の先進ビューティーケアが受けられるって、知ってる？",
+      "until": 6.3
+    },
+    {
+      "at": 6.55,
+      "text": "まずは、丁寧なカウンセリング。"
+    },
+    {
+      "at": 9.2,
+      "text": "AIボディスキャナーで、体の変化を可視化。",
+      "say": "エーアイボディスキャナーで、体の変化を可視化。",
+      "accent": {
+        "ボディ": "HL"
+      }
+    },
+    {
+      "at": 12.7,
+      "text": "韓国3000店舗以上への導入実績を持つ、ビューティーシステム。",
+      "say": "韓国三千店舗以上への導入実績を持つ、ビューティーシステム。",
+      "accent": {
+        "店舗": "HLL",
+        "以上": "HLL"
+      },
+      "takes": 12
+    },
+    {
+      "at": 19.4,
+      "text": "ボディだけじゃなく、フェイスや頭皮まで。",
+      "accent": {
+        "ボディ": "HL"
+      }
+    },
+    {
+      "at": 25.3,
+      "text": "新感覚のボディケアで、ゆったり癒しのひとときを。"
+    },
+    {
+      "at": 30.7,
+      "text": "この空間で、あなたも体験してみませんか？",
+      "until": 36.1
+    },
+    {
+      "at": 36.45,
+      "text": "ぜひ、ご予約は、プロフィールのリンクから。",
+      "until": 41.5
+    }
+  ],
+  "sbv2": {
+    "style": "ノーマル",
+    "sdp_ratio": 0.3,
+    "noise": 0.55,
+    "length": 1.12,
+    "pitch_scale": 0.96,
+    "intonation_scale": 1.1,
+    "assist_text": "落ち着いて、やさしく語りかけるように話します。",
+    "assist_text_weight": 0.4
+  },
+  "kokoro_say_ai": "[ph]eːaibodʲisɨkʲanaː de, kaɾada no heŋka o kaɕika.",
+  "takes": 5
 }
