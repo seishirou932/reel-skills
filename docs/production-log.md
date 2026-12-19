@@ -234,4 +234,5 @@
 - **確認**: draft（無音の見積もり）で全セリフが枠に収まること、`--patch-plan` で作ったプランが render.py で最後まで書き出せること（映像 38.7秒）、API リクエストの形（URL・ヘッダー・本文）をモックで確認した。実際の API では未確認。
 - **セリフの調整**: 「AIボディスキャナーで、体の変化を可視化します。」は 9.2〜12.35秒の枠に収まらない見積もりだったので「〜可視化。」に短縮。「AI」は `say` で「エーアイ」と読ませる。
 - **次のセッションでやること**: ①素材 zip を `reels/creative/input/` に展開 → ②`templates/creative_vertical.plan.json` を `reels/creative/work/plan_v7.json` にコピー（テロップの「店名」を実名に戻す）→ ③`tts.py --list-voices` で声を選び narration.json の `voice` に入れる → ④`tts.py … --patch-plan plan_v7.json plan_v8.json` → ⑤書き出して -14 LUFS・ストリーム長・ナレーションとテロップのずれを確認。
-- **未確認**: 「ご登録」が何の登録か（LINE・会員など）、声の好み（女性/男性・落ち着き/明るめ）。
+- **声**: 依頼主の指定は **女性・落ち着いた声**。ElevenLabs は `--list-voices` で female の落ち着いた声を2〜3本試聴して選ぶ（stability 0.6 で抑揚を控えめに）。Google なら `ja-JP-Neural2-B`。
+- **未確認**: 「ご登録」が何の登録か（LINE・会員など）。
