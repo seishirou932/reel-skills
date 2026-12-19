@@ -43,6 +43,13 @@ python3 -c "import cv2" 2>/dev/null || pip install -q "opencv-python-headless<5"
 3. 顔が右半分 → テロップは左（列の中心 x≈165〜300）、顔が左〜中央 → 右（x≈925 から左へ fs×1.3 間隔）。**左に置いても読み順は右→左**なので、最初の列を左グループの一番右に置く。
 4. 複数カットにまたがって列を積み上げると、どこかのカットで顔に重なりやすい。顔が映るカットが続くところは「1カット1列」にして、カットごとに左右を変える（その分、1カットを文字数÷4秒以上に）。
 
+## ロゴ風の文字タイトル（店名＋タグライン）
+```bash
+python3 .claude/skills/reel-effects/scripts/titlecard.py -o reels/<案件>/input/title.mov --title 店名 --sub "PREVENTION・BEAUTY・WELLNESS" \
+  --seconds 2.5 --y 960 --box --title-size 160 --sub-size 44
+```
+背景透過の動画（フェードイン/アウト付き）を作り、`overlays` で重ねる。`--box` で白い箱（参考リールの場所テロップ風）、省略で白文字＋影。**英語のタグラインなどロゴとして見せる文字は、テロップ（読む文字）として入れると「1秒4文字」に収まらない**（27文字で約7秒必要）ので、こちらで画像として入れる。
+
 ## エンドカード（予約・登録の案内）
 ```bash
 python3 .claude/skills/reel-effects/scripts/endcard.py -o reels/<案件>/input/endcard.png --logo logo.jpg --logo-crop x0,y0,x1,y1 --name 店名 \

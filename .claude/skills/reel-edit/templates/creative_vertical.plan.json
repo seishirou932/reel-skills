@@ -1,5 +1,5 @@
 {
- "output": "../output/creative_v5.mp4",
+ "output": "../output/creative_v6.mp4",
  "fps": 30,
  "loudness": -14,
  "clips": [
@@ -212,6 +212,11 @@
    "start": 12.333,
    "duration": 3.733,
    "opacity": 0.85
+  },
+  {
+   "src": "../input/title_nuvina.mov",
+   "start": 30.05,
+   "opacity": 1.0
   }
  ],
  "sfx": [
@@ -587,18 +592,6 @@
     "tags": "\\bord14\\3c&H222222&\\3a&H40&\\fad(150,150)"
    },
    {
-    "start": 30.05,
-    "end": 32.184,
-    "text": "大阪\n店名",
-    "style": "pillw",
-    "anim": "bounce",
-    "wrap": 0,
-    "align": 5,
-    "x": 540,
-    "y": 960,
-    "tags": "\\fs104\\fsp2\\1c&H111111&"
-   },
-   {
     "type": "ring",
     "start": 33.134,
     "end": 35.734,
@@ -622,5 +615,5 @@
    }
   ]
  },
- "_note": "参考リール模倣型クリエイティブ (2026-12 美容サロン v5)。来店→施術内容→登録の案内。pop 112BPM、17カット。縦書きは顔の反対側に置く (右: x≈925から左へ / 左: x≈165〜300。左に置くときも読み順は右→左)。施術は1カット1列。詳細は docs/production-log.md"
+ "_note": "参考リール模倣型クリエイティブ (2026-12 美容サロン v6)。来店→施術内容→登録の案内。pop 112BPM、17カット。場所のカットは titlecard.py のロゴ風タイトル（店名＋タグライン）を overlays で重ねる。縦書きは顔の反対側。詳細は docs/production-log.md"
 }
