@@ -7,6 +7,11 @@ STYLE:
   pop        明るいアップテンポ (既定124BPM) — 4つ打ち、ポンピングするシンセ。テンポ系・ハウツー・Before/After
   lofi       チル・ローファイ (既定82BPM) — スウィングするビート、エレピ、レコードノイズ。Vlog・カフェ・日常
   cinematic  エモーショナル (既定84BPM) — ピアノのアルペジオ、ストリングス、後半で盛り上がる。ストーリー・感動系
+  chic       落ち着き＋引き込み (既定112BPM) — ハーフタイムの柔らかいビート、マリンバ/ベル風の短いフレーズ
+             (シンコペーション)、温かいサブベース、9thコード。上質なサロン・ブランド紹介。
+             --marks groove=12.33,break=30.53,outro=35.33 で展開の位置を動画に合わせられる
+             (intro: 音がだんだん開く → groove の直前にライザーと柔らかいインパクト → break で
+             ドラムが抜けて余白 → outro でピアノで静かに着地)
 出力と同名の .json に BPM と小節の頭の時刻を書く(ビート同期カット用)。
 """
 import argparse, json, os, subprocess, tempfile
@@ -221,7 +226,103 @@ def song_cinematic(sec, bpm, rng):
     return reverb(music.buf, 2.8, 0.38, 1) + reverb(perc.buf, 1.8, 0.25, 2)
 
 
-STYLES = {"pop": (song_pop, 124), "lofi": (song_lofi, 82), "cinematic": (song_cinematic, 84)}
+def pluck(m, dur, vel=1.0, bright=1.0):
+    """マリンバ/ベル風の短い音 (基音＋非整数倍音が速く減衰)。"""
+    n = int(dur * SR); t = np.arange(n) / SR; f = mf(m)
+    x = (np.sin(2 * np.pi * f * t) * np.exp(-t / 0.45)
+         + 0.35 * bright * np.sin(2 * np.pi * f * 3.98 * t) * np.exp(-t / 0.06)
+         + 0.18 * bright * np.sin(2 * np.pi * f * 2.76 * t) * np.exp(-t / 0.12))
+    return x * env(n, 0.002, 10) * vel
+
+
+def shaker(rng, vel=1.0):
+    n = int(0.07 * SR); t = np.arange(n) / SR
+    e = np.minimum(t / 0.012, 1) * np.exp(-t / 0.025)
+    return hp(lp(rng.standard_normal(n), 9000), 4500) * e * vel
+
+
+def rim(rng):
+    n = int(0.08 * SR); t = np.arange(n) / SR
+    return (0.6 * np.sin(2 * np.pi * 1750 * t) * np.exp(-t / 0.012)
+            + 0.5 * hp(rng.standard_normal(n), 2500) * np.exp(-t / 0.008))
+
+
+def sub(m, dur):
+    n = int(dur * SR); t = np.arange(n) / SR; f = mf(m)
+    x = np.sin(2 * np.pi * f * t) + 0.15 * np.sin(2 * np.pi * 2 * f * t)
+    return x * np.minimum(t / 0.02, 1) * np.minimum((dur - t) / 0.08, 1).clip(0)
+
+
+def song_chic(sec, bpm, rng, marks=None):
+    b = 60 / bpm; bar = 4 * b
+    marks = marks or {}
+    g0 = marks.get("groove", bar * 4)           # ビートが入る
+    br = marks.get("break", sec * 0.72)         # ドラムが抜ける
+    ou = marks.get("outro", sec * 0.84)         # 着地
+    prog = [[57, 60, 64, 67, 71], [53, 57, 60, 64, 67], [48, 52, 55, 59, 62], [55, 57, 62, 64, 69]]
+    roots = [33, 29, 36, 31]                    # Am9 Fmaj9 Cmaj9 G6/9
+    drums, music, hook, fx = Track(sec), Track(sec), Track(sec), Track(sec)
+    rhythm = [0.0, 0.75, 1.5, 2.5, 3.0]         # シンコペーションの位置(拍)
+    for bi in range(int(np.ceil(sec / bar))):
+        t0 = bi * bar; ch = prog[bi % 4]; r = roots[bi % 4]
+        sect = "intro" if t0 + bar <= g0 + 1e-3 else ("groove" if t0 < br - 1e-3 else
+                                                     ("break" if t0 < ou - 1e-3 else "outro"))
+        # パッド (常に)
+        music.add(pad([m for m in ch[:4]], bar + 0.3, 1100 if sect != "break" else 1600, 0.6), t0,
+                  0.16 if sect != "break" else 0.22)
+        # フック: 高い音域の和音構成音をシンコペーションで
+        tones = [ch[4] + 12, ch[2] + 12, ch[3] + 12, ch[4] + 12, ch[1] + 24]
+        if bi % 2 == 1:
+            tones = [ch[3] + 12, ch[4] + 12, ch[2] + 12, ch[1] + 24, ch[4] + 12]
+        if sect == "outro":
+            rhythm_o = [0.0, 1.5, 3.0]
+            for k, tb in enumerate(rhythm_o):
+                hook.add(pluck(tones[k], b * 2, 0.8, 0.6), t0 + tb * b, 0.28)
+        else:
+            for k, tb in enumerate(rhythm):
+                hook.add(pluck(tones[k], b * 1.6, 0.85 if k == 0 else 0.65), t0 + tb * b,
+                         0.34 if sect != "break" else 0.26)
+        # ピアノ (和音を柔らかく、拍頭)
+        for j, m in enumerate(ch[:4]):
+            music.add(piano(m, bar * 1.2, 0.5), t0 + j * 0.012, 0.16 if sect != "outro" else 0.24)
+        # ベース
+        if sect in ("groove", "outro") or (sect == "intro" and t0 >= g0 - 2 * bar):
+            music.add(sub(r, b * 1.7), t0, 0.5)
+            music.add(sub(r + 7 if bi % 2 else r + 12, b * 1.2), t0 + 2.5 * b, 0.35)
+        # ドラム (ハーフタイム)
+        for k in range(16):                      # シェイカー 16分
+            tt = t0 + k * b / 4
+            if sect == "outro" and tt > ou + 2 * bar:
+                break
+            acc = 1.0 if k % 4 == 2 else (0.55 if k % 2 else 0.4)
+            lvl = {"intro": 0.10 if t0 >= g0 - 2 * bar else 0.05, "groove": 0.14,
+                   "break": 0.06, "outro": 0.06}[sect]
+            drums.add(shaker(rng, acc), tt, lvl)
+        if sect == "groove":
+            drums.add(lp(kick(0.4), 1400), t0, 0.75)
+            drums.add(lp(kick(0.4), 1400), t0 + 2.5 * b, 0.45)
+            drums.add(lp(rim(rng), 6000), t0 + 2 * b, 0.35)   # ハーフタイムの3拍目
+            if bi % 2 == 1:
+                drums.add(lp(rim(rng), 6000), t0 + 3.75 * b, 0.18)
+    # groove の直前: ライザー → 柔らかいインパクト (ブーム＋ベル)
+    n = int(bar * SR); t = np.arange(n) / SR
+    fx.add(lp(hp(rng.standard_normal(n), 1800), 8000) * (t / bar) ** 3, max(g0 - bar, 0), 0.07)
+    fx.add(lp(kick(1.4), 300), g0, 0.9)
+    fx.add(pluck(prog[0][4] + 24, 2.0, 1.0, 1.0), g0, 0.3)
+    # break の頭はシンバルの逆再生風スウェルで余白へ
+    sw = lp(hp(rng.standard_normal(int(1.2 * SR)), 3000), 9000) * np.linspace(0, 1, int(1.2 * SR)) ** 2
+    fx.add(sw, max(br - 1.2, 0), 0.05)
+    # 最後の和音を長く
+    fx.add(sum(piano(m, 4.0, 0.55) for m in [45, 57, 64, 67, 71]) / 3, max(sec - 4.5, ou), 0.35)
+    # intro: ローパスがだんだん開く
+    mus = music.buf + hook.buf
+    ramp = np.clip(np.arange(len(mus)) / SR / max(g0, 0.1), 0, 1) ** 1.5
+    mus = lp(mus, 900) * (1 - ramp) + mus * ramp
+    return (reverb(mus, 2.2, 0.3, 3) + drums.buf * 0.9 + reverb(fx.buf, 2.0, 0.35, 4))
+
+
+STYLES = {"pop": (song_pop, 124), "lofi": (song_lofi, 82), "cinematic": (song_cinematic, 84),
+          "chic": (song_chic, 112)}
 
 
 def main():
@@ -231,12 +332,17 @@ def main():
     ap.add_argument("--seconds", type=float, default=24)
     ap.add_argument("--bpm", type=float, default=None)
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--marks", default="", help="chic: groove=12.33,break=30.53,outro=35.33 (秒)")
     a = ap.parse_args()
     fn, default_bpm = STYLES[a.style]
     bpm = a.bpm or default_bpm
     rng = np.random.default_rng(a.seed)
     tail = 2.0
-    x = fn(a.seconds + tail, bpm, rng)[: int((a.seconds + tail) * SR)]
+    if a.style == "chic":
+        marks = {k: float(v) for k, v in (m.split("=") for m in a.marks.split(",") if m)}
+        x = fn(a.seconds + tail, bpm, rng, marks)[: int((a.seconds + tail) * SR)]
+    else:
+        x = fn(a.seconds + tail, bpm, rng)[: int((a.seconds + tail) * SR)]
     x = hp(x, 30)
     stereo = np.stack([x, np.roll(x, int(0.012 * SR)) * 0.9 + x * 0.1], 1)  # 少し広がりを付ける
     stereo /= np.abs(stereo).max() / 0.89

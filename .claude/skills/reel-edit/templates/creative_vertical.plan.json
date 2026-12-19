@@ -1,5 +1,5 @@
 {
- "output": "../output/creative_v9.mp4",
+ "output": "../output/creative_v12.mp4",
  "fps": 30,
  "loudness": -14,
  "clips": [
@@ -202,10 +202,10 @@
   ]
  },
  "bgm": {
-  "src": "../input/bgm_pop112.mp3",
+  "src": "../input/bgm_chic112.mp3",
   "start": 0,
-  "volume": 0.4,
-  "duck": true,
+  "volume": 0.75,
+  "duck": false,
   "fade_in": 0.05,
   "fade_out": 1.8
  },
@@ -645,10 +645,5 @@
    }
   ]
  },
- "voiceover": {
-  "src": "narration.wav",
-  "start": 0,
-  "volume": 1.0
- },
- "_note": "参考リール模倣型クリエイティブ (2026-12 美容サロン v9, 41.9秒)。来店→施術内容→予約の案内。pop 112BPM、17カット。機器のカットは「韓国[[3000]]店舗以上への/導入実績」(数字だけ金色・1.15倍)→「ビューティーシステム」の2枚に分け、画像2枚を各+1.6秒 (6拍) 延長、以降を+3.2秒ずらした。ナレーションは tts.py の kokoro (jf_gongitsune) で creative_vertical.narration.json から作り voiceover に、BGM は 0.4 + duck。場所のカットは titlecard.py の枠なし白文字タイトル (--shadow 215 --blur 12)。エンドカードは予約の案内のみ。詳細は docs/production-log.md"
+ "_note": "参考リール模倣型クリエイティブ (2026-12 美容サロン v12, 41.9秒)。来店→施術内容→予約の案内。pop 112BPM、17カット。機器のカットは「韓国[[3000]]店舗以上への/導入実績」(数字だけ金色・1.15倍)→「ビューティーシステム」の2枚に分け、画像2枚を各+1.6秒 (6拍) 延長、以降を+3.2秒ずらした。v12 はナレーションなし・BGM は gen_bgm.py chic 112BPM (--seconds 43 --marks groove=12.33,break=30.53,outro=35.33) を 0.75。ナレーションを足すなら tts.py --patch-plan。場所のカットは titlecard.py の枠なし白文字タイトル (--shadow 215 --blur 12)。エンドカードは予約の案内のみ。詳細は docs/production-log.md"
 }
